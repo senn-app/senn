@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Globalization;
 using System.Text.RegularExpressions;
 using Checkup.Probes;
@@ -51,6 +52,12 @@ public sealed partial class Runner
     private const int MostThreads = 1000;
 
     /// <summary>
+    /// How long we wait for the mark of a program that we have just started. The longest we saw was 15 ms on a busy server,
+    /// and 60 ms with 16 busy loops on one core. Nobody waits so long for a program that has ended.
+    /// </summary>
+    private static readonly TimeSpan UntilItShows = TimeSpan.FromMilliseconds(250);
+
+    /// <summary>
     /// Lowers every thread of every process in the group, and what they start later gets it from them. Before each call
     /// we read the priorities of the started process's own threads, and we ask only while one is better than it should
     /// be. We do not conclude it from ours: each of our threads has its own, and .NET starts programs from one that we do
@@ -69,20 +76,28 @@ public sealed partial class Runner
                 const int ofGroup = 1; // PRIO_PGRP
                 _ = Libc.setpriority(ofGroup, (uint)group, Polite);
             },
-            ThreadsOf
+            ThreadsOf,
+            IsThere
         );
 
     /// <summary>
     /// Only for a process that shows the mark of this call, looked up right before every call. Ids below 2 and our own
     /// are refused. 0 would be our own group. When in doubt, everybody keeps the priority they have. A program that gives
     /// way as much already is left alone: for root the call would give it a better priority again.
+    /// <para>
+    /// A program that is just starting still shows the environment of whoever started it, which is ours, and then none for
+    /// a moment. On a busy server that takes many milliseconds. So in the first round another environment is no answer
+    /// yet: we look again until the mark shows, the program has ended, or the time is up. A stranger looks the same to us,
+    /// and then we have only looked for longer. In a later round the mark was there before, so one look is enough.
+    /// </para>
     /// </summary>
     internal static void GiveWay(
         int id,
         string call,
         Func<int, byte[]?> environmentOf,
         Action<int> lower,
-        Func<int, IReadOnlyList<int>> threadsOf
+        Func<int, IReadOnlyList<int>> threadsOf,
+        Func<int, bool> isThere
     )
     {
         if (id < 2 || id == Environment.ProcessId)
@@ -99,7 +114,7 @@ public sealed partial class Runner
                 return;
             }
 
-            if (!LowerIfOurs(environmentOf, id, call, lower, first: round == 0))
+            if (!LowerIfOurs(id, call, environmentOf, lower, isThere, round == 0 ? UntilItShows : TimeSpan.Zero))
             {
                 return;
             }
@@ -107,33 +122,45 @@ public sealed partial class Runner
     }
 
     private static bool LowerIfOurs(
-        Func<int, byte[]?> environmentOf,
         int id,
         string call,
+        Func<int, byte[]?> environmentOf,
         Action<int> lower,
-        bool first
+        Func<int, bool> isThere,
+        TimeSpan patience
     )
     {
-        for (var look = 0; look < (first ? 20 : 1); look++)
+        var clock = Stopwatch.StartNew();
+        while (true)
         {
-            if (environmentOf(id) is { Length: > 0 } environment)
+            var last = clock.Elapsed >= patience; // asked before we look: when we were held up ourselves, we still look once more
+            if (environmentOf(id) is { } environment && Strays.IsOurs(id, environment, call))
             {
-                if (Strays.IsOurs(id, environment, call))
-                {
-                    lower(id);
-                    return true;
-                }
+                lower(id);
+                return true;
+            }
 
+            if (last || !isThere(id))
+            {
                 return false;
             }
 
-            if (first && look < 19)
-            {
-                Thread.Sleep(1); // one that is just starting another program shows none for a moment
-            }
+            Thread.Sleep(1);
         }
+    }
 
-        return false;
+    /// <summary>Not one that has ended and only waits until somebody asks how: it never shows an environment again.</summary>
+    internal static bool IsThere(int id)
+    {
+        try
+        {
+            var stat = File.ReadAllText($"/proc/{id.ToString(CultureInfo.InvariantCulture)}/stat");
+            return stat.Split(") ")[^1] is not ['Z' or 'X', ..];
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
     }
 
     internal static IReadOnlyList<int> ThreadsOf(int id)
