@@ -316,6 +316,7 @@ public sealed partial class Runner : IRunner, IJudgeRunner, IScanRunner
         using var limit = CancellationTokenSource.CreateLinkedTokenSource(ct);
         limit.CancelAfter(it.Limit);
         ReadOnlyMemory<byte>? refused = null;
+        Task others = Task.CompletedTask;
         bool Go(ReadOnlyMemory<byte> line)
         {
             if (it.FirstLine is null || it.FirstLine(line))
@@ -324,10 +325,10 @@ public sealed partial class Runner : IRunner, IJudgeRunner, IScanRunner
             }
 
             refused = line.ToArray();
+            OnlyOurs.ForATest.Value?.BeforeStop?.Invoke(others);
             limit.Cancel();
             return false;
         }
-        var stdout = ReadHead(process.StandardOutput.BaseStream, it.Cap, limit.Token, Go);
         var stderr = ReadHead(process.StandardError.BaseStream, StderrCap, limit.Token);
         async Task Ended()
         {
@@ -338,24 +339,11 @@ public sealed partial class Runner : IRunner, IJudgeRunner, IScanRunner
             }
         }
         var stdin = Hand(process, it.Stdin, limit.Token); // while we read, or both could wait for each other
+        others = Task.WhenAll(stdin, stderr, Ended());
+        var stdout = ReadHead(process.StandardOutput.BaseStream, it.Cap, limit.Token, Go);
 
         RunResult result;
-        try
-        {
-            // WaitAsync: a child that escaped the kill could keep a pipe open, and we do not wait for it.
-            await Task.WhenAll(stdin, stdout, stderr, Ended()).WaitAsync(limit.Token);
-            var (body, cut) = await stdout;
-            // It never read the whole question, so what it printed is no answer to it.
-            result = new RunResult(
-                await stdin ? RunOutcome.Ok : RunOutcome.Failed,
-                body,
-                Scrubber.Scrub(Encoding.UTF8.GetString((await stderr).Head.Span)).Text,
-                process.ExitCode,
-                clock.Elapsed,
-                cut
-            );
-        }
-        catch (OperationCanceledException)
+        RunResult End()
         {
             // .NET would read all of /proc once for each child, and with many of them we would be gone before it is done.
             Kill(process, withChildren: it.Call is null);
@@ -364,11 +352,45 @@ public sealed partial class Runner : IRunner, IJudgeRunner, IScanRunner
                 Strays.End(call);
             }
 
-            result = NotRun(refused is null ? RunOutcome.Timeout : RunOutcome.Stopped) with
+            // Asked once, and only now: the end of the program can be what shows us the first line.
+            var line = refused;
+            return NotRun(line is null ? RunOutcome.Timeout : RunOutcome.Stopped) with
             {
-                Stdout = refused ?? default,
+                Stdout = line ?? default,
                 Duration = clock.Elapsed,
             };
+        }
+        try
+        {
+            var all = Task.WhenAll(stdout, others);
+            if (OnlyOurs.ForATest.Value?.BeforeAwait is { } beforeAwait)
+            {
+                await beforeAwait(all);
+            }
+
+            // WaitAsync: a child that escaped the kill could keep a pipe open, and we do not wait for it.
+            await all.WaitAsync(limit.Token);
+            if (refused is not null)
+            {
+                result = End();
+            }
+            else
+            {
+                var (body, cut) = await stdout;
+                // It never read the whole question, so what it printed is no answer to it.
+                result = new RunResult(
+                    await stdin ? RunOutcome.Ok : RunOutcome.Failed,
+                    body,
+                    Scrubber.Scrub(Encoding.UTF8.GetString((await stderr).Head.Span)).Text,
+                    process.ExitCode,
+                    clock.Elapsed,
+                    cut
+                );
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            result = End();
         }
 
         // Also when we were stopped from outside: it was started, so it is written down.
