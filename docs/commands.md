@@ -69,3 +69,4 @@ The second opinion and the news about plugins are only in the note. With very ma
 - 1 when something in the data folder cannot be read or written, or when the folder is not for root to use. The message names the path and who owns it.
 - 2 for a wrong command line, an answer to a finding we do not know, when there is no last visit that `senn view` can show, or when `senn view --html` would print its page into a terminal.
 - 3 when the note did not arrive where it was to go. The visit is saved all the same. Also when what `senn view` prints, with or without `--html`, did not arrive whole. Then throw the file away and get it again.
+- 130 when you stopped it during the visit. Nothing was saved then.
