@@ -51,12 +51,13 @@ public sealed partial class Runner
     private const int MostThreads = 1000;
 
     /// <summary>
-    /// Lowers every thread of every process in the group, and what they start later gets it from them. We ask again, a
-    /// few times at most, while a thread of the started process still has a better priority than that: one that is born
-    /// while the kernel walks the group can keep the old one. So it is very likely, and no promise. .NET would lower only
-    /// the first thread. We look only at threads of the started process, and not at all of them when there are very many.
-    /// Its children in the group are lowered by the call too, but we do not look at them. If it does not work, the scan
-    /// is only less polite.
+    /// Lowers every thread of every process in the group, and what they start later gets it from them. Before each call
+    /// we read the priorities of the started process's own threads, and we ask only while one is better than it should
+    /// be. We do not conclude it from ours: each of our threads has its own, and .NET starts programs from one that we do
+    /// not see. We ask a few times at most: a thread that is born while the kernel walks the group can keep the old one.
+    /// So it is very likely, and no promise. .NET would lower only the first thread. We do not look at all threads when
+    /// there are very many. The program's children in the group are lowered by the call too, but we do not look at them.
+    /// If it does not work, the scan is only less polite.
     /// </summary>
     internal static void GiveWay(int id, string call) =>
         GiveWay(
@@ -68,37 +69,37 @@ public sealed partial class Runner
                 const int ofGroup = 1; // PRIO_PGRP
                 _ = Libc.setpriority(ofGroup, (uint)group, Polite);
             },
-            ThreadsOf,
-            OwnPriority()
+            ThreadsOf
         );
 
     /// <summary>
     /// Only for a process that shows the mark of this call, looked up right before every call. Ids below 2 and our own
-    /// are refused. 0 would be our own group. When in doubt, everybody keeps the priority they have. When we give way as
-    /// much ourselves, the program has that from us, and for root the call would take it away again.
+    /// are refused. 0 would be our own group. When in doubt, everybody keeps the priority they have. A program that gives
+    /// way as much already is left alone: for root the call would give it a better priority again.
     /// </summary>
     internal static void GiveWay(
         int id,
         string call,
         Func<int, byte[]?> environmentOf,
         Action<int> lower,
-        Func<int, IReadOnlyList<int>> threadsOf,
-        int ourPriority
+        Func<int, IReadOnlyList<int>> threadsOf
     )
     {
-        if (id < 2 || id == Environment.ProcessId || ourPriority >= Polite)
+        if (id < 2 || id == Environment.ProcessId)
         {
             return;
         }
 
         for (var round = 0; round < GiveWayRounds; round++)
         {
-            if (!LowerIfOurs(environmentOf, id, call, lower, first: round == 0))
+            var threads = threadsOf(id);
+            var unseen = round == 0 && threads.Count == 0; // then we ask once
+            if (!unseen && !threads.Any(nice => nice < Polite))
             {
                 return;
             }
 
-            if (!threadsOf(id).Any(nice => nice < Polite))
+            if (!LowerIfOurs(environmentOf, id, call, lower, first: round == 0))
             {
                 return;
             }
@@ -165,18 +166,6 @@ public sealed partial class Runner
         }
 
         return priorities;
-    }
-
-    private static int OwnPriority()
-    {
-        try
-        {
-            return NiceOf(File.ReadAllText("/proc/self/stat")) ?? 0;
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-        {
-            return 0;
-        }
     }
 
     /// <summary>The name in the line can have spaces and brackets in it, so we count from its end. null: we cannot read it.</summary>

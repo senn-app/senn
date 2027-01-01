@@ -676,7 +676,7 @@ public class ScanRunnerTests
         List<int> Lowered(int id, string of, params byte[]?[] looks)
         {
             var (lowered, left) = (new List<int>(), new Queue<byte[]?>(looks));
-            Runner.GiveWay(id, of, _ => left.Count > 1 ? left.Dequeue() : left.Peek(), lowered.Add, _ => [], 0);
+            Runner.GiveWay(id, of, _ => left.Count > 1 ? left.Dequeue() : left.Peek(), lowered.Add, _ => []);
             return lowered;
         }
         Assert.Equal([4242], Lowered(4242, call, Env("SENN_CALL=" + call)));
@@ -711,7 +711,7 @@ public class ScanRunnerTests
         const string call = "judge-0011223344556677";
         var lowered = new List<int>();
         var (looks, marks) = (0, 0);
-        IReadOnlyList<int> Threads(int id) => ++looks == 1 ? [0] : [10, 10];
+        IReadOnlyList<int> Threads(int id) => ++looks < 3 ? [0] : [10, 10];
         Runner.GiveWay(
             4242,
             call,
@@ -721,23 +721,21 @@ public class ScanRunnerTests
                 return MarkOf(call);
             },
             lowered.Add,
-            Threads,
-            0
+            Threads
         );
         Assert.Equal([4242, 4242], lowered);
-        Assert.Equal((2, 2), (looks, marks));
+        Assert.Equal((3, 2), (looks, marks));
     }
 
     [Fact]
-    public void GiveWayAsksOnceWhenEveryThreadAlreadyGivesWay()
+    public void GiveWayAsksOnceWhenEveryThreadGivesWayThen()
     {
         const string call = "judge-0011223344556677";
         var lowered = new List<int>();
         var (looks, marks) = (0, 0);
         IReadOnlyList<int> Threads(int id)
         {
-            looks++;
-            return [10, 10];
+            return ++looks == 1 ? [0, 10] : [10, 10];
         }
         Runner.GiveWay(
             4242,
@@ -748,11 +746,10 @@ public class ScanRunnerTests
                 return MarkOf(call);
             },
             lowered.Add,
-            Threads,
-            0
+            Threads
         );
         Assert.Equal([4242], lowered);
-        Assert.Equal((1, 1), (looks, marks));
+        Assert.Equal((2, 1), (looks, marks));
     }
 
     [Fact]
@@ -775,8 +772,7 @@ public class ScanRunnerTests
                 return MarkOf(call);
             },
             lowered.Add,
-            Threads,
-            0
+            Threads
         );
         Assert.Equal(Enumerable.Repeat(4242, Runner.GiveWayRounds), lowered);
         Assert.Equal((Runner.GiveWayRounds, Runner.GiveWayRounds), (looks, marks));
@@ -802,36 +798,59 @@ public class ScanRunnerTests
                 return marks == 1 ? MarkOf(call) : null;
             },
             lowered.Add,
-            Threads,
-            0
+            Threads
         );
         Assert.Equal([4242], lowered);
-        Assert.Equal((1, 2), (looks, marks));
+        Assert.Equal((2, 2), (looks, marks));
     }
 
     [Fact]
-    public void GiveWayStillWantsTenWhenOurOwnPriorityIsFive()
+    public void GiveWayStillWantsTenFromOneThatStartedWithFive()
     {
         const string call = "judge-0011223344556677";
         var lowered = new List<int>();
         var looks = 0;
-        IReadOnlyList<int> Threads(int id) => ++looks == 1 ? [7] : [10];
-        Runner.GiveWay(4242, call, id => MarkOf(call), lowered.Add, Threads, 5);
+        IReadOnlyList<int> Threads(int id) =>
+            ++looks == 1 ? [5]
+            : looks == 2 ? [7]
+            : [10];
+        Runner.GiveWay(4242, call, _ => MarkOf(call), lowered.Add, Threads);
         Assert.Equal([4242, 4242], lowered);
-        Assert.Equal(2, looks);
+        Assert.Equal(3, looks);
     }
 
-    /// <summary>The program has our priority from us. For root the call would give it a better one.</summary>
+    /// <summary>For root the call would give it a better priority. When we see no thread at all, we ask once.</summary>
     [Theory]
-    [InlineData(9, 1)]
-    [InlineData(10, 0)]
-    [InlineData(15, 0)]
-    public void NobodyIsAskedWhenWeGiveWayAsMuchOurselves(int ours, int calls)
+    [InlineData(1, 9)]
+    [InlineData(1, 15, 9)]
+    [InlineData(0, 10)]
+    [InlineData(0, 15)]
+    [InlineData(0, 10, 15)]
+    [InlineData(1)]
+    public void NobodyIsAskedWhenTheProgramGivesWayAsMuchAlready(int calls, params int[] threads)
     {
         const string call = "judge-0011223344556677";
         var lowered = new List<int>();
-        Runner.GiveWay(4242, call, _ => MarkOf(call), lowered.Add, _ => [Math.Max(ours, 10)], ours);
+        Runner.GiveWay(4242, call, _ => MarkOf(call), lowered.Add, _ => lowered.Count == 0 ? threads : [10]);
         Assert.Equal(calls, lowered.Count);
+    }
+
+    /// <summary>Each thread has a priority of its own, so that of our first one says nothing about the program.</summary>
+    [Theory]
+    [InlineData(10, 0)]
+    [InlineData(0, 15)]
+    public async Task ThePriorityOfTheProgramItselfCounts(int first, int starting)
+    {
+        using var place = new Place();
+        using var program = Program("sleep 0.3; cut -d\" \" -f19 /proc/$$/stat > \"$HERE/nice\"");
+        var ours = NiceOf("/proc/self/stat");
+        (first, starting) = (Math.Max(ours, first), Math.Max(ours, starting)); // only root may go the other way
+        using var senn = OpinionTests.Senn(
+            $"export {MadeUpScanner.AskedOf}='{program.Path}|{place.List}|{place.Data.Root}|{first}|{starting}'; exec \"$@\"",
+            "help"
+        );
+        await senn.WaitForExitAsync(Ct);
+        Assert.Equal(Math.Max(starting, 10), int.Parse(File.ReadAllText(program.Beside("nice"))));
     }
 
     [Theory]
