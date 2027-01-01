@@ -676,7 +676,7 @@ public class ScanRunnerTests
         List<int> Lowered(int id, string of, params byte[]?[] looks)
         {
             var (lowered, left) = (new List<int>(), new Queue<byte[]?>(looks));
-            Runner.GiveWay(id, of, _ => left.Count > 1 ? left.Dequeue() : left.Peek(), lowered.Add);
+            Runner.GiveWay(id, of, _ => left.Count > 1 ? left.Dequeue() : left.Peek(), lowered.Add, _ => []);
             return lowered;
         }
         Assert.Equal([4242], Lowered(4242, call, Env("SENN_CALL=" + call)));
@@ -701,6 +701,183 @@ public class ScanRunnerTests
         }
 
         Assert.Empty(Lowered(4242, "", Env("SENN_CALL=")));
+    }
+
+    private static byte[] MarkOf(string call) => Encoding.UTF8.GetBytes($"HOME=/\0SENN_CALL={call}\0");
+
+    [Fact]
+    public void GiveWayAsksAgainWhenAThreadStillGivesWayTooLittle()
+    {
+        const string call = "judge-0011223344556677";
+        var lowered = new List<int>();
+        var (looks, marks) = (0, 0);
+        IReadOnlyList<int> Threads(int id) => ++looks < 3 ? [0] : [10, 10];
+        Runner.GiveWay(
+            4242,
+            call,
+            id =>
+            {
+                marks++;
+                return MarkOf(call);
+            },
+            lowered.Add,
+            Threads
+        );
+        Assert.Equal([4242, 4242], lowered);
+        Assert.Equal((3, 2), (looks, marks));
+    }
+
+    [Fact]
+    public void GiveWayAsksOnceWhenEveryThreadGivesWayThen()
+    {
+        const string call = "judge-0011223344556677";
+        var lowered = new List<int>();
+        var (looks, marks) = (0, 0);
+        IReadOnlyList<int> Threads(int id)
+        {
+            return ++looks == 1 ? [0, 10] : [10, 10];
+        }
+        Runner.GiveWay(
+            4242,
+            call,
+            id =>
+            {
+                marks++;
+                return MarkOf(call);
+            },
+            lowered.Add,
+            Threads
+        );
+        Assert.Equal([4242], lowered);
+        Assert.Equal((2, 1), (looks, marks));
+    }
+
+    [Fact]
+    public void GiveWayStopsAfterTheLastRoundWhenAThreadNeverGivesWay()
+    {
+        const string call = "judge-0011223344556677";
+        var lowered = new List<int>();
+        var (looks, marks) = (0, 0);
+        IReadOnlyList<int> Threads(int id)
+        {
+            looks++;
+            return [0];
+        }
+        Runner.GiveWay(
+            4242,
+            call,
+            id =>
+            {
+                marks++;
+                return MarkOf(call);
+            },
+            lowered.Add,
+            Threads
+        );
+        Assert.Equal(Enumerable.Repeat(4242, Runner.GiveWayRounds), lowered);
+        Assert.Equal((Runner.GiveWayRounds, Runner.GiveWayRounds), (looks, marks));
+    }
+
+    [Fact]
+    public void GiveWayStopsAtOnceWhenTheMarkIsLostBetweenTwoRounds()
+    {
+        const string call = "judge-0011223344556677";
+        var lowered = new List<int>();
+        var (looks, marks) = (0, 0);
+        IReadOnlyList<int> Threads(int id)
+        {
+            looks++;
+            return [0];
+        }
+        Runner.GiveWay(
+            4242,
+            call,
+            id =>
+            {
+                marks++;
+                return marks == 1 ? MarkOf(call) : null;
+            },
+            lowered.Add,
+            Threads
+        );
+        Assert.Equal([4242], lowered);
+        Assert.Equal((2, 2), (looks, marks));
+    }
+
+    [Fact]
+    public void GiveWayStillWantsTenFromOneThatStartedWithFive()
+    {
+        const string call = "judge-0011223344556677";
+        var lowered = new List<int>();
+        var looks = 0;
+        IReadOnlyList<int> Threads(int id) =>
+            ++looks == 1 ? [5]
+            : looks == 2 ? [7]
+            : [10];
+        Runner.GiveWay(4242, call, _ => MarkOf(call), lowered.Add, Threads);
+        Assert.Equal([4242, 4242], lowered);
+        Assert.Equal(3, looks);
+    }
+
+    /// <summary>For root the call would give it a better priority. When we see no thread at all, we ask once.</summary>
+    [Theory]
+    [InlineData(1, 9)]
+    [InlineData(1, 15, 9)]
+    [InlineData(0, 10)]
+    [InlineData(0, 15)]
+    [InlineData(0, 10, 15)]
+    [InlineData(1)]
+    public void NobodyIsAskedWhenTheProgramGivesWayAsMuchAlready(int calls, params int[] threads)
+    {
+        const string call = "judge-0011223344556677";
+        var lowered = new List<int>();
+        Runner.GiveWay(4242, call, _ => MarkOf(call), lowered.Add, _ => lowered.Count == 0 ? threads : [10]);
+        Assert.Equal(calls, lowered.Count);
+    }
+
+    /// <summary>Each thread has a priority of its own, so that of our first one says nothing about the program.</summary>
+    [Theory]
+    [InlineData(10, 0)]
+    [InlineData(0, 15)]
+    public async Task ThePriorityOfTheProgramItselfCounts(int first, int starting)
+    {
+        using var place = new Place();
+        using var program = Program("sleep 0.3; cut -d\" \" -f19 /proc/$$/stat > \"$HERE/nice\"");
+        var ours = NiceOf("/proc/self/stat");
+        (first, starting) = (Math.Max(ours, first), Math.Max(ours, starting)); // only root may go the other way
+        using var senn = OpinionTests.Senn(
+            $"export {MadeUpScanner.AskedOf}='{program.Path}|{place.List}|{place.Data.Root}|{first}|{starting}'; exec \"$@\"",
+            "help"
+        );
+        await senn.WaitForExitAsync(Ct);
+        Assert.Equal(Math.Max(starting, 10), int.Parse(File.ReadAllText(program.Beside("nice"))));
+    }
+
+    [Theory]
+    [InlineData("7 (x) S 1 2 3 4 5 6 7 8 9 10 11 12 13 14 30 -5 1 0", -5)]
+    [InlineData("7 (a) b) ) S 1 2 3 4 5 6 7 8 9 10 11 12 13 14 30 10 1 0", 10)]
+    [InlineData("", null)]
+    [InlineData("7 (x", null)]
+    [InlineData("7 (x) S 1 2 3 4 5 6 7 8 9 10 11 12 13 14 30", null)]
+    [InlineData("7 (x) S 1 2 3 4 5 6 7 8 9 10 11 12 13 14 30 ", null)]
+    public void APriorityThatWeCannotReadIsNone(string stat, int? nice) => Assert.Equal(nice, Runner.NiceOf(stat));
+
+    [Fact]
+    public async Task WeSeeThePriorityOfARealThread()
+    {
+        using var program = System.Diagnostics.Process.Start("nice", ["-n", "3", "sleep", "9.01371122"]);
+        var wanted = Math.Min(NiceOf("/proc/self/stat") + 3, 19);
+        IReadOnlyList<int> seen = [];
+        for (var i = 0; i < 500 && !seen.SequenceEqual([wanted]); i++)
+        {
+            await Task.Delay(10, Ct);
+            seen = Runner.ThreadsOf(program.Id);
+        }
+
+        program.Kill();
+        await program.WaitForExitAsync(Ct);
+        Assert.Equal([wanted], seen);
+        Assert.Empty(Runner.ThreadsOf(program.Id)); // it is gone
     }
 
     [Fact]
