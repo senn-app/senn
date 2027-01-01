@@ -724,6 +724,54 @@ public class ScanRunnerTests
         Assert.Equal(ofTheStarter + none + 1, looks);
     }
 
+    /// <summary>A wrapper script with nice, for example. For root the call would give it a better priority again.</summary>
+    [Theory]
+    [InlineData(1)]
+    [InlineData(4)]
+    public void AProgramThatLowersItselfBeforeItsMarkShowsIsLeftAlone(int without)
+    {
+        const string call = "judge-0011223344556677";
+        var lowered = new List<int>();
+        var looks = 0;
+        // It lowers itself after our last look without the mark. So only what we read after that look is true.
+        byte[] Shows(int id) => ++looks <= without ? [] : MarkOf(call);
+        Runner.GiveWay(4242, call, Shows, lowered.Add, _ => [looks < without ? 0 : 15], _ => true);
+        Assert.Empty(lowered);
+        Assert.Equal(without, looks);
+    }
+
+    [Fact]
+    public void RightBeforeEachCallWeReadThePrioritiesAndThenLookAtTheMark()
+    {
+        const string call = "judge-0011223344556677";
+        var (steps, looks, calls) = (new List<string>(), 0, 0);
+        Runner.GiveWay(
+            4242,
+            call,
+            _ =>
+            {
+                steps.Add("look");
+                return ++looks <= 2 ? [] : MarkOf(call);
+            },
+            _ =>
+            {
+                steps.Add("call");
+                calls++;
+            },
+            _ =>
+            {
+                steps.Add("read");
+                return [calls < 2 ? 0 : 10];
+            },
+            _ =>
+            {
+                steps.Add("wait");
+                return true;
+            }
+        );
+        Assert.Equal("read look wait read look wait read look call read look call read", string.Join(' ', steps));
+    }
+
     [Fact]
     public void AStrangerIsNeverAskedAndWeStopLooking()
     {

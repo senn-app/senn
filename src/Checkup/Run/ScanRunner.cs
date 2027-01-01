@@ -90,6 +90,12 @@ public sealed partial class Runner
     /// yet: we look again until the mark shows, the program has ended, or the time is up. A stranger looks the same to us,
     /// and then we have only looked for longer. In a later round the mark was there before, so one look is enough.
     /// </para>
+    /// <para>
+    /// Each time we read the priorities, then look at the mark, then call, and wait for nothing in between. So a program
+    /// that lowers itself while we wait for its mark is very likely left alone too. It is no promise: it can still do so
+    /// between what we read and the call. One that lowers itself by a step after we asked, as <c>nice</c> does, ends
+    /// lower than both.
+    /// </para>
     /// </summary>
     internal static void GiveWay(
         int id,
@@ -105,44 +111,59 @@ public sealed partial class Runner
             return;
         }
 
-        for (var round = 0; round < GiveWayRounds; round++)
-        {
-            var threads = threadsOf(id);
-            var unseen = round == 0 && threads.Count == 0; // then we ask once
-            if (!unseen && !threads.Any(nice => nice < Polite))
-            {
-                return;
-            }
+        Answer Ask(bool first) => LowerOnce(id, call, environmentOf, lower, threadsOf, first);
 
-            if (!LowerIfOurs(id, call, environmentOf, lower, isThere, round == 0 ? UntilItShows : TimeSpan.Zero))
-            {
-                return;
-            }
+        var answer = UntilTheMarkShows(() => Ask(first: true), () => isThere(id));
+        for (var round = 1; round < GiveWayRounds && answer == Answer.Lowered; round++)
+        {
+            answer = Ask(first: false);
         }
     }
 
-    private static bool LowerIfOurs(
+    private enum Answer
+    {
+        Lowered,
+        GivesWayAlready,
+        NoMark,
+    }
+
+    /// <summary>Reads the priorities, looks at the mark, and calls. It never waits.</summary>
+    private static Answer LowerOnce(
         int id,
         string call,
         Func<int, byte[]?> environmentOf,
         Action<int> lower,
-        Func<int, bool> isThere,
-        TimeSpan patience
+        Func<int, IReadOnlyList<int>> threadsOf,
+        bool first
     )
+    {
+        var threads = threadsOf(id);
+        var unseen = first && threads.Count == 0; // then we ask once
+        if (!unseen && !threads.Any(nice => nice < Polite))
+        {
+            return Answer.GivesWayAlready;
+        }
+
+        if (environmentOf(id) is not { } environment || !Strays.IsOurs(id, environment, call))
+        {
+            return Answer.NoMark;
+        }
+
+        lower(id);
+        return Answer.Lowered;
+    }
+
+    /// <summary>Asks again while there is no mark, the program is there, and the time is not up.</summary>
+    private static Answer UntilTheMarkShows(Func<Answer> ask, Func<bool> isThere)
     {
         var clock = Stopwatch.StartNew();
         while (true)
         {
-            var last = clock.Elapsed >= patience; // asked before we look: when we were held up ourselves, we still look once more
-            if (environmentOf(id) is { } environment && Strays.IsOurs(id, environment, call))
+            var last = clock.Elapsed >= UntilItShows; // read before we ask: when we were held up ourselves, we still ask once more
+            var answer = ask();
+            if (answer != Answer.NoMark || last || !isThere())
             {
-                lower(id);
-                return true;
-            }
-
-            if (last || !isThere(id))
-            {
-                return false;
+                return answer;
             }
 
             Thread.Sleep(1);
