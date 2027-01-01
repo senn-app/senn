@@ -169,7 +169,7 @@ Senn itself writes only its own files, and it restarts, deletes and pulls nothin
 
 ## Build it
 
-It needs the .NET 11 SDK, and gcc or clang for the last step.
+You need git, gcc, `libc6-dev` and the .NET 11 SDK.
 
 ```
 dotnet publish src/Checkup -c Release -r linux-x64 -o bin
