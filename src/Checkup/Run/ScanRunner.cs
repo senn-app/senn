@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
 using Checkup.Probes;
 
@@ -40,41 +41,150 @@ public sealed partial class Runner
         : this(trail, new RunConfig(null), new Dictionary<CommandId, string[]>(), ShortestLimit) =>
         (_folders, _scanners, _anyLimit) = (folders, ScanTable.Of(scanners), anyLimit);
 
-    /// <summary>
-    /// Lowers every thread of every process in the group, and what they start later gets it from them. .NET would lower only
-    /// the first thread. If it does not work, the scan is only less polite.
-    /// </summary>
-    internal static void GiveWay(int id, string call) => GiveWay(id, call, Strays.EnvironmentOf, group =>
-        {
-            const int ofGroup = 1; // PRIO_PGRP
-            _ = Libc.setpriority(ofGroup, (uint)group, 10);
-        });
+    /// <summary>How many times at most we ask: the first call and three more.</summary>
+    internal const int GiveWayRounds = 4;
+
+    /// <summary>The priority of a scan. A higher number gives way to more.</summary>
+    private const int Polite = 10;
+
+    /// <summary>So many threads we look at in a round. A program can start new ones as long as we look.</summary>
+    private const int MostThreads = 1000;
 
     /// <summary>
-    /// Only for a process that shows the mark of this call, looked up right before. 0 would be our own group. When in
-    /// doubt, everybody keeps the priority they have.
+    /// Lowers every thread of every process in the group, and what they start later gets it from them. We ask again, a
+    /// few times at most, while a thread of the started process still has a better priority than that: one that is born
+    /// while the kernel walks the group can keep the old one. So it is very likely, and no promise. .NET would lower only
+    /// the first thread. We look only at threads of the started process, and not at all of them when there are very many.
+    /// Its children in the group are lowered by the call too, but we do not look at them. If it does not work, the scan
+    /// is only less polite.
     /// </summary>
-    internal static void GiveWay(int id, string call, Func<int, byte[]?> environmentOf, Action<int> lower)
+    internal static void GiveWay(int id, string call) =>
+        GiveWay(
+            id,
+            call,
+            Strays.EnvironmentOf,
+            group =>
+            {
+                const int ofGroup = 1; // PRIO_PGRP
+                _ = Libc.setpriority(ofGroup, (uint)group, Polite);
+            },
+            ThreadsOf,
+            OwnPriority()
+        );
+
+    /// <summary>
+    /// Only for a process that shows the mark of this call, looked up right before every call. Ids below 2 and our own
+    /// are refused. 0 would be our own group. When in doubt, everybody keeps the priority they have. When we give way as
+    /// much ourselves, the program has that from us, and for root the call would take it away again.
+    /// </summary>
+    internal static void GiveWay(
+        int id,
+        string call,
+        Func<int, byte[]?> environmentOf,
+        Action<int> lower,
+        Func<int, IReadOnlyList<int>> threadsOf,
+        int ourPriority
+    )
     {
-        if (id < 2)
+        if (id < 2 || id == Environment.ProcessId || ourPriority >= Polite)
         {
             return;
         }
 
-        for (var look = 0; look < 20; look++)
+        for (var round = 0; round < GiveWayRounds; round++)
+        {
+            if (!LowerIfOurs(environmentOf, id, call, lower, first: round == 0))
+            {
+                return;
+            }
+
+            if (!threadsOf(id).Any(nice => nice < Polite))
+            {
+                return;
+            }
+        }
+    }
+
+    private static bool LowerIfOurs(
+        Func<int, byte[]?> environmentOf,
+        int id,
+        string call,
+        Action<int> lower,
+        bool first
+    )
+    {
+        for (var look = 0; look < (first ? 20 : 1); look++)
         {
             if (environmentOf(id) is { Length: > 0 } environment)
             {
                 if (Strays.IsOurs(id, environment, call))
                 {
                     lower(id);
+                    return true;
                 }
 
-                return;
+                return false;
             }
-            Thread.Sleep(1); // one that is just starting another program shows none for a moment
+
+            if (first && look < 19)
+            {
+                Thread.Sleep(1); // one that is just starting another program shows none for a moment
+            }
+        }
+
+        return false;
+    }
+
+    internal static IReadOnlyList<int> ThreadsOf(int id)
+    {
+        var priorities = new List<int>();
+        try
+        {
+            foreach (
+                var task in Directory
+                    .EnumerateDirectories($"/proc/{id.ToString(CultureInfo.InvariantCulture)}/task")
+                    .Take(MostThreads)
+            )
+            {
+                try
+                {
+                    if (NiceOf(File.ReadAllText(task + "/stat")) is { } nice)
+                    {
+                        priorities.Add(nice);
+                    }
+                }
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+                {
+                    // it ended while we looked
+                }
+            }
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            // the process ended, or we cannot look: there is no thread left to ask again for
+        }
+
+        return priorities;
+    }
+
+    private static int OwnPriority()
+    {
+        try
+        {
+            return NiceOf(File.ReadAllText("/proc/self/stat")) ?? 0;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return 0;
         }
     }
+
+    /// <summary>The name in the line can have spaces and brackets in it, so we count from its end. null: we cannot read it.</summary>
+    internal static int? NiceOf(string stat) =>
+        stat.Split(") ")[^1].Split(' ') is { Length: > 16 } fields
+        && int.TryParse(fields[16], NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var nice)
+            ? nice
+            : null;
 
     public long Room => _folders?.Room ?? 0;
 
