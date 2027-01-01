@@ -453,6 +453,180 @@ public class JudgeRunnerTests
         Assert.Empty(Directory.EnumerateFileSystemEntries(place.Tmp));
     }
 
+    [Theory]
+    [InlineData("without an end")]
+    [InlineData("with an end and a well-formed answer after it")]
+    [InlineData("empty")]
+    public async Task ARefusedFirstLineWhenTheProgramHasEndedIsStopped(string kind)
+    {
+        using var place = new Place();
+        var (body, first) = kind switch
+        {
+            "without an end" => ("printf 'no end'", "no end"),
+            "with an end and a well-formed answer after it" => (
+                $"echo Welcome\necho '{FakeProgram.RightStart}'\necho an-answer",
+                "Welcome"
+            ),
+            _ => ($"echo\necho '{FakeProgram.RightStart}'\necho an-answer", ""),
+        };
+        using var program = new FakeProgram(body);
+        var waited = false;
+        World.Is(
+            new()
+            {
+                BeforeStop = others =>
+                {
+                    others.GetAwaiter().GetResult();
+                    waited = true;
+                },
+                // Else we could be waiting already, and the limit would wake us as it always did.
+                BeforeAwait = all => all.WaitAsync(Ct),
+            }
+        );
+        RunResult r;
+        try
+        {
+            r = await place.Ask(program.Path);
+        }
+        finally
+        {
+            World.Is(new());
+        }
+
+        Assert.True(waited);
+        Assert.Equal(
+            (RunOutcome.Stopped, first, -1, "", false),
+            (r.Outcome, Text(r), r.ExitCode, r.StderrHead, r.Truncated)
+        );
+        var line = JsonDocument.Parse(Assert.Single(place.Line.TrimEnd('\n').Split('\n'))).RootElement;
+        Assert.Equal(
+            ("judge.claude", Encoding.UTF8.GetByteCount(first)),
+            (line.GetProperty("id").GetString(), line.GetProperty("bytes").GetInt32())
+        );
+    }
+
+    /// <summary>
+    /// The limit wakes us, we end the program, and only its end can show us the line. If it still does, the line was refused.
+    /// If it comes too late, there is no line. Never a limit that ran out together with a refused line.
+    /// </summary>
+    [Fact]
+    public async Task OutcomeAndLineFitTogetherWhenTheLimitEndsAPartOfALine()
+    {
+        using var place = new Place();
+        using var program = new FakeProgram("printf 'no end'\nexec sleep 5.01371203");
+        World.Is(new() { BeforeAwait = _ => Task.Delay(300, Ct) });
+        RunResult r;
+        try
+        {
+            // Task.Run: as in the program, where nothing stands between the limit and what it wakes.
+            r = await Task.Run(() => place.Ask(program.Path, limit: TimeSpan.FromMilliseconds(600)), Ct);
+        }
+        finally
+        {
+            World.Is(new());
+        }
+
+        // Which of the two comes depends on what the limit wakes first.
+        Assert.Contains((r.Outcome, Text(r)), new[] { (RunOutcome.Stopped, "no end"), (RunOutcome.Timeout, "") });
+    }
+
+    [Fact]
+    public async Task ARightFirstLineWhenTheProgramHasEndedStaysOk()
+    {
+        using var place = new Place();
+        using var program = new FakeProgram($"echo '{FakeProgram.RightStart}'\necho an-answer");
+        var waited = false;
+        World.Is(
+            new()
+            {
+                BeforeAwait = async all =>
+                {
+                    await all.WaitAsync(Ct);
+                    waited = true;
+                },
+            }
+        );
+        RunResult r;
+        try
+        {
+            r = await place.Ask(program.Path);
+        }
+        finally
+        {
+            World.Is(new());
+        }
+
+        Assert.True(waited);
+        Assert.Equal(
+            (RunOutcome.Ok, FakeProgram.RightStart + "\nan-answer\n", 0, "", false),
+            (r.Outcome, Text(r), r.ExitCode, r.StderrHead, r.Truncated)
+        );
+    }
+
+    [Fact]
+    public async Task AFinishedRunStaysOkWhenTheLimitEndsAtTheSameMoment()
+    {
+        using var place = new Place();
+        using var program = new FakeProgram($"echo '{FakeProgram.RightStart}'\necho an-answer");
+        using var stop = CancellationTokenSource.CreateLinkedTokenSource(Ct);
+        World.Is(
+            new()
+            {
+                BeforeAwait = async all =>
+                {
+                    await all.WaitAsync(Ct);
+                    stop.Cancel();
+                },
+            }
+        );
+        RunResult r;
+        try
+        {
+            r = await place.Ask(program.Path, ct: stop.Token);
+        }
+        finally
+        {
+            World.Is(new());
+        }
+
+        Assert.Equal((RunOutcome.Ok, FakeProgram.RightStart + "\nan-answer\n", 0), (r.Outcome, Text(r), r.ExitCode));
+    }
+
+    [Fact]
+    public async Task AFirstLineRefusedWhileTheProgramIsStillRunningIsStoppedAndGone()
+    {
+        const string marker = "5.01371201";
+        using var place = new Place();
+        using var program = new FakeProgram($"echo Welcome\nsleep {marker} & wait");
+        var clock = Stopwatch.StartNew();
+        var r = await place.Ask(program.Path);
+        Assert.Equal((RunOutcome.Stopped, "Welcome"), (r.Outcome, Text(r)));
+        Assert.True(clock.Elapsed < TimeSpan.FromSeconds(3), $"took {clock.Elapsed}");
+        Assert.False(JudgeRunnerTests.Runs(marker));
+        Assert.Empty(Directory.EnumerateFileSystemEntries(place.Tmp));
+    }
+
+    [Fact]
+    public async Task AFirstLineRefusedWhenTheProgramHasEndedLeavesNoChildBehind()
+    {
+        const string marker = "5.01371202";
+        using var place = new Place();
+        using var program = new FakeProgram($"(sleep {marker} &)\necho Welcome");
+        World.Is(new() { BeforeStop = others => others.GetAwaiter().GetResult() });
+        RunResult r;
+        try
+        {
+            r = await place.Ask(program.Path);
+        }
+        finally
+        {
+            World.Is(new());
+        }
+
+        Assert.Equal((RunOutcome.Stopped, "Welcome"), (r.Outcome, Text(r)));
+        Assert.False(JudgeRunnerTests.Runs(marker));
+    }
+
     [Fact]
     public async Task AStartWithoutAnEndIsCheckedToo()
     {

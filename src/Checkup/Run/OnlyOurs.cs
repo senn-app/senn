@@ -57,6 +57,12 @@ internal static class OnlyOurs
         /// <summary>Called after the checks, right before a program starts.</summary>
         public Action? BeforeStart { get; init; }
 
+        /// <summary>Called before a first line is refused and the run is ended, with the other tasks of the run.</summary>
+        public Action<Task>? BeforeStop { get; init; }
+
+        /// <summary>Called with the four tasks of a start, before we wait for them.</summary>
+        public Func<Task, Task>? BeforeAwait { get; init; }
+
         public string RootsHome { get; init; } = "/root";
     }
 
