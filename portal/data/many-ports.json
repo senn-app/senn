@@ -1,0 +1,1500 @@
+{
+  "format": "senn.view/v0-draft",
+  "server": "testhost",
+  "visit": {
+    "at": "2030-03-05T17:00:00Z",
+    "sentence": "We looked at 6 areas of this server. We only looked.",
+    "partly": null,
+    "compared_with": {
+      "kind": "weekly_note",
+      "at": "2030-03-03"
+    }
+  },
+  "answers": [
+    "intended",
+    "not_intended"
+  ],
+  "left_out": 0,
+  "questions": [
+    {
+      "id": "8b17492e006d7944",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "says": [
+        [
+          {
+            "name": "nc"
+          },
+          " listens on port 9100 (tcp) on every network of this server."
+        ],
+        "We cannot see whether a firewall or a login stops strangers.",
+        "If nobody outside needs it, it should not be open."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, let the program listen on 127.0.0.1 or on the private network only.",
+      "rows": [
+        "listener:tcp/0.0.0.0/9100"
+      ],
+      "earlier_answer": {
+        "says": "intended",
+        "why": "the monitoring server asks this port",
+        "at": "2030-03-05",
+        "changed": [
+          "You answered this on 5 March 2030 for port 9100 (tcp). It has changed since, so we ask again. Then: ",
+          {
+            "name": "node_exporter"
+          },
+          ". Now: ",
+          {
+            "name": "nc"
+          },
+          "."
+        ],
+        "then": "process:node_exporter"
+      },
+      "not_checked": null,
+      "reasons": {
+        "intended": [
+          "I know, and I accept it"
+        ],
+        "not_intended": [
+          "I did not know about it",
+          "It should be closed"
+        ]
+      },
+      "covers": "the port, the address and the program",
+      "until": "We do not ask again, unless another program listens there, or none, or another account opens it."
+    },
+    {
+      "id": "4244549e53e72404",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "says": [
+        [
+          "The image of ",
+          {
+            "name": "proxy"
+          },
+          " (",
+          {
+            "name": "proxy:2"
+          },
+          ") has known holes with a fix: 2 high, and there is a way in from anywhere."
+        ],
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes port 80 on every address.",
+          "Docker publishes port 443 on every address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "not_checked": null,
+      "earlier_answer": null,
+      "reasons": {
+        "intended": [
+          "There is no newer image yet",
+          "I know, and I accept it"
+        ],
+        "not_intended": [
+          "I did not know about it",
+          "It should get a newer image"
+        ]
+      },
+      "each": [
+        {
+          "id": "4244549e53e72404",
+          "name": "proxy",
+          "rows": [
+            "listener:tcp/0.0.0.0/443",
+            "listener:tcp/0.0.0.0/80",
+            "listener:tcp/127.0.0.1/2019"
+          ],
+          "covers": [
+            "the container ",
+            {
+              "name": "proxy"
+            },
+            ", and the known holes with a fix in its image as counted on 5 March 2030 (2 high). It is not for one hole alone, and not for other containers with the same image"
+          ],
+          "until": "We do not ask again, unless it gets more severe, or the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 10, 50 or 200."
+        }
+      ]
+    }
+  ],
+  "changed_without_question": [],
+  "tiles": [
+    {
+      "key": "open_questions",
+      "count": 2,
+      "leads_to": [
+        "8b17492e006d7944",
+        "4244549e53e72404"
+      ],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "known_holes",
+      "count": 3,
+      "leads_to": [
+        "4244549e53e72404",
+        "a1c5b0f2297d4e68",
+        "f69d1c406a6b65aa"
+      ],
+      "not_checked": 0,
+      "could_not_see": [
+        "We could not look into the image of ",
+        {
+          "name": "runner"
+        },
+        ", so there may be more."
+      ]
+    },
+    {
+      "key": "could_not_see",
+      "count": 3,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "answered",
+      "count": 7,
+      "leads_to": [
+        "2e94d7a06b1fc358",
+        "90bf3c5e72a81d46",
+        "c56a18e4f0d7329b",
+        "b72f90c4e1d85a36",
+        "a1c5b0f2297d4e68",
+        "f69d1c406a6b65aa",
+        "e31d7dd25c71c405"
+      ],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "since_last_visit",
+      "new": 1,
+      "gone": 1,
+      "without_question": 0,
+      "leads_to": [
+        "f69d1c406a6b65aa",
+        "c9d5dfb743ba28ef"
+      ],
+      "not_checked": 0,
+      "could_not_see": null
+    }
+  ],
+  "reach": {
+    "groups": [
+      {
+        "key": "anywhere",
+        "titles": [
+          "From anywhere"
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ],
+        "rows": [
+          {
+            "id": "listener:tcp/0.0.0.0/9100",
+            "title": 0,
+            "what": "port 9100 (tcp)",
+            "port": {
+              "number": 9100,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "process:nc"
+            ],
+            "rests_on": [
+              "It listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/22",
+            "title": 0,
+            "what": "port 22 (tcp)",
+            "port": {
+              "number": 22,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "process:sshd"
+            ],
+            "rests_on": [
+              "It listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/25",
+            "title": 0,
+            "what": "port 25 (tcp)",
+            "port": {
+              "number": 25,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "container:mail"
+            ],
+            "rests_on": [
+              "It listens on every address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": {
+              "says": "intended",
+              "why": "mail comes in here",
+              "at": "2030-03-05",
+              "covers": "the port and the container"
+            }
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/80",
+            "title": 0,
+            "what": "port 80 (tcp)",
+            "port": {
+              "number": 80,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "container:proxy"
+            ],
+            "rests_on": [
+              "It listens on every address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 2
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/443",
+            "title": 0,
+            "what": "port 443 (tcp)",
+            "port": {
+              "number": 443,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "container:proxy"
+            ],
+            "rests_on": [
+              "It listens on every address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 2
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/587",
+            "title": 0,
+            "what": "port 587 (tcp)",
+            "port": {
+              "number": 587,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "container:mail"
+            ],
+            "rests_on": [
+              "It listens on every address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": {
+              "says": "intended",
+              "why": "our mail programs send through it",
+              "at": "2030-03-05",
+              "covers": "the port and the container"
+            }
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/993",
+            "title": 0,
+            "what": "port 993 (tcp)",
+            "port": {
+              "number": 993,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "container:mail"
+            ],
+            "rests_on": [
+              "It listens on every address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": {
+              "says": "intended",
+              "why": "we read our mail through it",
+              "at": "2030-03-05",
+              "covers": "the port and the container"
+            }
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/2222",
+            "title": 0,
+            "what": "port 2222 (tcp)",
+            "port": {
+              "number": 2222,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "container:git"
+            ],
+            "rests_on": [
+              "It listens on every address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": {
+              "says": "intended",
+              "why": "people push their code here",
+              "at": "2030-03-05",
+              "covers": "the port and the container"
+            }
+          },
+          {
+            "id": "listener:udp/0.0.0.0/51820",
+            "title": 0,
+            "what": "port 51820 (udp)",
+            "port": {
+              "number": 51820,
+              "protocol": "udp"
+            },
+            "address": "all addresses",
+            "leads_to": [],
+            "rests_on": [
+              "It listens on every address."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": {
+              "says": "intended",
+              "why": "this is my WireGuard",
+              "at": "2030-03-05",
+              "covers": "the port and the address"
+            }
+          }
+        ]
+      },
+      {
+        "key": "unknown",
+        "titles": [
+          "Not known"
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "Not read: which ports are theirs.",
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ],
+        "rows": [
+          {
+            "id": "container:cache",
+            "title": 0,
+            "what": "cache",
+            "port": null,
+            "address": "the server's own network",
+            "leads_to": [],
+            "rests_on": [
+              "It uses the server's own network, so we cannot tell which ports are its own."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 1
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "container:runner",
+            "title": 0,
+            "what": "runner",
+            "port": null,
+            "address": "the server's own network",
+            "leads_to": [],
+            "rests_on": [
+              "It uses the server's own network, so we cannot tell which ports are its own."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": [
+              "We did not look into the image of ",
+              {
+                "name": "runner"
+              },
+              ", because the scanner for known holes (trivy) ended with an error."
+            ],
+            "answer": null
+          },
+          {
+            "id": "container:backup",
+            "title": 0,
+            "what": "backup",
+            "port": null,
+            "address": "the server's own network",
+            "leads_to": [],
+            "rests_on": [
+              "It uses the server's own network, so we cannot tell which ports are its own."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          }
+        ]
+      },
+      {
+        "key": "private",
+        "titles": [
+          [
+            "From the private network, unless container ",
+            {
+              "name": "proxy"
+            },
+            " passes it on"
+          ]
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "We do not know who is in the private network."
+        ],
+        "rows": [
+          {
+            "id": "listener:tcp/100.64.0.7/3000",
+            "title": 0,
+            "what": "port 3000 (tcp)",
+            "port": {
+              "number": 3000,
+              "protocol": "tcp"
+            },
+            "address": "100.64.0.7",
+            "leads_to": [
+              "container:charts"
+            ],
+            "rests_on": [
+              "It listens on a private address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/100.64.0.7/8081",
+            "title": 0,
+            "what": "port 8081 (tcp)",
+            "port": {
+              "number": 8081,
+              "protocol": "tcp"
+            },
+            "address": "100.64.0.7",
+            "leads_to": [
+              "container:admin"
+            ],
+            "rests_on": [
+              "It listens on a private address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/100.64.0.7/8443",
+            "title": 0,
+            "what": "port 8443 (tcp)",
+            "port": {
+              "number": 8443,
+              "protocol": "tcp"
+            },
+            "address": "100.64.0.7",
+            "leads_to": [],
+            "rests_on": [
+              "It listens on a private address."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/100.64.0.7/9090",
+            "title": 0,
+            "what": "port 9090 (tcp)",
+            "port": {
+              "number": 9090,
+              "protocol": "tcp"
+            },
+            "address": "100.64.0.7",
+            "leads_to": [
+              "container:metrics"
+            ],
+            "rests_on": [
+              "It listens on a private address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/100.64.0.7/19999",
+            "title": 0,
+            "what": "port 19999 (tcp)",
+            "port": {
+              "number": 19999,
+              "protocol": "tcp"
+            },
+            "address": "100.64.0.7",
+            "leads_to": [
+              "container:stats"
+            ],
+            "rests_on": [
+              "It listens on a private address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          }
+        ]
+      },
+      {
+        "key": "containers",
+        "titles": [
+          [
+            "Only from this server and its containers, unless container ",
+            {
+              "name": "proxy"
+            },
+            " passes it on"
+          ]
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "Not read: whether another container passes traffic on."
+        ],
+        "rows": [
+          {
+            "id": "container:shop-worker",
+            "title": 0,
+            "what": "shop-worker",
+            "port": null,
+            "address": "no port published",
+            "leads_to": [],
+            "rests_on": [
+              "No port published."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "container:imports",
+            "title": 0,
+            "what": "imports",
+            "port": null,
+            "address": "no port published",
+            "leads_to": [],
+            "rests_on": [
+              "No port published."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "container:thumbnails",
+            "title": 0,
+            "what": "thumbnails",
+            "port": null,
+            "address": "no port published",
+            "leads_to": [],
+            "rests_on": [
+              "No port published."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "container:scheduler",
+            "title": 0,
+            "what": "scheduler",
+            "port": null,
+            "address": "no port published",
+            "leads_to": [],
+            "rests_on": [
+              "No port published."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          }
+        ]
+      },
+      {
+        "key": "server",
+        "titles": [
+          [
+            "Only from this server, unless container ",
+            {
+              "name": "proxy"
+            },
+            " passes it on"
+          ]
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "Not read: whether another container passes traffic on."
+        ],
+        "rows": [
+          {
+            "id": "listener:udp/127.0.0.53/53",
+            "title": 0,
+            "what": "port 53 (udp)",
+            "port": {
+              "number": 53,
+              "protocol": "udp"
+            },
+            "address": "127.0.0.53",
+            "leads_to": [],
+            "rests_on": [
+              "It listens on this server's own address."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:udp/127.0.0.1/323",
+            "title": 0,
+            "what": "port 323 (udp)",
+            "port": {
+              "number": 323,
+              "protocol": "udp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [],
+            "rests_on": [
+              "It listens on this server's own address."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/1025",
+            "title": 0,
+            "what": "port 1025 (tcp)",
+            "port": {
+              "number": 1025,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "container:mailer"
+            ],
+            "rests_on": [
+              "It listens on this server's own address.",
+              "Docker publishes it there."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/2019",
+            "title": 0,
+            "what": "port 2019 (tcp)",
+            "port": {
+              "number": 2019,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "container:proxy"
+            ],
+            "rests_on": [
+              "It listens on this server's own address.",
+              "Docker publishes it there."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 2
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/3306",
+            "title": 0,
+            "what": "port 3306 (tcp)",
+            "port": {
+              "number": 3306,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "container:wiki-db"
+            ],
+            "rests_on": [
+              "It listens on this server's own address.",
+              "Docker publishes it there."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/4317",
+            "title": 0,
+            "what": "port 4317 (tcp)",
+            "port": {
+              "number": 4317,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "container:traces"
+            ],
+            "rests_on": [
+              "It listens on this server's own address.",
+              "Docker publishes it there."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/4318",
+            "title": 0,
+            "what": "port 4318 (tcp)",
+            "port": {
+              "number": 4318,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "container:traces"
+            ],
+            "rests_on": [
+              "It listens on this server's own address.",
+              "Docker publishes it there."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/5432",
+            "title": 0,
+            "what": "port 5432 (tcp)",
+            "port": {
+              "number": 5432,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "container:db"
+            ],
+            "rests_on": [
+              "It listens on this server's own address.",
+              "Docker publishes it there."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 9
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/5433",
+            "title": 0,
+            "what": "port 5433 (tcp)",
+            "port": {
+              "number": 5433,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "container:git-db"
+            ],
+            "rests_on": [
+              "It listens on this server's own address.",
+              "Docker publishes it there."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/6060",
+            "title": 0,
+            "what": "port 6060 (tcp)",
+            "port": {
+              "number": 6060,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "container:metrics"
+            ],
+            "rests_on": [
+              "It listens on this server's own address.",
+              "Docker publishes it there."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/6379",
+            "title": 0,
+            "what": "port 6379 (tcp)",
+            "port": {
+              "number": 6379,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "container:queue"
+            ],
+            "rests_on": [
+              "It listens on this server's own address.",
+              "Docker publishes it there."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/7700",
+            "title": 0,
+            "what": "port 7700 (tcp)",
+            "port": {
+              "number": 7700,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "container:search"
+            ],
+            "rests_on": [
+              "It listens on this server's own address.",
+              "Docker publishes it there."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/8000",
+            "title": 0,
+            "what": "port 8000 (tcp)",
+            "port": {
+              "number": 8000,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "container:shop"
+            ],
+            "rests_on": [
+              "It listens on this server's own address.",
+              "Docker publishes it there."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/8025",
+            "title": 0,
+            "what": "port 8025 (tcp)",
+            "port": {
+              "number": 8025,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "container:mailer"
+            ],
+            "rests_on": [
+              "It listens on this server's own address.",
+              "Docker publishes it there."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/9000",
+            "title": 0,
+            "what": "port 9000 (tcp)",
+            "port": {
+              "number": 9000,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "container:files"
+            ],
+            "rests_on": [
+              "It listens on this server's own address.",
+              "Docker publishes it there."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/9001",
+            "title": 0,
+            "what": "port 9001 (tcp)",
+            "port": {
+              "number": 9001,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "container:files"
+            ],
+            "rests_on": [
+              "It listens on this server's own address.",
+              "Docker publishes it there."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          }
+        ]
+      }
+    ],
+    "below": [
+      "We read this from inside the server. We could not read the firewall, and we did not test from the internet, so 'anywhere' means 'not limited by the program itself'."
+    ]
+  },
+  "could_not_see": [
+    [
+      "Known holes in the images of Docker containers: the image of ",
+      {
+        "name": "runner"
+      },
+      ": we did not look into it, because the scanner for known holes (trivy) ended with an error."
+    ],
+    "Java archives in the images: the scanner for known holes (trivy) does not look into them unless you turn that on. If you want that, type on the server: senn plugin on known-holes --java, with --program and --list. It needs a second list. The page docs/known-holes.md of Senn has the command for it.",
+    "Some certificates: we asked 100.64.0.7:8443 and got none."
+  ],
+  "seen_in_part": [],
+  "everything": [
+    {
+      "id": "2e94d7a06b1fc358",
+      "rule": "R-REACH-03",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "says": [
+        [
+          "Docker publishes port 25 of ",
+          {
+            "name": "mail"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes port 25 on every address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If it should not be open to everybody: publish the port on 127.0.0.1 if only this server needs it, or let the web server pass it on if it is a website.",
+      "rows": [
+        "listener:tcp/0.0.0.0/25"
+      ],
+      "answer": {
+        "says": "intended",
+        "why": "mail comes in here",
+        "at": "2030-03-05",
+        "covers": "the port and the container",
+        "until": "We do not ask again, unless it gets more severe, or its container runs another image."
+      },
+      "not_checked": null
+    },
+    {
+      "id": "90bf3c5e72a81d46",
+      "rule": "R-REACH-03",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "says": [
+        [
+          "Docker publishes port 587 of ",
+          {
+            "name": "mail"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes port 587 on every address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If it should not be open to everybody: publish the port on 127.0.0.1 if only this server needs it, or let the web server pass it on if it is a website.",
+      "rows": [
+        "listener:tcp/0.0.0.0/587"
+      ],
+      "answer": {
+        "says": "intended",
+        "why": "our mail programs send through it",
+        "at": "2030-03-05",
+        "covers": "the port and the container",
+        "until": "We do not ask again, unless it gets more severe, or its container runs another image."
+      },
+      "not_checked": null
+    },
+    {
+      "id": "c56a18e4f0d7329b",
+      "rule": "R-REACH-03",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "says": [
+        [
+          "Docker publishes port 993 of ",
+          {
+            "name": "mail"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes port 993 on every address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If it should not be open to everybody: publish the port on 127.0.0.1 if only this server needs it, or let the web server pass it on if it is a website.",
+      "rows": [
+        "listener:tcp/0.0.0.0/993"
+      ],
+      "answer": {
+        "says": "intended",
+        "why": "we read our mail through it",
+        "at": "2030-03-05",
+        "covers": "the port and the container",
+        "until": "We do not ask again, unless it gets more severe, or its container runs another image."
+      },
+      "not_checked": null
+    },
+    {
+      "id": "b72f90c4e1d85a36",
+      "rule": "R-REACH-03",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "says": [
+        [
+          "Docker publishes port 2222 of ",
+          {
+            "name": "git"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes port 2222 on every address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If it should not be open to everybody: publish the port on 127.0.0.1 if only this server needs it, or let the web server pass it on if it is a website.",
+      "rows": [
+        "listener:tcp/0.0.0.0/2222"
+      ],
+      "answer": {
+        "says": "intended",
+        "why": "people push their code here",
+        "at": "2030-03-05",
+        "covers": "the port and the container",
+        "until": "We do not ask again, unless it gets more severe, or its container runs another image."
+      },
+      "not_checked": null
+    },
+    {
+      "id": "a1c5b0f2297d4e68",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "says": [
+        [
+          "The image of ",
+          {
+            "name": "cache"
+          },
+          " (",
+          {
+            "name": "cache:7"
+          },
+          ") has known holes with a fix: 1 high."
+        ],
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": "We do not know from where it can be reached, so we count it as open to anywhere.",
+      "severity": "low",
+      "reach": {
+        "group": "unknown",
+        "rests_on": [
+          "It uses the server's own network, so we cannot tell which ports are its own."
+        ],
+        "not_read": [
+          "Not read: which ports are theirs.",
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "not_checked": null,
+      "each": [
+        {
+          "id": "a1c5b0f2297d4e68",
+          "name": "cache",
+          "rows": [
+            "container:cache"
+          ],
+          "answer": {
+            "says": "intended",
+            "why": "a new image comes on Sunday",
+            "at": "2030-03-05",
+            "covers": [
+              "the container ",
+              {
+                "name": "cache"
+              },
+              ", and the known holes with a fix in its image as counted on 5 March 2030 (1 high). It is not for one hole alone, and not for other containers with the same image"
+            ],
+            "until": "We do not ask again, unless it gets more severe, or the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 10, 50 or 200."
+          }
+        }
+      ]
+    },
+    {
+      "id": "f69d1c406a6b65aa",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "says": [
+        [
+          "The image of ",
+          {
+            "name": "db"
+          },
+          " (",
+          {
+            "name": "db:17"
+          },
+          ") has known holes with a fix: 9 high."
+        ],
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": [
+        "No way in from outside that we saw, unless container ",
+        {
+          "name": "proxy"
+        },
+        " passes it on."
+      ],
+      "severity": "low",
+      "reach": {
+        "group": "server",
+        "rests_on": [
+          "Docker publishes port 5432 on 127.0.0.1 only."
+        ],
+        "not_read": [
+          "Not read: whether another container passes traffic on."
+        ]
+      },
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "since": "new",
+      "not_checked": null,
+      "each": [
+        {
+          "id": "f69d1c406a6b65aa",
+          "name": "db",
+          "rows": [
+            "listener:tcp/127.0.0.1/5432"
+          ],
+          "answer": {
+            "says": "intended",
+            "why": "only the shop uses it",
+            "at": "2030-03-05",
+            "covers": [
+              "the container ",
+              {
+                "name": "db"
+              },
+              ", and the known holes with a fix in its image as counted on 5 March 2030 (9 high). It is not for one hole alone, and not for other containers with the same image"
+            ],
+            "until": "We do not ask again, unless it gets more severe, or the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 10, 50 or 200."
+          }
+        }
+      ]
+    },
+    {
+      "id": "e31d7dd25c71c405",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "says": [
+        "We cannot see what holds port 51820 (udp, usually WireGuard) on every network of this server.",
+        [
+          "On a server with the WireGuard device ",
+          {
+            "name": "wg0"
+          },
+          ", that is usually the port of that device."
+        ],
+        "If you use WireGuard, leave it as it is."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "low",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every address."
+        ],
+        "not_read": [
+          "Not read: which program holds this port.",
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": null,
+      "rows": [
+        "listener:udp/0.0.0.0/51820"
+      ],
+      "answer": {
+        "says": "intended",
+        "why": "this is my WireGuard",
+        "at": "2030-03-05",
+        "covers": "the port and the address",
+        "until": "We do not ask again, unless we see which program listens there, or another account opens it, or the device it may belong to is not up any more."
+      },
+      "not_checked": null
+    },
+    {
+      "id": "c9d5dfb743ba28ef",
+      "rule": "R-REACH-01",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "says": [
+        "We cannot see what holds port 9300 (tcp) on every network of this server (came and went)"
+      ],
+      "why_here": null,
+      "severity": null,
+      "reach": null,
+      "what_to_do": null,
+      "rows": [],
+      "answer": null,
+      "since": "gone",
+      "not_checked": null
+    }
+  ]
+}

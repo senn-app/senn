@@ -1,0 +1,72 @@
+{
+  "class_uid": 2004,
+  "category_uid": 2,
+  "activity_id": 1,
+  "type_uid": 200401,
+  "time": 1898942400000,
+  "severity_id": 3,
+  "status_id": 1,
+  "metadata": {
+    "version": "1.10.0",
+    "product": {
+      "name": "Senn",
+      "version": "0.1.0"
+    }
+  },
+  "finding_info": {
+    "uid": "8b17492e006d7944",
+    "title": "node_exporter listens on port 9100 (tcp) on every network of this server",
+    "desc": "A program listens on an address that is not limited to this server or its private network. We cannot see whether a firewall or a login stops strangers.",
+    "types": [
+      "too_much_reachable"
+    ],
+    "first_seen_time": 1898942400000,
+    "last_seen_time": 1898942400000,
+    "analytic": {
+      "uid": "R-REACH-02",
+      "type_id": 1
+    }
+  },
+  "resources": [
+    {
+      "type": "listener",
+      "uid": "tcp/0.0.0.0/9100",
+      "name": "port 9100 (tcp)"
+    }
+  ],
+  "remediation": {
+    "desc": "If nobody outside needs it, let the program listen on 127.0.0.1 or on the private network only."
+  },
+  "unmapped": {
+    "senn": {
+      "format": "senn.record/v0",
+      "kind": "too_much_reachable",
+      "proposal": {
+        "action": "bind_to_loopback",
+        "target": "tcp/0.0.0.0/9100",
+        "effect": "Only programs on this server, or on the private network, can reach it."
+      },
+      "undo": {
+        "possible": "yes",
+        "how": "Put the old address back in the program\u0027s settings and restart it."
+      },
+      "decision": {
+        "owner": "you",
+        "needs_approval": true
+      },
+      "evidence": [
+        {
+          "probe": "host.listeners",
+          "sight": "seen",
+          "seen_at": "2030-03-05T12:00:00+00:00",
+          "facts": {
+            "proto": "tcp",
+            "port": "9100",
+            "addresses": "*",
+            "process": "node_exporter"
+          }
+        }
+      ]
+    }
+  }
+}

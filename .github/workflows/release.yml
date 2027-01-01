@@ -1,0 +1,96 @@
+name: Release
+
+# Starts on a tag such as v0.1.0. Before that, a pull request puts 0.1.0 into versions.json.
+# When it stopped half way, "Re-run all jobs" finishes it.
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: May this version be released?
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.look.outputs.version }}
+      private: ${{ steps.look.outputs.private }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          .github/scripts/release.sh check "$GITHUB_REF_NAME"
+          private=$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)
+          echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          echo "private=$private" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build and test
+    needs: check
+    permissions:
+      contents: read
+    uses: ./.github/workflows/build.yml
+    with:
+      version: ${{ needs.check.outputs.version }}
+
+  attest:
+    name: Attest where the files come from
+    needs: [check, build]
+    # GitHub does this for public repositories only.
+    if: needs.check.outputs.private == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+      attestations: write
+    steps:
+      # The sums come from the jobs that built the files. So nothing that touched a file later can be attested.
+      - name: Write down what was built
+        env:
+          SUMS: ${{ needs.build.outputs.sums }}
+        run: echo "$SUMS" | sed '/^$/d' | tee sums.txt
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: sums.txt
+
+  release:
+    name: Make the release
+    needs: [check, build, attest]
+    # Also when "attest" was skipped. The first step looks whether it may have been.
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: The files are attested, or the repository is private
+        env:
+          ATTESTED: ${{ needs.attest.result }}
+          PRIVATE: ${{ needs.check.outputs.private }}
+        run: |
+          echo "private: $PRIVATE, attest: $ATTESTED"
+          [ "$ATTESTED" = success ] || { [ "$PRIVATE" = true ] && [ "$ATTESTED" = skipped ]; }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: senn-linux-*
+          merge-multiple: true
+          path: files
+      - name: Fill a draft, then publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUMS: ${{ needs.build.outputs.sums }}
+        run: .github/scripts/release.sh make "$GITHUB_REF_NAME" files

@@ -1,0 +1,1 @@
+{"items":[{"metadata":{"namespace":"shop","name":"web"},"spec":{"type":"NodePort","clusterIP":"10.43.0.9","selector":{"app":"web"},"ports":[{"port":80,"nodePort":30080,"protocol":"TCP"}]}}]}

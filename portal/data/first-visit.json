@@ -1,0 +1,416 @@
+{
+  "format": "senn.view/v0-draft",
+  "server": "testhost",
+  "visit": {
+    "at": "2030-03-05T17:00:00Z",
+    "sentence": "We looked at 6 areas of this server. We only looked.",
+    "partly": null,
+    "compared_with": null
+  },
+  "answers": [
+    "intended",
+    "not_intended"
+  ],
+  "left_out": 0,
+  "questions": [
+    {
+      "id": "8b17492e006d7944",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "says": [
+        [
+          {
+            "name": "node_exporter"
+          },
+          " listens on port 9100 (tcp) on every network of this server."
+        ],
+        "We cannot see whether a firewall or a login stops strangers.",
+        "If nobody outside needs it, it should not be open."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, let the program listen on 127.0.0.1 or on the private network only.",
+      "rows": [
+        "listener:tcp/0.0.0.0/9100"
+      ],
+      "not_checked": null,
+      "reasons": {
+        "intended": [
+          "I know, and I accept it"
+        ],
+        "not_intended": [
+          "I did not know about it",
+          "It should be closed"
+        ]
+      },
+      "covers": "the port, the address and the program",
+      "until": "We do not ask again, unless another program listens there, or none, or another account opens it.",
+      "earlier_answer": null
+    },
+    {
+      "id": "4244549e53e72404",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "says": [
+        [
+          "The image of ",
+          {
+            "name": "proxy"
+          },
+          " (",
+          {
+            "name": "proxy:2"
+          },
+          ") has known holes with a fix: 3 high, and there is a way in from anywhere."
+        ],
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes port 443 on every address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "not_checked": null,
+      "earlier_answer": null,
+      "reasons": {
+        "intended": [
+          "There is no newer image yet",
+          "I know, and I accept it"
+        ],
+        "not_intended": [
+          "I did not know about it",
+          "It should get a newer image"
+        ]
+      },
+      "each": [
+        {
+          "id": "4244549e53e72404",
+          "name": "proxy",
+          "rows": [
+            "listener:tcp/0.0.0.0/443"
+          ],
+          "covers": [
+            "the container ",
+            {
+              "name": "proxy"
+            },
+            ", and the known holes with a fix in its image as counted on 5 March 2030 (3 high). It is not for one hole alone, and not for other containers with the same image"
+          ],
+          "until": "We do not ask again, unless it gets more severe, or the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 10, 50 or 200."
+        }
+      ]
+    },
+    {
+      "id": "f69d1c406a6b65aa",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "says": [
+        [
+          "The image of ",
+          {
+            "name": "db"
+          },
+          " (",
+          {
+            "name": "db:17"
+          },
+          ") has known holes with a fix: 9 high."
+        ],
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": [
+        "No way in from outside that we saw, unless container ",
+        {
+          "name": "proxy"
+        },
+        " passes it on."
+      ],
+      "severity": "low",
+      "reach": {
+        "group": "server",
+        "rests_on": [
+          "Docker publishes port 5432 on 127.0.0.1 only."
+        ],
+        "not_read": [
+          "Not read: whether another container passes traffic on."
+        ]
+      },
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "not_checked": null,
+      "earlier_answer": null,
+      "reasons": {
+        "intended": [
+          "There is no newer image yet",
+          "I know, and I accept it"
+        ],
+        "not_intended": [
+          "I did not know about it",
+          "It should get a newer image"
+        ]
+      },
+      "each": [
+        {
+          "id": "f69d1c406a6b65aa",
+          "name": "db",
+          "rows": [
+            "listener:tcp/127.0.0.1/5432"
+          ],
+          "covers": [
+            "the container ",
+            {
+              "name": "db"
+            },
+            ", and the known holes with a fix in its image as counted on 5 March 2030 (9 high). It is not for one hole alone, and not for other containers with the same image"
+          ],
+          "until": "We do not ask again, unless it gets more severe, or the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 10, 50 or 200."
+        }
+      ]
+    }
+  ],
+  "changed_without_question": [],
+  "tiles": [
+    {
+      "key": "open_questions",
+      "count": 3,
+      "leads_to": [
+        "8b17492e006d7944",
+        "4244549e53e72404",
+        "f69d1c406a6b65aa"
+      ],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "known_holes",
+      "count": 2,
+      "leads_to": [
+        "4244549e53e72404",
+        "f69d1c406a6b65aa"
+      ],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "could_not_see",
+      "count": 1,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "answered",
+      "count": 0,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "since_last_visit",
+      "new": null,
+      "gone": null,
+      "without_question": null,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    }
+  ],
+  "reach": {
+    "groups": [
+      {
+        "key": "anywhere",
+        "titles": [
+          "From anywhere"
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ],
+        "rows": [
+          {
+            "id": "listener:tcp/0.0.0.0/22",
+            "title": 0,
+            "what": "port 22 (tcp)",
+            "port": {
+              "number": 22,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "process:sshd"
+            ],
+            "rests_on": [
+              "It listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/443",
+            "title": 0,
+            "what": "port 443 (tcp)",
+            "port": {
+              "number": 443,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "container:proxy"
+            ],
+            "rests_on": [
+              "It listens on every address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 3
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/9100",
+            "title": 0,
+            "what": "port 9100 (tcp)",
+            "port": {
+              "number": 9100,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "process:node_exporter"
+            ],
+            "rests_on": [
+              "It listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          }
+        ]
+      },
+      {
+        "key": "unknown",
+        "titles": [
+          "Not known"
+        ],
+        "could_not_see": null,
+        "not_read": [],
+        "rows": []
+      },
+      {
+        "key": "private",
+        "titles": [
+          "From the private network"
+        ],
+        "could_not_see": null,
+        "not_read": [],
+        "rows": []
+      },
+      {
+        "key": "containers",
+        "titles": [
+          "Only from this server and its containers"
+        ],
+        "could_not_see": null,
+        "not_read": [],
+        "rows": []
+      },
+      {
+        "key": "server",
+        "titles": [
+          [
+            "Only from this server, unless container ",
+            {
+              "name": "proxy"
+            },
+            " passes it on"
+          ]
+        ],
+        "could_not_see": null,
+        "not_read": [],
+        "rows": [
+          {
+            "id": "listener:udp/127.0.0.53/53",
+            "title": 0,
+            "what": "port 53 (udp)",
+            "port": {
+              "number": 53,
+              "protocol": "udp"
+            },
+            "address": "127.0.0.53",
+            "leads_to": [
+              "process:systemd-resolved"
+            ],
+            "rests_on": [
+              "It listens on this server's own address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/5432",
+            "title": 0,
+            "what": "port 5432 (tcp)",
+            "port": {
+              "number": 5432,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "container:db"
+            ],
+            "rests_on": [
+              "It listens on this server's own address.",
+              "Docker publishes it there."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on."
+            ],
+            "known_holes": {
+              "critical": 0,
+              "high": 9
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          }
+        ]
+      }
+    ],
+    "below": [
+      "We read this from inside the server. We could not read the firewall, and we did not test from the internet, so 'anywhere' means 'not limited by the program itself'."
+    ]
+  },
+  "could_not_see": [
+    "Java archives in the images: the scanner for known holes (trivy) does not look into them unless you turn that on. If you want that, type on the server: senn plugin on known-holes --java, with --program and --list. It needs a second list. The page docs/known-holes.md of Senn has the command for it."
+  ],
+  "seen_in_part": [],
+  "everything": []
+}

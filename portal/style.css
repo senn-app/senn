@@ -1,0 +1,449 @@
+/* Everything that makes the look is here: fonts, colours, corners, lines, sizes and spacing.
+   The rules below only use these values. */
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("fonts/atkinson-next.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Mono"; src: url("fonts/atkinson-mono.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+
+:root {
+  --font-text: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-code: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --tight: -0.01em;
+
+  /* White, black and one turquoise. The turquoise means: this one asks you. The text on it is always ink. */
+  --ink: #17191A;
+  --grey: #5B6265;
+  --paper: #FFFFFF;
+  --ground: #F4F5F5;
+  --ground-hover: #ECEEEE;
+  --wall: #ECEEEE;
+  --line: #D9DCDD;
+  --line-name: #B9BEC0;
+  --line-wire: #8E9698;
+  --asks: #7CCFC8;
+  color-scheme: light;
+
+  --edge: 1px;
+  --edge-drawn: 1.5px;
+  /* The boxes that a question is about, so that they can be told without the colour. */
+  --edge-asks: 3px;
+  --corner-card: 6px;
+  --corner-inside: 4px;
+  --corner-wall: 16px;
+
+  --size-code: 0.8125rem;
+  --size-tiny: 0.875rem;
+  --size-small: 0.9375rem;
+  --size-text: 1.0625rem;
+  --size-question: 1.1875rem;
+  --size-heading: 1.25rem;
+  --size-number: 1.625rem;
+  --size-name: 1.625rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.375rem;
+  --space-3: 0.5rem;
+  --space-4: 0.625rem;
+  --space-5: 0.75rem;
+  --space-6: 0.875rem;
+  --space-7: 1rem;
+  --space-8: 1.5rem;
+  --space-9: 2.5rem;
+  --space-10: 2.75rem;
+  --space-11: 4rem;
+
+  --width-page: 76rem;
+  --width-text: 46rem;
+  --width-left: 25rem;
+  /* The map: a door, and where the wall runs behind it. */
+  --door: 6.5rem;
+  --door-desk: 7rem;
+  --wall-phone: 3.25rem;
+  --wall-desk: 16rem;
+  --label-desk: 11.5rem;
+
+  --quick: 160ms;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--size-text)/1.45 var(--font-text); overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+/* Where the page itself puts the focus, the line is only for people who use the keyboard. */
+[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
+
+.top, main, footer { width: min(var(--width-page), 100% - 2rem); margin-inline: auto; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-7); padding-top: var(--space-6); }
+.top a { padding-block: var(--space-3); color: var(--ink); text-underline-offset: 0.18em; }
+.top img { display: block; width: 5.125rem; height: auto; }
+/* Its width in text sizes decides between the phone and the desk, so larger text gets the column. */
+main { container: page / inline-size; padding-bottom: var(--space-8); }
+
+h1, h2, h3, h4, h5, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+h2 { margin: var(--space-8) 0 var(--space-4); font-size: var(--size-heading); line-height: 1.25; }
+h3, h4, h5 { font-size: var(--size-text); }
+ul, ol { list-style: none; }
+code { color: var(--grey); font: var(--size-code) var(--font-code); }
+button, input { color: inherit; font: inherit; }
+button { cursor: pointer; }
+
+.small { color: var(--grey); font-size: var(--size-small); }
+.typed { white-space: pre-line; }
+.unchecked { padding-left: var(--space-4); border-left: 3px solid var(--ink); }
+.said { font-size: var(--size-small); }
+.facts code, .part-name code { font-weight: 400; }
+.map-doubt { max-width: var(--width-text); margin-bottom: var(--space-5); }
+.nothing > p + p { margin-top: var(--space-1); }
+.map-head { max-width: var(--width-text); margin-bottom: var(--space-5); }
+.foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-7); }
+.whole { display: inline-block; max-width: 100%; }
+/* A name in a sentence: the eye sees where it begins and where it ends. */
+.named, .unsplit { padding: 0 0.25em; border: var(--edge) solid var(--line-name); border-radius: var(--corner-inside); color: var(--ink); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* On the turquoise the light line is too weak, and on a tile that is open the ink is the ground. */
+/* A name is one piece. It goes to the next line whole, and only one that is longer than a line breaks inside, with room for the
+   full stop behind it. The browser may break a line at such a box, so the full stop and a bracket are held to it. Its frame makes
+   no line higher. */
+.kept { white-space: nowrap; }
+.named { display: inline-block; max-width: calc(100% - 1em); margin-block: calc(-1 * var(--edge)); white-space: normal; }
+/* Otherwise Firefox and Safari leave out the blank before a name that goes to the next line, when they give the text to somebody. */
+:has(> .kept) { white-space: pre-wrap; }
+.question > :not(.inset) :is(.named, .unsplit) { border-color: var(--ink); }
+.tile :is(.named, .unsplit) { color: inherit; }
+/* What an answer is for, and until when. The line runs beside all of it, so that no part of it looks like the page speaking. */
+.held { display: block; padding-left: var(--space-3); border-left: var(--edge) solid currentColor; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.link { min-height: 2.75rem; padding: 0; border: 0; background: none; text-align: left; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.link:hover { text-decoration-thickness: 2px; }
+.facts { font-size: var(--size-small); }
+.facts > div + div { margin-top: var(--space-3); }
+.facts dt { font-weight: 700; }
+.box, .nothing, .noted { padding: var(--space-7); border: var(--edge) solid var(--line); border-radius: var(--corner-card); }
+
+.server { margin-top: var(--space-7); }
+.server h1 { font-size: var(--size-name); font-weight: 700; line-height: 1.15; letter-spacing: var(--tight); }
+.broken { margin-top: var(--space-8); }
+
+/* The card that asks */
+.question { container: card / inline-size; max-width: var(--width-text); padding: var(--space-7); border-radius: var(--corner-card); background: var(--asks); }
+.question > * + *, .reasons > * + *, .part > * + *, .inset > * + * { margin-top: var(--space-5); }
+.part > .not-yet:empty { margin-top: 0; }
+.question :is(.small, code) { color: var(--ink); }
+.question .inset code { color: var(--grey); }
+.question .heading { font-size: var(--size-question); line-height: 1.3; }
+.question .says p { margin-top: 0.3rem; }
+.inset { padding: var(--space-5) 0.8125rem; border-radius: var(--corner-inside); background: var(--paper); font-size: var(--size-small); line-height: 1.35; }
+.inset .note { color: var(--grey); }
+.inset > :is(.note, .doubt) { margin-top: var(--space-3); }
+.part-name, .ask { font-weight: 700; }
+.part + .part { padding-top: var(--space-5); border-top: var(--edge) solid var(--ink); }
+.two { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.answer, .chip, .save, .own input { min-height: 2.75rem; padding: var(--space-3) var(--space-6); border: 0; border-radius: var(--corner-inside); background: var(--paper); }
+.answer { flex: 1; min-height: 3rem; font-weight: 600; overflow-wrap: break-word; }
+.answer[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.part > .reasons { margin-top: var(--space-3); }
+.chip { text-align: left; }
+.chip:hover, .save:hover, .answer:hover:not([aria-pressed="true"]) { background: var(--ground-hover); }
+.own > div { display: flex; gap: var(--space-3); }
+.own label { display: block; margin-bottom: var(--space-3); }
+.own label.hidden { margin: 0; }
+.own input { flex: 1; min-width: 0; padding-inline: var(--space-5); }
+.save { font-weight: 600; }
+.todo { font-size: var(--size-small); }
+
+.question .fold { margin-top: var(--space-2); margin-bottom: calc(-1 * var(--space-3)); }
+.fold-button { display: flex; align-items: center; justify-content: space-between; gap: var(--space-7); width: 100%; min-height: 2.75rem; padding: 0; border: 0; background: none; text-align: left; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.fold-button:hover { text-decoration-thickness: 2px; }
+.fold-button::after { content: ""; flex: none; width: 0.6rem; height: 0.6rem; margin-right: var(--space-1); border: solid var(--ink); border-width: 0 2px 2px 0; transform: translateY(-0.15rem) rotate(45deg); }
+.fold-button[aria-expanded="true"]::after { transform: translateY(0.1rem) rotate(225deg); }
+.inner { padding-bottom: var(--space-3); }
+
+/* Two questions that are one item in the note are one card. */
+.question:has(+ .question) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.question + .question { border-top: var(--edge) solid var(--ink); border-top-left-radius: 0; border-top-right-radius: 0; }
+
+/* The line to type on the server. One tap marks all of it. */
+.command { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: stretch; }
+.command code { flex: 1 1 auto; display: flex; align-items: center; min-height: 2.75rem; padding: var(--space-3) var(--space-5); border-radius: var(--corner-inside); background: var(--paper); color: var(--ink); font-size: var(--size-tiny); -webkit-user-select: all; user-select: all; }
+/* In the other font the two dashes of --why look like one. */
+.command + .small .whole { font-family: var(--font-code); }
+.part > .copied:empty { margin-top: 0; }
+
+/* The drawing in the card. Where there is no room beside each other, its pieces stand below each other. */
+.name { max-width: 100%; padding: var(--space-1) var(--space-4); border: var(--edge-drawn) solid var(--ink); border-radius: var(--corner-card); background: var(--paper); font-weight: 600; font-variant-numeric: tabular-nums; }
+.name small { font-weight: 400; }
+.name.none { color: var(--grey); font-weight: 400; }
+.name.hot { border-width: var(--edge-asks); background: var(--asks); color: var(--ink); }
+.piece, .piece-many { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.piece .then { border-color: var(--line-name); color: var(--grey); }
+.piece-many li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) 0; position: relative; }
+.piece-many li + li { margin-top: var(--space-3); }
+.piece-many .wire { flex: none; width: var(--space-7); border-top: var(--edge-drawn) solid var(--ink); }
+/* So that no line has only the last word or two. */
+.long .from { text-wrap: balance; }
+@container card (min-width: 15rem) {
+  /* Where from stands above, and its line leads into the row below. */
+  .piece { display: grid; grid-template-columns: var(--space-7) auto minmax(var(--space-3), 1fr) fit-content(60%); align-items: center; gap: var(--space-3) 0; }
+  .piece .from { grid-column: 1 / -1; }
+  .piece .from, .piece-many .from { line-height: 1.2; overflow-wrap: break-word; }
+  .piece .name:not(.now, .then) { white-space: nowrap; }
+  .piece .wire { border-top: var(--edge-drawn) solid var(--ink); }
+  .piece .now, .piece .then { justify-self: stretch; text-align: center; }
+  .piece .then { grid-column: 4; }
+  .piece .was { grid-column: 2 / 4; align-self: start; height: 1.1rem; margin: calc(-1 * var(--space-3)) 0 0 2.9rem; border: solid var(--line-wire); border-width: 0 0 var(--edge-drawn) var(--edge-drawn); border-radius: 0 0 0 var(--corner-card); }
+  /* A long name makes the first row high. The line then starts at the port, and not at the end of the row. */
+  .piece .name:not(.now, .then) { grid-area: 2 / 2; position: relative; z-index: 1; }
+  .piece:has(.was)::after { content: ""; grid-area: 2 / 2; align-self: end; height: 50%; margin-left: 2.9rem; border-left: var(--edge-drawn) solid var(--line-wire); }
+  .piece-many { flex-direction: row; align-items: center; gap: 0; }
+  .piece-many .from { flex: 0 1 8.5rem; padding-right: var(--space-4); }
+  .piece-many ul { flex: 1; min-width: 0; }
+  .piece-many li { padding-left: var(--space-7); }
+  .piece-many li::before { content: ""; position: absolute; top: 50%; left: 0; width: var(--space-7); border-top: var(--edge-drawn) solid var(--ink); }
+  /* One line down, from the middle of the first box to the middle of the last one. */
+  .piece-many li:not(:only-child)::after { content: ""; position: absolute; top: 0; bottom: calc(-1 * var(--space-3)); left: 0; border-left: var(--edge-drawn) solid var(--ink); }
+  .piece-many li:first-child::after { top: 50%; }
+  .piece-many li:last-child::after { bottom: 50%; }
+  .piece-many.long { flex-direction: column; align-items: stretch; gap: var(--space-3); }
+  .piece-many.long .from { flex: none; padding-right: 0; }
+}
+/* Beside the row there is only a narrow column, so a long title stays above it. */
+@container card (min-width: 20rem) {
+  .piece:not(.long) { grid-template-columns: min-content minmax(var(--space-3), 1fr) auto minmax(var(--space-3), 1fr) fit-content(50%); }
+  .piece:not(.long) .from { grid-column: auto; }
+  .piece:not(.long) .name:not(.now, .then), .piece:not(.long):has(.was)::after { grid-area: 1 / 3; }
+  .piece:not(.long) .then { grid-column: 5; }
+  .piece:not(.long) .was { grid-column: 3 / 5; }
+}
+@container card (min-width: 22rem) {
+  .piece:not(.long) { grid-template-columns: fit-content(5.25rem) minmax(var(--space-3), 1fr) auto minmax(var(--space-3), 1fr) fit-content(50%); }
+}
+
+/* What stands below the card */
+.nothing, .noted, .fix, .waiting { max-width: var(--width-text); }
+.noted { margin-top: var(--space-5); }
+.noted > .link { margin-bottom: calc(-1 * var(--space-3)); }
+.more { display: block; margin-top: var(--space-1); }
+.fix { margin-top: var(--space-7); }
+.fix h3 { margin-bottom: var(--space-3); }
+.leaves { margin-top: var(--space-3); }
+.line + .line { margin-top: var(--space-6); padding-top: var(--space-6); border-top: var(--edge) solid var(--line); }
+.line > * + * { margin-top: var(--space-1); }
+.line .says p, .line > p, .line > div { font-size: var(--size-small); }
+.line .fold, .about .fold, .noted .fold { margin-top: 0; }
+/* Several that are one item in the note stand in one line. */
+.line-inside > * + * { margin-top: var(--space-1); }
+.line-inside .says p, .line-inside > p, .line-inside > div { font-size: var(--size-small); }
+.line > .line-inside + .line-inside, .line > .foot + .line-inside { margin-top: var(--space-7); }
+.shared { margin-bottom: var(--space-6); font-size: var(--size-small); }
+.shared > * + * { margin-top: var(--space-1); }
+.compared { margin-bottom: var(--space-4); }
+.behind > .unchecked { margin-bottom: var(--space-6); font-size: var(--size-small); }
+.since-title { margin: var(--space-5) 0 var(--space-3); color: var(--grey); }
+/* A title belongs to what comes after it. */
+.lines + .since-title, .lines + .changed, .changed + .since-title { margin-top: var(--space-8); }
+.changed:focus-visible { outline-offset: var(--space-2); }
+
+/* The numbers */
+/* Three short ones in a row, each with its number on top so that the numbers stand on one line. Below them the wide ones, with
+   the name on the left and the number on the right. */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+.tile { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: var(--space-3) var(--space-4) var(--space-3); border: 0; border-radius: var(--corner-card); background: var(--ground); text-align: left; }
+.tile:hover { background: var(--ground-hover); }
+.tile[aria-expanded="true"] { background: var(--ink); color: var(--paper); }
+.tile .label { color: var(--grey); font-size: var(--size-small); line-height: 1.3; }
+.tile .strong { color: inherit; font-weight: 600; }
+.tile .strong, .tile .tile-note, .tile .tile-blind { font-size: var(--size-tiny); }
+.tile .number { order: -1; }
+.tile[aria-expanded="true"] .label { color: inherit; }
+.number { font-size: var(--size-number); font-weight: 700; line-height: 1.25; letter-spacing: var(--tight); }
+.number.words { font-size: var(--size-question); line-height: 1.7; }
+.wide { grid-column: 1 / -1; flex-flow: row wrap; align-items: baseline; justify-content: space-between; column-gap: var(--space-7); padding: var(--space-2) var(--space-5); }
+.wide .number { order: 0; font-size: var(--size-question); line-height: 1.7; }
+.wide .label ~ .label { flex-basis: 100%; }
+/* The sentences of the small ones come after all three, and before the wide ones. */
+.wide { order: 2; }
+.tile-doubt { grid-column: 1 / -1; order: 1; padding: 0 var(--space-1) var(--space-1); color: var(--grey); font-size: var(--size-tiny); line-height: 1.35; }
+.left-out { margin-top: var(--space-3); }
+.behind { max-width: var(--width-text); margin-top: var(--space-3); }
+.behind-head { display: flex; align-items: center; justify-content: space-between; margin-top: calc(-1 * var(--space-3)); }
+
+/* The findings that no tile names */
+.others-tile { margin-top: var(--space-3); }
+
+/* The map is one list. On the phone each group is a stretch of the wall, at the desk they join to one server. */
+.group + .group { margin-top: 1.75rem; }
+.for-all, .maybe-more { margin-top: 0.125rem; color: var(--grey); font-size: var(--size-small); line-height: 1.35; }
+.maybe-more { color: var(--ink); }
+.row { position: relative; }
+.head { position: relative; display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-5); min-height: 2.75rem; padding: var(--space-1) var(--space-5) var(--space-1) 0; }
+.what { display: contents; }
+.door { flex: 1 1 min-content; display: flex; align-items: center; min-width: 0; padding: 0; border: 0; background: none; text-align: left; }
+/* A tap anywhere on the row opens it, and the line for the keyboard goes around all of it. */
+.door::after { content: ""; position: absolute; inset: 0; }
+.door:focus-visible { outline: none; }
+.door:focus-visible::after { outline: 3px solid var(--ink); outline-offset: -1px; border-radius: var(--corner-inside); }
+.door .name { flex: none; min-width: var(--door); padding: 0.1875rem var(--space-3); line-height: 1.35; }
+.door .name:only-child { flex: 0 1 auto; }
+/* A long name goes on in a second line, and leaves room for what stands beside it. */
+.door .name:not(:only-child) { max-width: 62%; }
+/* A box in the lower groups is as wide as what is in it, so a share of that would break a short name. With large letters the phone
+   has less room than 13rem. */
+.inside .door .name:not(:only-child) { max-width: max(min(13rem, 45vw), 62%); }
+.door small { color: var(--grey); font-size: var(--size-tiny); }
+.door .wire { flex: none; width: var(--space-7); border-top: var(--edge-drawn) solid var(--line-wire); }
+/* Its narrowest is its longest word, so what stands beside it goes to the next line before a word breaks. */
+.programs { min-width: 0; padding-left: var(--space-2); overflow-wrap: break-word; }
+/* A port is one word with its number. It keeps its width, and the name beside it goes on in the next line. */
+.programs:has(.port) { min-width: min-content; }
+.door:has(.port) .name:not(:only-child) { flex-shrink: 1; }
+.program { display: block; font-weight: 600; }
+.program.none { color: var(--grey); font-weight: 400; }
+/* Senn's words for a program whose name it could not read. There is a program, so they are not grey. */
+.no-name { font-weight: 400; }
+.head:hover .program, .head:hover .name:only-child { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.holes, .status, .targets { color: var(--grey); font-size: var(--size-small); }
+.holes button { position: relative; z-index: 1; min-height: 1.5rem; padding: 0; border: 0; background: none; text-align: left; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.holes button:hover { color: var(--ink); }
+/* What is in doubt about where a row leads to. Each sentence has a line of its own, below the name of the target. */
+.targets { line-height: 1.35; }
+.targets > span { display: block; }
+.targets > span + span { margin-top: var(--space-1); }
+.hot .name { border-width: var(--edge-asks); background: var(--asks); }
+.hot .name small { color: var(--ink); }
+.hot .status { padding: 0.0625rem var(--space-3); border-radius: var(--corner-inside); background: var(--asks); color: var(--ink); font-weight: 600; }
+.detail { padding: var(--space-1) var(--space-5) var(--space-5) 0; font-size: var(--size-small); }
+.about { margin-top: var(--space-5); padding-top: var(--space-5); border-top: var(--edge) solid var(--line-name); }
+.about > * + * { margin-top: var(--space-1); }
+.doors .rows { position: relative; margin-top: var(--space-4); padding: var(--space-2) 0; }
+.doors .rows::before { content: ""; position: absolute; inset: 0 0 0 var(--wall-phone); border-left: var(--edge-drawn) solid var(--ink); background: var(--wall); }
+.doors .detail { position: relative; margin-left: 4.25rem; }
+/* The line from the box meets the first line of the name, however many lines the name or the box has. */
+.doors .door { align-items: baseline; }
+.doors .wire { position: relative; top: -0.3em; }
+/* On the phone the numbers go below the program, so that they never squeeze its name. */
+.doors .holes { order: 3; flex: 0 1 auto; margin: calc(-1 * var(--space-1)) 0 var(--space-1) calc(var(--door) + var(--space-7) + var(--space-2)); }
+/* A box is a little higher than the name beside it, and a wide one stands above the sentence. */
+.doors .targets { order: 3; flex: 1 1 100%; margin: 0.125rem 0 var(--space-1) calc(var(--door) + var(--space-7) + var(--space-2)); }
+/* Without a port they stand below the box itself, and not beside it. So they are as far from its edge as from a name elsewhere.
+   Beside two ports the box can be wide and have two lines, and they stand below it too. */
+/* The box of a site has no port and is as wide as its name, so it stands above them as well. */
+.doors .head:has(.name:only-child, .program + .program) .holes, .doors .head:not(:has(.name > small)) .holes { margin-top: 0.125rem; }
+/* Below one line the box is a little higher than the name. Below several it is not, and the numbers would touch the last one. */
+.doors .programs { padding-bottom: 0.1875rem; }
+.doors .head::after { content: ""; order: 2; flex-basis: 100%; }
+/* Below a long name it has a line of its own, and does not touch what stands above and below it. */
+.doors .status { margin: var(--space-1) 0 var(--space-1) auto; }
+.doors .door:has(.name:only-child) { flex-basis: auto; }
+/* Inside, away from the wall: small names beside each other. One that is open takes a line of its own. */
+.inside .rows { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); padding: var(--space-5) var(--space-3); border-radius: var(--corner-wall); background: var(--wall); }
+.inside .row { max-width: 100%; border: var(--edge) solid var(--line-name); border-radius: var(--corner-card); background: var(--paper); font-size: var(--size-small); }
+.inside .row.hot { border: var(--edge-asks) solid var(--ink); background: var(--asks); }
+.inside .row.open { flex-basis: 100%; }
+.inside .hot :is(.holes, .status, .targets, .program, .facts, .small, code) { color: var(--ink); }
+.inside .hot :is(.named, .unsplit, .about) { border-color: var(--ink); }
+.inside .head { min-height: 1.75rem; padding: 0.125rem var(--space-2); column-gap: var(--space-2); }
+.inside .door .name { min-width: 0; padding: 0; border: 0; background: none; font-weight: 400; }
+.inside .door .name:only-child { font-weight: 600; }
+.inside .door { flex: 0 1 auto; align-items: baseline; }
+.inside .door small { font-size: inherit; }
+/* The sentences are as wide as the box, and do not make it wider than this. */
+.inside .row:has(.targets) { flex-basis: min(100%, 18rem); }
+.inside .targets { flex: 1 1 100%; width: 0; }
+/* Most are tcp. Here only the others say what they are, and the row says it when it is open. */
+.inside .row:not(.open) .tcp { display: none; }
+.inside .door .wire { width: 0; border: 0; }
+.inside .hot .status { padding: 0; background: none; }
+/* Those whose program was not read, at the end of their group. */
+.bare { flex-basis: 100%; margin-top: var(--space-2); }
+.bare > p { color: var(--grey); font-size: var(--size-small); }
+.bare > ul { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.inside .detail { padding: var(--space-1) var(--space-2) var(--space-3); }
+.below { max-width: var(--width-text); margin-top: 1.25rem; }
+
+.blind-part h3 { margin: var(--space-6) 0 var(--space-4); }
+.blind li { padding-block: var(--space-4); border-top: var(--edge) solid var(--line); font-size: var(--size-small); }
+.examples { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-7); padding-block: var(--space-5) var(--space-8); border-top: var(--edge) solid var(--line); color: var(--grey); font-size: var(--size-small); }
+.examples ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-7); }
+.examples a { display: inline-block; padding-block: var(--space-3); color: var(--ink); text-underline-offset: 0.18em; }
+.examples [aria-current] { font-weight: 700; text-decoration: none; }
+
+/* Large letters on a phone. */
+@container page (max-width: 18rem) {
+  .tiles { grid-template-columns: 1fr; }
+}
+@container page (max-width: 16rem) {
+  .doors .door { flex-wrap: wrap; }
+  .doors .wire { display: none; }
+  .doors .programs { flex: 1 0 100%; padding-left: calc(var(--wall-phone) + var(--space-7)); }
+  .doors .holes, .doors .status, .doors .targets { margin-left: calc(var(--wall-phone) + var(--space-7)); }
+}
+
+@container page (min-width: 62rem) {
+  .server { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-7); margin-top: 1.25rem; }
+  .columns { display: grid; grid-template-columns: var(--width-left) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 3rem; align-items: start; }
+  .left { grid-area: 1 / 1; min-width: 0; }
+  .map-part { grid-area: 1 / 2 / 3 / 3; min-width: 0; }
+  .blind-part { grid-area: 2 / 1; min-width: 0; }
+  .groups { position: relative; }
+  .groups::before { content: ""; position: absolute; inset: 0 0 0 var(--wall-desk); border: var(--edge-drawn) solid var(--ink); border-radius: var(--corner-wall); background: var(--wall); }
+  .group { position: relative; padding-block: var(--space-6); }
+  .group + .group { margin-top: 0; }
+  .for-all, .maybe-more { font-size: var(--size-tiny); }
+  .doors { display: grid; grid-template-columns: var(--label-desk) minmax(0, 1fr); }
+  .doors .group-label { padding: var(--space-1) 1.25rem 0 0; }
+  .doors .rows { margin: 0; padding: 0 0 0 var(--space-7); }
+  .doors .rows::before { display: none; }
+  .doors .head { flex-wrap: nowrap; min-height: 2.25rem; padding: 0.125rem 1.25rem 0.125rem 0; }
+  .doors .what { flex: 1 1 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-5); min-width: 0; }
+  /* As wide as the whole name. So the known holes go to the next line before the name breaks. */
+  .doors .door { flex: 99999 1 auto; }
+  .doors .head::after { display: none; }
+  .doors .door .name { min-width: var(--door-desk); }
+  .doors .door .wire { width: 2rem; }
+  .doors .programs { padding-bottom: 0; }
+  .doors .status { flex: none; margin: 0; }
+  .doors .holes, .doors .head:has(.name:only-child, .program + .program) .holes, .doors .head:not(:has(.name > small)) .holes { order: 0; flex: 1 1 auto; display: flex; margin: 0; }
+  /* Below the known holes, which stand beside the name. */
+  .doors .targets { order: 1; margin: 0.125rem 0 var(--space-1) calc(var(--door-desk) + 2rem + var(--space-2)); }
+  /* Beside the name this has no width, because the name takes all that is left. In a line of its own it moves them below the name. */
+  .doors .holes::before { content: ""; flex: 1 0 0; max-width: calc(var(--door-desk) + 2rem + var(--space-2)); }
+  .doors .holes-answer { margin-left: 0.3em; }
+  .doors .detail { margin-left: 9.375rem; padding-right: 1.25rem; }
+  /* The bracket: one line down beside the name of the group, and a short one to the first line of each box. */
+  .doors .name { position: relative; }
+  /* A browser draws a line in whole dots of the screen, so on a plain one the edge of the box is 1px and not 1.5px. */
+  .doors .name::before { content: ""; box-sizing: border-box; position: absolute; top: calc(0.1875rem + 0.675em); right: calc(100% + 1px); width: var(--space-7); border-top: var(--edge-drawn) solid var(--line-wire); }
+  @media (min-resolution: 2dppx) {
+    .doors .name::before { right: calc(100% + var(--edge-drawn)); }
+  }
+  .doors .hot .name::before { right: calc(100% + var(--edge-asks)); }
+  .doors .row::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--space-7)); border-left: var(--edge-drawn) solid var(--line-wire); }
+  /* At the first and the last box both lines are one corner, so that they meet whatever the height of the box. */
+  .doors .row:first-child:not(:last-child) .name::before { height: 1rem; border-left: var(--edge-drawn) solid var(--line-wire); }
+  .doors .row:first-child::after { top: 1.5rem; }
+  .doors .row:last-child:not(:first-child) .name::before { top: calc(0.1875rem + 0.675em - 1.5rem); height: 1.5rem; border-width: 0 0 var(--edge-drawn) var(--edge-drawn); border-style: solid; border-color: var(--line-wire); }
+  .doors .row:last-child::after { display: none; }
+  .inside { margin-left: var(--wall-desk); padding: var(--space-6) 1.25rem; border-top: var(--edge) solid var(--line-name); }
+  /* With nothing at the doors, the server is drawn only around what is in it. */
+  .no-doors::before { display: none; }
+  .no-doors .doors { display: block; padding-block: var(--space-2); }
+  .no-doors .inside { margin-left: 0; border-inline: var(--edge-drawn) solid var(--ink); background: var(--wall); }
+  .no-doors .doors + .inside { margin-top: var(--space-5); border-top: var(--edge-drawn) solid var(--ink); border-radius: var(--corner-wall) var(--corner-wall) 0 0; }
+  .no-doors .inside:last-child { border-bottom: var(--edge-drawn) solid var(--ink); border-radius: 0 0 var(--corner-wall) var(--corner-wall); }
+  .inside .rows { margin-top: var(--space-3); padding: 0; border-radius: 0; background: none; }
+}
+
+/* Only the arrow of the part that opens. Everything else that moves is in src/motion.ts. */
+@media (prefers-reduced-motion: no-preference) {
+  .fold-button::after { transition: transform var(--quick) ease; }
+}
+
+/* The system picks the colours here, for example in the high contrast of Windows, and takes the grounds away.
+   So what only a ground tells apart gets a line, or the colours for something that is picked. */
+@media (forced-colors: active) {
+  .question { border: var(--edge-asks) solid CanvasText; }
+  .answer, .chip, .save, .own input, .tile { border: var(--edge) solid ButtonText; }
+  .inset { border: var(--edge) solid CanvasText; }
+  .answer[aria-pressed="true"], .tile[aria-expanded="true"] { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; outline-color: CanvasText; }
+  .inside .row { border-color: CanvasText; }
+  .door .name, .programs, .piece .name { color: CanvasText; }
+  .top img { forced-color-adjust: none; background: var(--paper); }
+}

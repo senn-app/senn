@@ -1,0 +1,120 @@
+{
+  "format": "senn.view/v0-draft",
+  "server": "testhost",
+  "visit": {
+    "at": "2030-03-05T12:00:00Z",
+    "sentence": "We looked at 1 area of this server. We only looked. Areas we could not see: 5. They are listed below, because \"nothing found\" would be wrong for them.",
+    "partly": "Some of the rest we saw only in part. The list says what is missing.",
+    "compared_with": null
+  },
+  "questions": [],
+  "everything": [],
+  "changed_without_question": [],
+  "answers": [
+    "intended",
+    "not_true"
+  ],
+  "left_out": 0,
+  "tiles": [
+    {
+      "key": "open_questions",
+      "count": null,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": "We could not look into every area, so there may be more to decide."
+    },
+    {
+      "key": "known_holes",
+      "count": null,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": "Nobody looked for known holes on this visit."
+    },
+    {
+      "key": "could_not_see",
+      "count": 6,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "answered",
+      "count": 0,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "since_last_visit",
+      "new": null,
+      "gone": null,
+      "without_question": null,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    }
+  ],
+  "reach": {
+    "groups": [
+      {
+        "key": "anywhere",
+        "titles": [
+          "From anywhere"
+        ],
+        "could_not_see": "We could not see, or only in part: what listens on this server, what runs in Docker, what runs in the cluster, the files of the web server.",
+        "not_read": [],
+        "rows": []
+      },
+      {
+        "key": "unknown",
+        "titles": [
+          "Not known"
+        ],
+        "could_not_see": "We could not see, or only in part: what listens on this server, what runs in Docker, what runs in the cluster, the files of the web server.",
+        "not_read": [],
+        "rows": []
+      },
+      {
+        "key": "private",
+        "titles": [
+          "From the private network"
+        ],
+        "could_not_see": "We could not see, or only in part: what listens on this server, what runs in Docker, what runs in the cluster, the files of the web server.",
+        "not_read": [],
+        "rows": []
+      },
+      {
+        "key": "containers",
+        "titles": [
+          "Only from this server and its containers"
+        ],
+        "could_not_see": "We could not see, or only in part: what listens on this server, what runs in Docker, what runs in the cluster, the files of the web server.",
+        "not_read": [],
+        "rows": []
+      },
+      {
+        "key": "server",
+        "titles": [
+          "Only from this server"
+        ],
+        "could_not_see": "We could not see, or only in part: what listens on this server, what runs in Docker, what runs in the cluster, the files of the web server.",
+        "not_read": [],
+        "rows": []
+      }
+    ],
+    "below": [
+      "We read this from inside the server. We could not read the firewall, and we did not test from the internet, so 'anywhere' means 'not limited by the program itself'.",
+      "We could not see what listens on this server (ss is not installed), so this map has gaps."
+    ]
+  },
+  "could_not_see": [
+    "What listens on the network, and which program holds it: ss is not installed. To see it, install the package iproute2, which brings ss.",
+    "Pending system updates, restarts and automatic updates: apt gave an answer we could not read. To find out why, run apt list --upgradable and see what it answers.",
+    "Docker containers, published ports, images and volumes: this account may not use the Docker socket. To see it, run Senn as root.",
+    "Kubernetes workloads, services, policies, scheduled jobs and Flux: this kubeconfig may not list pods. To see it, let the account in the kubeconfig list what Senn asks for.",
+    "Sites the web server fronts, and when certificates end: this account may not read the files of the web server. To see it, run Senn as root."
+  ],
+  "seen_in_part": [
+    "Secret-like files under /srv: /srv is a link, and we follow no links."
+  ]
+}

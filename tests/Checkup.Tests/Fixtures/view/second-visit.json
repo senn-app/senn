@@ -1,0 +1,2920 @@
+{
+  "format": "senn.view/v0-draft",
+  "server": "testhost",
+  "visit": {
+    "at": "2030-03-06T12:00:00Z",
+    "sentence": "We looked at 6 areas of this server. We only looked.",
+    "partly": "Some of it we saw only in part. The list says what is missing.",
+    "compared_with": {
+      "kind": "visit",
+      "at": "2030-03-05T12:00:00Z"
+    }
+  },
+  "questions": [
+    {
+      "id": "6bed4d4e59abcb6d",
+      "rows": [
+        "container:agent"
+      ],
+      "until": "We do not ask again, unless it may do something on the server that it could not do before.",
+      "rule": "R-PRIV-01",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "agent"
+          },
+          " runs as privileged."
+        ],
+        "Whoever takes over this container has a short way to the whole server."
+      ],
+      "why_here": "We do not know from where it can be reached, so we count it as open to anywhere.",
+      "severity": "high",
+      "reach": {
+        "group": "unknown",
+        "rests_on": [
+          "It uses the server's own network. We cannot tell which of the server's ports are its own."
+        ],
+        "not_read": [
+          "We could not tell.",
+          "These may be open to anywhere."
+        ]
+      },
+      "what_to_do": "If the container can work without the privilege or the mount, take it away or give it a narrower one. If it needs it, answer \"intended\" and say why.",
+      "not_checked": null
+    },
+    {
+      "id": "de7997ffa1267a39",
+      "rows": [
+        "listener:tcp/0.0.0.0/8096"
+      ],
+      "until": "We do not ask again, unless another program listens there, or none.",
+      "later": {
+        "at": "2030-03-06T18:00:00Z",
+        "answer": {
+          "says": "not_true",
+          "why": "nobody gets there",
+          "at": "2030-03-06T18:00:00Z"
+        }
+      },
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "says": [
+        [
+          {
+            "name": "other"
+          },
+          " listens on port 8096 (tcp) on every network of this server."
+        ],
+        "We cannot see whether a firewall or a login stops strangers.",
+        "If nobody outside needs it, it should not be open."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, let the program listen on 127.0.0.1 or on the private network only.",
+      "not_checked": null,
+      "earlier_answer": {
+        "says": "intended",
+        "why": "it is meant to be so",
+        "at": "2030-03-05T18:00:00Z",
+        "changed": [
+          "You answered this on 5 March 2030 for port 8096 (tcp). It has changed since, so we ask again. Then: ",
+          {
+            "name": "player"
+          },
+          ". Now: ",
+          {
+            "name": "other"
+          },
+          "."
+        ],
+        "then": "process:player"
+      }
+    },
+    {
+      "id": "537ce44da3ab48d7",
+      "rows": [
+        "site:office.example.org",
+        "listener:tcp/0.0.0.0/2525"
+      ],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-PRIV-02",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "item": "R-PRIV-02",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "mail"
+          },
+          " is set to run as root."
+        ],
+        "Some programs switch to another user by themselves: we only read the setup.",
+        "If a container keeps root, a flaw in the app has more to work with."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 2525, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside.",
+          "For a site we do not read whether it passes on only one path, or asks for a login first."
+        ]
+      },
+      "what_to_do": "If the app can work without root, give the container a user of its own. Its files may need a new owner first.",
+      "not_checked": null
+    },
+    {
+      "id": "edc0063415383cb8",
+      "rows": [
+        "listener:tcp/100.64.0.7/9443"
+      ],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-PRIV-02",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "item": "R-PRIV-02",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "admin"
+          },
+          " is set to run as root."
+        ],
+        "Some programs switch to another user by themselves: we only read the setup.",
+        "If a container keeps root, a flaw in the app has more to work with."
+      ],
+      "why_here": "Open to the private network, unless the web server or Tailscale passes it on.",
+      "severity": "medium",
+      "reach": {
+        "group": "private",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9443, on the private address 100.64.0.7."
+        ],
+        "not_read": [
+          "We do not know who is in it.",
+          "Not read: the firewall of this server.",
+          "Not tried from there.",
+          [
+            "Not read: files of the web server (",
+            {
+              "name": "sites-enabled/private"
+            },
+            ")."
+          ],
+          "Not read: whether Tailscale passes a port on to your private network only (Serve) or to anywhere (Funnel)."
+        ]
+      },
+      "what_to_do": "If the app can work without root, give the container a user of its own. Its files may need a new owner first.",
+      "not_checked": null
+    },
+    {
+      "id": "db16b9da9da06e3c",
+      "rows": [
+        "container:blog-db"
+      ],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-PRIV-02",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "item": "R-PRIV-02",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "blog-db"
+          },
+          " is set to run as root."
+        ],
+        "Some programs switch to another user by themselves: we only read the setup.",
+        "If a container keeps root, a flaw in the app has more to work with."
+      ],
+      "why_here": "No way in from outside that we saw, unless the web server or Tailscale passes it on.",
+      "severity": "medium",
+      "reach": {
+        "group": "containers",
+        "rests_on": [
+          "Docker publishes no port for it."
+        ],
+        "not_read": [
+          [
+            "Not read: files of the web server (",
+            {
+              "name": "sites-enabled/private"
+            },
+            ")."
+          ],
+          "Not read: whether Tailscale passes a port on to your private network only (Serve) or to anywhere (Funnel).",
+          "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any."
+        ]
+      },
+      "what_to_do": "If the app can work without root, give the container a user of its own. Its files may need a new owner first.",
+      "not_checked": null
+    },
+    {
+      "id": "9539e290918521b6",
+      "rows": [
+        "container:shop-db"
+      ],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-PRIV-02",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "item": "R-PRIV-02",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "shop-db"
+          },
+          " is set to run as root."
+        ],
+        "Some programs switch to another user by themselves: we only read the setup.",
+        "If a container keeps root, a flaw in the app has more to work with."
+      ],
+      "why_here": "No way in from outside that we saw, unless the web server or Tailscale passes it on.",
+      "severity": "medium",
+      "reach": {
+        "group": "containers",
+        "rests_on": [
+          "Docker publishes no port for it."
+        ],
+        "not_read": [
+          [
+            "Not read: files of the web server (",
+            {
+              "name": "sites-enabled/private"
+            },
+            ")."
+          ],
+          "Not read: whether Tailscale passes a port on to your private network only (Serve) or to anywhere (Funnel).",
+          "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any."
+        ]
+      },
+      "what_to_do": "If the app can work without root, give the container a user of its own. Its files may need a new owner first.",
+      "not_checked": null
+    },
+    {
+      "id": "285b90832345f87f",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "says": [
+        [
+          "The image of ",
+          {
+            "name": "agent"
+          },
+          " (",
+          {
+            "name": "agent:3"
+          },
+          ") has known holes with a fix: 1 critical, 4 high."
+        ],
+        "Somebody who can reach such a program may be able to use one.",
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": "We do not know from where it can be reached, so we count it as open to anywhere.",
+      "severity": "medium",
+      "reach": {
+        "group": "unknown",
+        "rests_on": [
+          "It uses the server's own network. We cannot tell which of the server's ports are its own."
+        ],
+        "not_read": [
+          "We could not tell.",
+          "These may be open to anywhere."
+        ]
+      },
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "not_checked": null,
+      "each": [
+        {
+          "id": "285b90832345f87f",
+          "rows": [
+            "container:agent"
+          ],
+          "until": "We do not ask again, unless it gets more severe, or the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 10, 50 or 200, or the last critical hole is fixed and high ones are left.",
+          "name": "agent"
+        }
+      ]
+    },
+    {
+      "id": "c41cf1cd8c5d16d9",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "says": [
+        [
+          "The image of ",
+          {
+            "name": "mail"
+          },
+          " (",
+          {
+            "name": "mail:2"
+          },
+          ") has known holes with a fix: 12 high, and there is a way in from anywhere."
+        ],
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 2525, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside.",
+          "For a site we do not read whether it passes on only one path, or asks for a login first."
+        ]
+      },
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "not_checked": null,
+      "each": [
+        {
+          "id": "c41cf1cd8c5d16d9",
+          "rows": [
+            "site:office.example.org",
+            "listener:tcp/0.0.0.0/2525"
+          ],
+          "until": "We do not ask again, unless it gets more severe, or the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 50 or 200.",
+          "name": "mail"
+        }
+      ]
+    },
+    {
+      "id": "3d363defe0e17528",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "says": [
+        [
+          "The image of ",
+          {
+            "name": "admin"
+          },
+          " (",
+          {
+            "name": "admin:1"
+          },
+          ") has known holes with a fix: 1 critical, 8 high."
+        ],
+        "Somebody who can reach such a program may be able to use one.",
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": "Open to the private network, unless the web server or Tailscale passes it on.",
+      "severity": "medium",
+      "reach": {
+        "group": "private",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9443, on the private address 100.64.0.7."
+        ],
+        "not_read": [
+          "We do not know who is in it.",
+          "Not read: the firewall of this server.",
+          "Not tried from there.",
+          [
+            "Not read: files of the web server (",
+            {
+              "name": "sites-enabled/private"
+            },
+            ")."
+          ],
+          "Not read: whether Tailscale passes a port on to your private network only (Serve) or to anywhere (Funnel)."
+        ]
+      },
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "not_checked": null,
+      "each": [
+        {
+          "id": "3d363defe0e17528",
+          "rows": [
+            "listener:tcp/100.64.0.7/9443"
+          ],
+          "until": "We do not ask again, unless it gets more severe, or the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 10, 50 or 200, or the last critical hole is fixed and high ones are left.",
+          "name": "admin"
+        }
+      ]
+    },
+    {
+      "id": "efb9a6b26a8f79bb",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "item": "R-HOLE-01.critical",
+      "says": [
+        [
+          "The image ",
+          {
+            "name": "db:17"
+          },
+          " has known holes with a fix: 20 critical, 40 high."
+        ],
+        [
+          "These 2 containers use it: ",
+          {
+            "name": "blog-db"
+          },
+          ", ",
+          {
+            "name": "shop-db"
+          },
+          "."
+        ],
+        "Somebody who can reach such a program may be able to use one.",
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": "No way in from outside that we saw, unless the web server or Tailscale passes it on.",
+      "severity": "medium",
+      "reach": {
+        "group": "containers",
+        "rests_on": [
+          "Docker publishes no port for it."
+        ],
+        "not_read": [
+          [
+            "Not read: files of the web server (",
+            {
+              "name": "sites-enabled/private"
+            },
+            ")."
+          ],
+          "Not read: whether Tailscale passes a port on to your private network only (Serve) or to anywhere (Funnel).",
+          "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any."
+        ]
+      },
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "not_checked": null,
+      "each": [
+        {
+          "id": "efb9a6b26a8f79bb",
+          "rows": [
+            "container:blog-db"
+          ],
+          "until": "We do not ask again, unless it gets more severe, or the critical holes with a fix reach 30, or the high ones with a fix reach 50 or 200, or the last critical hole is fixed and high ones are left.",
+          "name": "blog-db"
+        },
+        {
+          "id": "d43d0d29945168b7",
+          "rows": [
+            "container:shop-db"
+          ],
+          "until": "We do not ask again, unless it gets more severe, or the critical holes with a fix reach 30, or the high ones with a fix reach 50 or 200, or the last critical hole is fixed and high ones are left.",
+          "name": "shop-db"
+        }
+      ]
+    },
+    {
+      "id": "5808058aaee748b6",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "item": "R-HOLE-01.critical",
+      "says": [
+        [
+          "The image of ",
+          {
+            "name": "shop-cache"
+          },
+          " (",
+          {
+            "name": "cache:7"
+          },
+          ") has known holes with a fix: 3 critical."
+        ],
+        "Somebody who can reach such a program may be able to use one.",
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": "No way in from outside that we saw, unless the web server or Tailscale passes it on.",
+      "severity": "medium",
+      "reach": {
+        "group": "containers",
+        "rests_on": [
+          "Docker publishes no port for it."
+        ],
+        "not_read": [
+          [
+            "Not read: files of the web server (",
+            {
+              "name": "sites-enabled/private"
+            },
+            ")."
+          ],
+          "Not read: whether Tailscale passes a port on to your private network only (Serve) or to anywhere (Funnel).",
+          "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any."
+        ]
+      },
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "not_checked": null,
+      "since": "new",
+      "each": [
+        {
+          "id": "5808058aaee748b6",
+          "rows": [
+            "container:shop-cache"
+          ],
+          "until": "We do not ask again, unless it gets more severe, or the critical holes with a fix reach 10 or 30, or the high ones with a fix reach 10, 50 or 200, or the last critical hole is fixed and high ones are left.",
+          "name": "shop-cache"
+        }
+      ]
+    },
+    {
+      "id": "c43f0ef624ebbdf0",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "item": "R-HOLE-01.critical",
+      "says": [
+        [
+          "The image of ",
+          {
+            "name": "courier"
+          },
+          " (",
+          {
+            "name": "courier:2"
+          },
+          ") has known holes with a fix: 2 critical, 30 high."
+        ],
+        "Somebody who can reach such a program may be able to use one.",
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": "No way in from outside that we saw, unless the web server or Tailscale passes it on.",
+      "severity": "medium",
+      "reach": {
+        "group": "containers",
+        "rests_on": [
+          "Docker publishes its port on this server as port 2650, on 127.0.0.1."
+        ],
+        "not_read": [
+          [
+            "Not read: files of the web server (",
+            {
+              "name": "sites-enabled/private"
+            },
+            ")."
+          ],
+          "Not read: whether Tailscale passes a port on to your private network only (Serve) or to anywhere (Funnel)."
+        ]
+      },
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "not_checked": null,
+      "each": [
+        {
+          "id": "c43f0ef624ebbdf0",
+          "rows": [
+            "listener:tcp/127.0.0.1/2650"
+          ],
+          "until": "We do not ask again, unless it gets more severe, or the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 50 or 200, or the last critical hole is fixed and high ones are left.",
+          "name": "courier"
+        }
+      ]
+    },
+    {
+      "id": "6ea04c4ea8356dbe",
+      "rows": [],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-PRIV-04",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "says": [
+        [
+          "The account ",
+          {
+            "name": "anna"
+          },
+          " is in the group docker, which is as good as root."
+        ],
+        "Members of that group can start a container that has the whole disk."
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "medium",
+      "what_to_do": "If this account should not be as powerful as root, take it out of the group. What it does with Docker or LXD then needs sudo.",
+      "not_checked": null
+    }
+  ],
+  "everything": [
+    {
+      "id": "3dde70b2e0351c81",
+      "rows": [
+        "listener:tcp/*/6443"
+      ],
+      "until": "We do not ask again, unless another program listens there, or none.",
+      "answer": {
+        "says": "intended",
+        "why": "it is meant to be so",
+        "at": "2030-03-05T18:00:00Z"
+      },
+      "later": {
+        "at": "2030-03-06T18:00:00Z",
+        "answer": null
+      },
+      "rule": "R-REACH-01",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-01.cluster/more",
+      "says": [
+        [
+          "The cluster's own API (",
+          {
+            "name": "k3s-server"
+          },
+          ") listens on port 6443 (tcp) on every network of this server."
+        ],
+        "We cannot see the firewall, so we cannot tell who can reach it."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "high",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "Many firewalls close everything that no rule allows, so allow SSH and your websites first. If not everybody should reach it, let a firewall allow only you, and let that be one at your provider. One on the server itself can cut the cluster off: its apps use this port too, through the server's own address. If the cluster has more servers, they need it too.",
+      "not_checked": null
+    },
+    {
+      "id": "8939331886ed8772",
+      "rows": [
+        "listener:tcp/*/10250"
+      ],
+      "until": "We do not ask again, unless another program listens there, or none.",
+      "answer": {
+        "says": "intended",
+        "why": "it is meant to be so",
+        "at": "2030-03-05T18:00:00Z"
+      },
+      "rule": "R-REACH-01",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-01.cluster/more",
+      "says": [
+        [
+          "The part of a cluster that runs on each server (",
+          {
+            "name": "k3s-server"
+          },
+          ") listens on port 10250 (tcp) on every network of this server."
+        ],
+        "We cannot see the firewall, so we cannot tell who can reach it."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "high",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "Many firewalls close everything that no rule allows, so allow SSH and your websites first. If not everybody should reach it, let a firewall allow only you, and let that be one at your provider. One on the server itself can cut the cluster off: its apps use this port too, through the server's own address. If the cluster has more servers, they need it too.",
+      "not_checked": null
+    },
+    {
+      "id": "ddf5899066f696c7",
+      "rows": [
+        "listener:tcp/203.0.113.9/5222"
+      ],
+      "until": "We do not ask again, unless another program listens there, or none.",
+      "answer": {
+        "says": "intended",
+        "why": "it is meant to be so",
+        "at": "2030-03-05T18:00:00Z"
+      },
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-02/more",
+      "says": [
+        [
+          {
+            "name": "chatd"
+          },
+          " listens on port 5222 (tcp) on the public address 203.0.113.9."
+        ],
+        "We cannot see whether a firewall or a login stops strangers.",
+        "If nobody outside needs it, it should not be open."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on the public address 203.0.113.9."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, let the program listen on 127.0.0.1 or on the private network only.",
+      "not_checked": null
+    },
+    {
+      "id": "453f4e55f318e59d",
+      "rows": [
+        "listener:udp/203.0.113.9/41641"
+      ],
+      "until": "We do not ask again, unless another program listens there, or none.",
+      "answer": {
+        "says": "intended",
+        "why": "it is meant to be so",
+        "at": "2030-03-05T18:00:00Z"
+      },
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-02/more",
+      "says": [
+        [
+          {
+            "name": "relay"
+          },
+          " listens on port 41641 (udp, usually Tailscale) on the public address 203.0.113.9."
+        ],
+        "We cannot see whether a firewall or a login stops strangers.",
+        "If nobody outside needs it, it should not be open."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on the public address 203.0.113.9."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If you use Tailscale, leave port 41641 as it is. If you do not use Tailscale, find out what the program on port 41641 is.",
+      "not_checked": null
+    },
+    {
+      "id": "39406449c9abe991",
+      "rows": [
+        "site:office.example.org",
+        "listener:tcp/0.0.0.0/2525"
+      ],
+      "until": "We do not ask again, unless it gets more severe, or its container runs another image.",
+      "answer": {
+        "says": "intended",
+        "why": "it is meant to be so",
+        "at": "2030-03-05T18:00:00Z"
+      },
+      "rule": "R-REACH-03",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "says": [
+        [
+          "Docker publishes port 2525 of ",
+          {
+            "name": "mail"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 2525, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside.",
+          "For a site we do not read whether it passes on only one path, or asks for a login first."
+        ]
+      },
+      "what_to_do": "If it should not be open to everybody: publish the port on 127.0.0.1 if only this server needs it, or let the web server pass it on if it is a website.",
+      "not_checked": null
+    },
+    {
+      "id": "e31d7dd25c71c405",
+      "rows": [
+        "listener:udp/*/51820"
+      ],
+      "until": "We do not ask again, unless we see which program listens there.",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "says": [
+        "We cannot see what holds port 51820 (udp, usually WireGuard) on every network of this server.",
+        "We cannot see whether a firewall or a login stops strangers.",
+        "If nobody outside needs it, it should not be open."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "low",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside.",
+          "Not read: which program holds this port."
+        ]
+      },
+      "what_to_do": "If you use WireGuard, leave port 51820 as it is.",
+      "not_checked": null
+    },
+    {
+      "id": "76d36eefb92961e0",
+      "rows": [],
+      "until": "We do not ask again, unless the apps in it reach 30.",
+      "rule": "R-REACH-05",
+      "kind": "too_much_reachable",
+      "decides": "crew",
+      "item": "R-REACH-05/more",
+      "says": [
+        [
+          "The namespace ",
+          {
+            "name": "tools"
+          },
+          " has no network policy."
+        ],
+        "Every other app in the cluster can try to talk to the apps in it."
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "low",
+      "what_to_do": "If not every app in the cluster should reach it, add a network policy that allows only what its apps need. What the policy forgets stops working.",
+      "not_checked": null
+    },
+    {
+      "id": "602eaadabe9f6b85",
+      "rows": [],
+      "until": "We do not ask again, unless the apps in it reach 30.",
+      "rule": "R-REACH-05",
+      "kind": "too_much_reachable",
+      "decides": "crew",
+      "item": "R-REACH-05/more",
+      "says": [
+        [
+          "The namespace ",
+          {
+            "name": "web"
+          },
+          " has no network policy."
+        ],
+        "Every other app in the cluster can try to talk to the apps in it."
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "low",
+      "what_to_do": "If not every app in the cluster should reach it, add a network policy that allows only what its apps need. What the policy forgets stops working.",
+      "not_checked": null
+    },
+    {
+      "id": "130e1440334a0c86",
+      "rows": [],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-QUIET-03",
+      "kind": "quiet_failure",
+      "decides": "you",
+      "says": [
+        [
+          "The service ",
+          {
+            "name": "backup.service"
+          },
+          " has failed, and it stayed down."
+        ]
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "low",
+      "what_to_do": "If you need it, look at what it logged last. If nobody needs it, switch it off.",
+      "not_checked": null
+    },
+    {
+      "id": "1b76a9f5cdac36e8",
+      "rule": "R-HOUSE-03",
+      "kind": "housekeeping",
+      "decides": "you",
+      "says": [
+        "1 stopped container belongs to no project."
+      ],
+      "not_checked": null,
+      "since": "gone"
+    }
+  ],
+  "changed_without_question": [
+    {
+      "says": [
+        "New: site ",
+        {
+          "name": "office.example.org"
+        },
+        ". It can be reached from anywhere, as far as we can see."
+      ],
+      "rows": [
+        "site:office.example.org"
+      ]
+    },
+    {
+      "says": [
+        "New: port 3100 (tcp) on 127.0.0.1: ",
+        {
+          "name": "pages"
+        },
+        ". It can be reached from anywhere, as far as we can see."
+      ],
+      "rows": [
+        "listener:tcp/127.0.0.1/3100"
+      ]
+    },
+    {
+      "says": [
+        "New: port 7040 (tcp) on the VPN interface ",
+        {
+          "name": "tailscale0"
+        },
+        " (100.64.0.7): a program we could not see. It can be reached from the private network."
+      ],
+      "rows": [
+        "listener:tcp/100.64.0.7/7040"
+      ]
+    },
+    {
+      "says": [
+        "Another program: port 4108 (tcp) on 127.0.0.1. Then: ",
+        {
+          "name": "puma"
+        },
+        ". Now: ",
+        {
+          "name": "python3"
+        },
+        "."
+      ],
+      "rows": [
+        "listener:tcp/127.0.0.1/4108"
+      ]
+    }
+  ],
+  "answers": [
+    "intended",
+    "not_true"
+  ],
+  "left_out": 0,
+  "tiles": [
+    {
+      "key": "open_questions",
+      "count": 13,
+      "leads_to": [
+        "6bed4d4e59abcb6d",
+        "de7997ffa1267a39",
+        "537ce44da3ab48d7",
+        "edc0063415383cb8",
+        "db16b9da9da06e3c",
+        "9539e290918521b6",
+        "285b90832345f87f",
+        "c41cf1cd8c5d16d9",
+        "3d363defe0e17528",
+        "efb9a6b26a8f79bb",
+        "5808058aaee748b6",
+        "c43f0ef624ebbdf0",
+        "6ea04c4ea8356dbe"
+      ],
+      "not_checked": 0,
+      "could_not_see": "We saw some areas only in part, so there may be more to decide."
+    },
+    {
+      "key": "known_holes",
+      "count": 6,
+      "leads_to": [
+        "285b90832345f87f",
+        "c41cf1cd8c5d16d9",
+        "3d363defe0e17528",
+        "efb9a6b26a8f79bb",
+        "5808058aaee748b6",
+        "c43f0ef624ebbdf0"
+      ],
+      "not_checked": 0,
+      "could_not_see": "We could not look into every image, so there may be more."
+    },
+    {
+      "key": "could_not_see",
+      "count": 2,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "answered",
+      "count": 5,
+      "leads_to": [
+        "3dde70b2e0351c81",
+        "8939331886ed8772",
+        "ddf5899066f696c7",
+        "453f4e55f318e59d",
+        "39406449c9abe991"
+      ],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "since_last_visit",
+      "new": 1,
+      "gone": 1,
+      "without_question": 4,
+      "leads_to": [
+        "5808058aaee748b6",
+        "1b76a9f5cdac36e8"
+      ],
+      "not_checked": 0,
+      "could_not_see": "We saw some areas only in part, so more may be new or gone."
+    }
+  ],
+  "reach": {
+    "groups": [
+      {
+        "key": "anywhere",
+        "titles": [
+          "From anywhere"
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside.",
+          "For a site we do not read whether it passes on only one path, or asks for a login first."
+        ],
+        "rows": [
+          {
+            "id": "site:shop.example.org",
+            "title": 0,
+            "what": "shop.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "workload:web/Deployment/shop"
+            ],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "site:blog.example.org",
+            "title": 0,
+            "what": "blog.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "workload:web/Deployment/blog"
+            ],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "site:wiki.example.org",
+            "title": 0,
+            "what": "wiki.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "workload:web/Deployment/wiki"
+            ],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "site:photos.example.org",
+            "title": 0,
+            "what": "photos.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "workload:web/Deployment/photos"
+            ],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "site:notes.example.org",
+            "title": 0,
+            "what": "notes.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "workload:web/Deployment/notes"
+            ],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "site:forms.example.org",
+            "title": 0,
+            "what": "forms.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "workload:web/Deployment/forms"
+            ],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "site:status.example.org",
+            "title": 0,
+            "what": "status.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "workload:web/Deployment/status"
+            ],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "site:search.example.org",
+            "title": 0,
+            "what": "search.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "workload:web/Deployment/search"
+            ],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "site:mail.example.org",
+            "title": 0,
+            "what": "mail.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "workload:web/Deployment/mail"
+            ],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "site:files.example.org",
+            "title": 0,
+            "what": "files.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "workload:web/Deployment/files"
+            ],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "site:www.example.org",
+            "title": 0,
+            "what": "www.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on every address."
+            ],
+            "not_read": [
+              "Not read: to where this site is passed on. We name that only when the web server's files or the cluster give an address and a port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "site:old.example.org",
+            "title": 0,
+            "what": "old.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on every address."
+            ],
+            "not_read": [
+              "Not read: to where this site is passed on. We name that only when the web server's files or the cluster give an address and a port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "site:office.example.org",
+            "title": 0,
+            "what": "office.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "listener:tcp/0.0.0.0/2525",
+              "listener:tcp/127.0.0.1/3100"
+            ],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 12
+            },
+            "known_holes_not_checked": "Nobody looked into the image behind port 3100."
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/22",
+            "title": 0,
+            "what": "port 22 (tcp)",
+            "port": {
+              "number": 22,
+              "protocol": "tcp"
+            },
+            "address": "every address",
+            "leads_to": [
+              "process:sshd"
+            ],
+            "rests_on": [
+              "It listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/*/80",
+            "title": 0,
+            "what": "port 80 (tcp)",
+            "port": {
+              "number": 80,
+              "protocol": "tcp"
+            },
+            "address": "every address",
+            "leads_to": [
+              "process:nginx"
+            ],
+            "rests_on": [
+              "It listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/*/443",
+            "title": 0,
+            "what": "port 443 (tcp)",
+            "port": {
+              "number": 443,
+              "protocol": "tcp"
+            },
+            "address": "every address",
+            "leads_to": [
+              "process:nginx"
+            ],
+            "rests_on": [
+              "It listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/2525",
+            "title": 0,
+            "what": "port 2525 (tcp)",
+            "port": {
+              "number": 2525,
+              "protocol": "tcp"
+            },
+            "address": "every IPv4 address",
+            "leads_to": [
+              "container:mail"
+            ],
+            "rests_on": [
+              "Docker publishes it on every IPv4 address."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 12
+            },
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/203.0.113.9/5222",
+            "title": 0,
+            "what": "port 5222 (tcp)",
+            "port": {
+              "number": 5222,
+              "protocol": "tcp"
+            },
+            "address": "the public address 203.0.113.9",
+            "leads_to": [
+              "process:chatd"
+            ],
+            "rests_on": [
+              "It listens on the public address 203.0.113.9."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/*/6443",
+            "title": 0,
+            "what": "port 6443 (tcp)",
+            "port": {
+              "number": 6443,
+              "protocol": "tcp"
+            },
+            "address": "every address",
+            "leads_to": [
+              "process:k3s-server"
+            ],
+            "rests_on": [
+              "It listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/8096",
+            "title": 0,
+            "what": "port 8096 (tcp)",
+            "port": {
+              "number": 8096,
+              "protocol": "tcp"
+            },
+            "address": "every IPv4 address",
+            "leads_to": [
+              "process:other"
+            ],
+            "rests_on": [
+              "It listens on every IPv4 address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/*/10250",
+            "title": 0,
+            "what": "port 10250 (tcp)",
+            "port": {
+              "number": 10250,
+              "protocol": "tcp"
+            },
+            "address": "every address",
+            "leads_to": [
+              "process:k3s-server"
+            ],
+            "rests_on": [
+              "It listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:udp/203.0.113.9/41641",
+            "title": 0,
+            "what": "port 41641 (udp)",
+            "port": {
+              "number": 41641,
+              "protocol": "udp"
+            },
+            "address": "the public address 203.0.113.9",
+            "leads_to": [
+              "process:relay"
+            ],
+            "rests_on": [
+              "It listens on the public address 203.0.113.9."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:udp/*/51820",
+            "title": 0,
+            "what": "port 51820 (udp)",
+            "port": {
+              "number": 51820,
+              "protocol": "udp"
+            },
+            "address": "every address",
+            "leads_to": [],
+            "rests_on": [
+              "It listens on every address."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/3100",
+            "title": 0,
+            "what": "port 3100 (tcp)",
+            "port": {
+              "number": 3100,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "container:pages"
+            ],
+            "rests_on": [
+              "Docker publishes it on 127.0.0.1.",
+              [
+                "The site ",
+                {
+                  "name": "office.example.org"
+                },
+                " passes it on."
+              ]
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": [
+              "We did not look into the image of ",
+              {
+                "name": "pages"
+              },
+              ", because we ran out of time before that."
+            ]
+          }
+        ]
+      },
+      {
+        "key": "unknown",
+        "titles": [
+          "Not known"
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "We could not tell.",
+          "These may be open to anywhere."
+        ],
+        "rows": [
+          {
+            "id": "container:agent",
+            "title": 0,
+            "what": "agent",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "It uses the server's own network. We cannot tell which of the server's ports are its own."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 1,
+              "high": 4
+            },
+            "known_holes_not_checked": null
+          }
+        ]
+      },
+      {
+        "key": "private",
+        "titles": [
+          "From the private network, unless the web server or Tailscale passes it on"
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "We do not know who is in it.",
+          "Not read: the firewall of this server.",
+          "Not tried from there.",
+          [
+            "Not read: files of the web server (",
+            {
+              "name": "sites-enabled/private"
+            },
+            ")."
+          ],
+          "Not read: whether Tailscale passes a port on to your private network only (Serve) or to anywhere (Funnel)."
+        ],
+        "rows": [
+          {
+            "id": "listener:tcp/100.64.0.7/443",
+            "title": 0,
+            "what": "port 443 (tcp)",
+            "port": {
+              "number": 443,
+              "protocol": "tcp"
+            },
+            "address": [
+              "the VPN interface ",
+              {
+                "name": "tailscale0"
+              },
+              " (100.64.0.7)"
+            ],
+            "leads_to": [],
+            "rests_on": [
+              [
+                "It listens on the VPN interface ",
+                {
+                  "name": "tailscale0"
+                },
+                " (100.64.0.7)."
+              ]
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/100.64.0.7/5252",
+            "title": 0,
+            "what": "port 5252 (tcp)",
+            "port": {
+              "number": 5252,
+              "protocol": "tcp"
+            },
+            "address": [
+              "the VPN interface ",
+              {
+                "name": "tailscale0"
+              },
+              " (100.64.0.7)"
+            ],
+            "leads_to": [],
+            "rests_on": [
+              [
+                "It listens on the VPN interface ",
+                {
+                  "name": "tailscale0"
+                },
+                " (100.64.0.7)."
+              ]
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/100.64.0.7/7010",
+            "title": 0,
+            "what": "port 7010 (tcp)",
+            "port": {
+              "number": 7010,
+              "protocol": "tcp"
+            },
+            "address": [
+              "the VPN interface ",
+              {
+                "name": "tailscale0"
+              },
+              " (100.64.0.7)"
+            ],
+            "leads_to": [],
+            "rests_on": [
+              [
+                "It listens on the VPN interface ",
+                {
+                  "name": "tailscale0"
+                },
+                " (100.64.0.7)."
+              ]
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/100.64.0.7/7020",
+            "title": 0,
+            "what": "port 7020 (tcp)",
+            "port": {
+              "number": 7020,
+              "protocol": "tcp"
+            },
+            "address": [
+              "the VPN interface ",
+              {
+                "name": "tailscale0"
+              },
+              " (100.64.0.7)"
+            ],
+            "leads_to": [],
+            "rests_on": [
+              [
+                "It listens on the VPN interface ",
+                {
+                  "name": "tailscale0"
+                },
+                " (100.64.0.7)."
+              ]
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/100.64.0.7/7030",
+            "title": 0,
+            "what": "port 7030 (tcp)",
+            "port": {
+              "number": 7030,
+              "protocol": "tcp"
+            },
+            "address": [
+              "the VPN interface ",
+              {
+                "name": "tailscale0"
+              },
+              " (100.64.0.7)"
+            ],
+            "leads_to": [],
+            "rests_on": [
+              [
+                "It listens on the VPN interface ",
+                {
+                  "name": "tailscale0"
+                },
+                " (100.64.0.7)."
+              ]
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/100.64.0.7/7040",
+            "title": 0,
+            "what": "port 7040 (tcp)",
+            "port": {
+              "number": 7040,
+              "protocol": "tcp"
+            },
+            "address": [
+              "the VPN interface ",
+              {
+                "name": "tailscale0"
+              },
+              " (100.64.0.7)"
+            ],
+            "leads_to": [],
+            "rests_on": [
+              [
+                "It listens on the VPN interface ",
+                {
+                  "name": "tailscale0"
+                },
+                " (100.64.0.7)."
+              ]
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/100.64.0.7/9443",
+            "title": 0,
+            "what": "port 9443 (tcp)",
+            "port": {
+              "number": 9443,
+              "protocol": "tcp"
+            },
+            "address": "the private address 100.64.0.7",
+            "leads_to": [
+              "container:admin"
+            ],
+            "rests_on": [
+              "Docker publishes it on the private address 100.64.0.7."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 1,
+              "high": 8
+            },
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/fd00::7/12001",
+            "title": 0,
+            "what": "port 12001 (tcp)",
+            "port": {
+              "number": 12001,
+              "protocol": "tcp"
+            },
+            "address": [
+              "the VPN interface ",
+              {
+                "name": "tailscale0"
+              },
+              " (fd00::7)"
+            ],
+            "leads_to": [],
+            "rests_on": [
+              [
+                "It listens on the VPN interface ",
+                {
+                  "name": "tailscale0"
+                },
+                " (fd00::7)."
+              ]
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/fd00::7/12002",
+            "title": 0,
+            "what": "port 12002 (tcp)",
+            "port": {
+              "number": 12002,
+              "protocol": "tcp"
+            },
+            "address": [
+              "the VPN interface ",
+              {
+                "name": "tailscale0"
+              },
+              " (fd00::7)"
+            ],
+            "leads_to": [],
+            "rests_on": [
+              [
+                "It listens on the VPN interface ",
+                {
+                  "name": "tailscale0"
+                },
+                " (fd00::7)."
+              ]
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          }
+        ]
+      },
+      {
+        "key": "containers",
+        "titles": [
+          "Only from this server and its containers, unless the web server or Tailscale passes it on"
+        ],
+        "could_not_see": null,
+        "not_read": [
+          [
+            "Not read: files of the web server (",
+            {
+              "name": "sites-enabled/private"
+            },
+            ")."
+          ],
+          "Not read: whether Tailscale passes a port on to your private network only (Serve) or to anywhere (Funnel)."
+        ],
+        "rows": [
+          {
+            "id": "listener:tcp/127.0.0.1/2650",
+            "title": 0,
+            "what": "port 2650 (tcp)",
+            "port": {
+              "number": 2650,
+              "protocol": "tcp"
+            },
+            "address": [
+              "127.0.0.1 and the container network ",
+              {
+                "name": "docker0"
+              },
+              " (172.17.0.1)"
+            ],
+            "leads_to": [
+              "container:courier"
+            ],
+            "rests_on": [
+              [
+                "It listens on 127.0.0.1 and the container network ",
+                {
+                  "name": "docker0"
+                },
+                " (172.17.0.1)."
+              ],
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 2,
+              "high": 30
+            },
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/172.17.0.1/3128",
+            "title": 0,
+            "what": "port 3128 (tcp)",
+            "port": {
+              "number": 3128,
+              "protocol": "tcp"
+            },
+            "address": [
+              "the container network ",
+              {
+                "name": "docker0"
+              },
+              " (172.17.0.1)"
+            ],
+            "leads_to": [
+              "process:squid"
+            ],
+            "rests_on": [
+              [
+                "It listens on the container network ",
+                {
+                  "name": "docker0"
+                },
+                " (172.17.0.1)."
+              ]
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "container:blog-db",
+            "title": 0,
+            "what": "blog-db",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "Docker publishes no port for it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any."
+            ],
+            "known_holes": {
+              "critical": 20,
+              "high": 40
+            },
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "container:shop-cache",
+            "title": 0,
+            "what": "shop-cache",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "Docker publishes no port for it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any."
+            ],
+            "known_holes": {
+              "critical": 3,
+              "high": 0
+            },
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "container:shop-db",
+            "title": 0,
+            "what": "shop-db",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "Docker publishes no port for it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any."
+            ],
+            "known_holes": {
+              "critical": 20,
+              "high": 40
+            },
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:kube-system/Deployment/app-01",
+            "title": 0,
+            "what": "kube-system/app-01",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:kube-system/Deployment/app-02",
+            "title": 0,
+            "what": "kube-system/app-02",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:kube-system/Deployment/app-03",
+            "title": 0,
+            "what": "kube-system/app-03",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:kube-system/Deployment/app-04",
+            "title": 0,
+            "what": "kube-system/app-04",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:kube-system/Deployment/app-05",
+            "title": 0,
+            "what": "kube-system/app-05",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:kube-system/Deployment/app-06",
+            "title": 0,
+            "what": "kube-system/app-06",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:kube-system/Deployment/app-07",
+            "title": 0,
+            "what": "kube-system/app-07",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:kube-system/Deployment/app-08",
+            "title": 0,
+            "what": "kube-system/app-08",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:tools/Deployment/app-09",
+            "title": 0,
+            "what": "tools/app-09",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:tools/Deployment/app-10",
+            "title": 0,
+            "what": "tools/app-10",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:tools/Deployment/app-11",
+            "title": 0,
+            "what": "tools/app-11",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:tools/Deployment/app-12",
+            "title": 0,
+            "what": "tools/app-12",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:tools/Deployment/app-13",
+            "title": 0,
+            "what": "tools/app-13",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:tools/Deployment/app-14",
+            "title": 0,
+            "what": "tools/app-14",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:tools/Deployment/app-15",
+            "title": 0,
+            "what": "tools/app-15",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:tools/Deployment/app-16",
+            "title": 0,
+            "what": "tools/app-16",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:tools/Deployment/app-17",
+            "title": 0,
+            "what": "tools/app-17",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:tools/Deployment/app-18",
+            "title": 0,
+            "what": "tools/app-18",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:tools/Deployment/app-19",
+            "title": 0,
+            "what": "tools/app-19",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:tools/Deployment/app-20",
+            "title": 0,
+            "what": "tools/app-20",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:tools/Deployment/app-21",
+            "title": 0,
+            "what": "tools/app-21",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:tools/Deployment/app-22",
+            "title": 0,
+            "what": "tools/app-22",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:tools/Deployment/app-23",
+            "title": 0,
+            "what": "tools/app-23",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:tools/Deployment/app-24",
+            "title": 0,
+            "what": "tools/app-24",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:tools/Deployment/app-25",
+            "title": 0,
+            "what": "tools/app-25",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "The cluster opens no port of this server for it, and no ingress names it."
+            ],
+            "not_read": [
+              "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.",
+              "In a cluster of several servers, the others get to its apps and its network too."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          }
+        ]
+      },
+      {
+        "key": "server",
+        "titles": [
+          "Only from this server, unless the web server or Tailscale passes it on"
+        ],
+        "could_not_see": null,
+        "not_read": [
+          [
+            "Not read: files of the web server (",
+            {
+              "name": "sites-enabled/private"
+            },
+            ")."
+          ],
+          "Not read: whether Tailscale passes a port on to your private network only (Serve) or to anywhere (Funnel).",
+          "Another tunnel that somebody started could pass these on too.",
+          "We run here without the right to see every program."
+        ],
+        "rows": [
+          {
+            "id": "site:in-1.example.org",
+            "title": 0,
+            "what": "in-1.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "workload:web/Deployment/blog"
+            ],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on 127.0.0.1."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "site:in-2.example.org",
+            "title": 0,
+            "what": "in-2.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "workload:web/Deployment/wiki"
+            ],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on 127.0.0.1."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "site:in-3.example.org",
+            "title": 0,
+            "what": "in-3.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "workload:web/Deployment/photos"
+            ],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on 127.0.0.1."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "site:in-4.example.org",
+            "title": 0,
+            "what": "in-4.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "workload:web/Deployment/notes"
+            ],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on 127.0.0.1."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/53",
+            "title": 0,
+            "what": "port 53 (tcp)",
+            "port": {
+              "number": 53,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/4101",
+            "title": 0,
+            "what": "port 4101 (tcp)",
+            "port": {
+              "number": 4101,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "process:puma"
+            ],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/4102",
+            "title": 0,
+            "what": "port 4102 (tcp)",
+            "port": {
+              "number": 4102,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "process:puma"
+            ],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/4103",
+            "title": 0,
+            "what": "port 4103 (tcp)",
+            "port": {
+              "number": 4103,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "process:puma"
+            ],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/4104",
+            "title": 0,
+            "what": "port 4104 (tcp)",
+            "port": {
+              "number": 4104,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "process:puma"
+            ],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/4105",
+            "title": 0,
+            "what": "port 4105 (tcp)",
+            "port": {
+              "number": 4105,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "process:puma"
+            ],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/4106",
+            "title": 0,
+            "what": "port 4106 (tcp)",
+            "port": {
+              "number": 4106,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "process:puma"
+            ],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/4107",
+            "title": 0,
+            "what": "port 4107 (tcp)",
+            "port": {
+              "number": 4107,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "process:puma"
+            ],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/4108",
+            "title": 0,
+            "what": "port 4108 (tcp)",
+            "port": {
+              "number": 4108,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "process:python3"
+            ],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/5432",
+            "title": 0,
+            "what": "port 5432 (tcp)",
+            "port": {
+              "number": 5432,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/5501",
+            "title": 0,
+            "what": "port 5501 (tcp)",
+            "port": {
+              "number": 5501,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/5502",
+            "title": 0,
+            "what": "port 5502 (tcp)",
+            "port": {
+              "number": 5502,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/5503",
+            "title": 0,
+            "what": "port 5503 (tcp)",
+            "port": {
+              "number": 5503,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/6444",
+            "title": 0,
+            "what": "port 6444 (tcp)",
+            "port": {
+              "number": 6444,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/7501",
+            "title": 0,
+            "what": "port 7501 (tcp)",
+            "port": {
+              "number": 7501,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/7502",
+            "title": 0,
+            "what": "port 7502 (tcp)",
+            "port": {
+              "number": 7502,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/7503",
+            "title": 0,
+            "what": "port 7503 (tcp)",
+            "port": {
+              "number": 7503,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/7504",
+            "title": 0,
+            "what": "port 7504 (tcp)",
+            "port": {
+              "number": 7504,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/7505",
+            "title": 0,
+            "what": "port 7505 (tcp)",
+            "port": {
+              "number": 7505,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/10248",
+            "title": 0,
+            "what": "port 10248 (tcp)",
+            "port": {
+              "number": 10248,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/10249",
+            "title": 0,
+            "what": "port 10249 (tcp)",
+            "port": {
+              "number": 10249,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/10256",
+            "title": 0,
+            "what": "port 10256 (tcp)",
+            "port": {
+              "number": 10256,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [],
+            "rests_on": [
+              "It listens on 127.0.0.1."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          }
+        ]
+      }
+    ],
+    "below": []
+  },
+  "could_not_see": [],
+  "seen_in_part": [
+    [
+      "The image of ",
+      {
+        "name": "pages"
+      },
+      ": we did not look into it, because we ran out of time before that."
+    ],
+    "Tailscale: it can pass on a port that listens on this server only, to your private network (Serve) or to the internet (Funnel). We do not read yet whether it does."
+  ]
+}

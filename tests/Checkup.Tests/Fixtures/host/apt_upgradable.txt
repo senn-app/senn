@@ -1,0 +1,7 @@
+Listing...
+libexample/stable 1.2.3-1 amd64 [upgradable from: 1.2.2-1]
+libexample/now 1.2.2-1 amd64 [installed,upgradable to: 1.2.3-1]
+
+otherlib/stable,stable-security 2.0-1 amd64 [upgradable from: 1.9-3]
+otherlib/now 1.9-3 amd64 [installed,upgradable to: 2.0-1]
+

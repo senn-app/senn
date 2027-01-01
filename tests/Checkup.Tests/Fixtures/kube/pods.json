@@ -1,0 +1,22 @@
+{"kind":"List","items":[
+ {"metadata":{"namespace":"shop","name":"web-6d5f7c9b8d-abcde","labels":{"app":"web","secret-note":"{canary0}"},"annotations":{"note":"{canary1}","plain":"{plain}"},
+   "ownerReferences":[{"kind":"ReplicaSet","name":"web-6d5f7c9b8d","controller":true}]},
+  "spec":{"serviceAccountName":"default","containers":[{"name":"web","image":"registry.example.org/web:2","args":["--api-key={canary0}","{plain}"],"command":["x","{canary2}"],
+     "env":[{"name":"API_KEY","value":"{canary0}"},{"name":"PLAIN","value":"{plain}"}],"envFrom":[{"secretRef":{"name":"shop-db"}},{"configMapRef":{"name":"cfg"}}],
+     "ports":[{"containerPort":8080,"hostPort":8080}],"volumeMounts":[{"name":"data","mountPath":"/data"},{"name":"sock","mountPath":"/sock"}],
+     "livenessProbe":{"httpGet":{"path":"/health","port":8080,"httpHeaders":[{"name":"X-Key","value":"{canary1}"}]}}}],
+   "volumes":[{"name":"data","persistentVolumeClaim":{"claimName":"web-data"}},{"name":"gone","persistentVolumeClaim":{"claimName":"no-such-claim"}},{"name":"sock","hostPath":{"path":"/var/run/docker.sock"}}]},
+  "status":{"phase":"Running","containerStatuses":[{"name":"web","restartCount":3,"imageID":"registry.example.org/web@sha256:3123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef","state":{"running":{}}}]}},
+ {"metadata":{"namespace":"shop","name":"web-6d5f7c9b8d-fghij","labels":{"app":"web"},"ownerReferences":[{"kind":"ReplicaSet","name":"web-6d5f7c9b8d","controller":true}]},
+  "spec":{"serviceAccountName":"default","containers":[{"name":"web","image":"registry.example.org/web:2","env":[{"name":"API_KEY"},{"name":"PLAIN"}],"envFrom":[{"secretRef":{"name":"shop-db"}}],
+     "ports":[{"containerPort":8080,"hostPort":8080}],"volumeMounts":[{"name":"data","mountPath":"/data"},{"name":"sock","mountPath":"/sock"}],"livenessProbe":{}}],
+   "volumes":[{"name":"data","persistentVolumeClaim":{"claimName":"web-data"}},{"name":"sock","hostPath":{"path":"/var/run/docker.sock"}}]},
+  "status":{"phase":"Running","containerStatuses":[{"name":"web","restartCount":12,"imageID":"","state":{"waiting":{"reason":"CrashLoopBackOff","message":"{canary2} {plain}"}}}]}},
+ {"metadata":{"namespace":"shop","name":"db-0","labels":{"app":"db"},"ownerReferences":[{"kind":"StatefulSet","name":"db","controller":true}]},
+  "spec":{"hostNetwork":true,"securityContext":{"runAsUser":999,"runAsNonRoot":true},"containers":[{"name":"db","image":"postgres:17",
+     "env":[{"name":"PW","valueFrom":{"secretKeyRef":{"name":"db-login","key":"pw"}}}],"securityContext":{"privileged":true,"runAsUser":0}}],
+     "initContainers":[{"name":"side","image":"side:1","restartPolicy":"Always"},{"name":"once","image":"once:1"}]},
+  "status":{"phase":"Running"}},
+ {"metadata":{"namespace":"shop","name":"db-backup-29012345-xyz","ownerReferences":[{"kind":"Job","name":"db-backup-29012345","controller":true}]},
+  "spec":{"containers":[{"name":"dump","image":"postgres:17"}]},"status":{"phase":"Succeeded"}}
+]}

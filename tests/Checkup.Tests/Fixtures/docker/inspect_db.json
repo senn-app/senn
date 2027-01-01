@@ -1,0 +1,5 @@
+{"Id":"bbb222","Name":"/db","Image":"sha256:1123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef","RestartCount":0,
+ "State":{"Status":"running"},"Config":{"User":"","Image":"postgres:17","Env":["POSTGRES_PASSWORD={canary1}"],"Labels":{}},
+ "HostConfig":{"Privileged":false,"NetworkMode":"bridge","CapAdd":["NET_ADMIN"]},
+ "NetworkSettings":{"Ports":{"5432/tcp":[{"HostIp":"0.0.0.0","HostPort":"5432"},{"HostIp":"::","HostPort":"5432"}]}},
+ "Mounts":[{"Type":"volume","Name":"dbdata","Source":"/var/lib/docker/volumes/dbdata/_data","Destination":"/var/lib/postgresql/data","RW":true}]}

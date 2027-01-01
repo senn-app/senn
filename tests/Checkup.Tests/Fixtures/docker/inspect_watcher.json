@@ -1,0 +1,4 @@
+{"Id":"ccc333","Name":"/watcher","Image":"sha256:2123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef","RestartCount":0,
+ "State":{"Status":"exited"},"Config":{"User":"root","Image":"example/watcher:latest","Env":null,"Labels":null,"Healthcheck":{"Test":["NONE"]}},
+ "HostConfig":{"Privileged":true,"NetworkMode":"host","CapAdd":[]},"NetworkSettings":{"Ports":{},"Networks":{"host":{"IPAddress":"","GlobalIPv6Address":""}}},
+ "Mounts":[{"Type":"bind","Source":"/var/run/docker.sock","Destination":"/var/run/docker.sock","RW":false}]}

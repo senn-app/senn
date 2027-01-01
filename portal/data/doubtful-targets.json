@@ -1,0 +1,406 @@
+{
+  "format": "senn.view/v0-draft",
+  "server": "testhost",
+  "visit": {
+    "at": "2030-03-05T14:00:00Z",
+    "sentence": "We looked at 6 areas of this server. We only looked.",
+    "partly": null,
+    "compared_with": {
+      "kind": "weekly_note",
+      "at": "2030-03-03"
+    }
+  },
+  "answers": [
+    "intended",
+    "not_intended"
+  ],
+  "left_out": 0,
+  "questions": [],
+  "changed_without_question": [],
+  "tiles": [
+    {
+      "key": "open_questions",
+      "count": 0,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "known_holes",
+      "count": 0,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "could_not_see",
+      "count": 0,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "answered",
+      "count": 0,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "since_last_visit",
+      "new": 0,
+      "gone": 0,
+      "without_question": 0,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    }
+  ],
+  "reach": {
+    "groups": [
+      {
+        "key": "anywhere",
+        "titles": [
+          "From anywhere"
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ],
+        "rows": [
+          {
+            "id": "listener:tcp/0.0.0.0/22",
+            "title": 0,
+            "what": "port 22 (tcp)",
+            "port": {
+              "number": 22,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "process:sshd"
+            ],
+            "rests_on": [
+              "It listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/443",
+            "title": 0,
+            "what": "port 443 (tcp)",
+            "port": {
+              "number": 443,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "process:nginx"
+            ],
+            "rests_on": [
+              "It listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:udp/0.0.0.0/51820",
+            "title": 0,
+            "what": "port 51820 (udp)",
+            "port": {
+              "number": 51820,
+              "protocol": "udp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "process:a program with a name that we cannot read"
+            ],
+            "rests_on": [
+              "It listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "site:photos.example.org",
+            "title": 0,
+            "what": "photos.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "container:photos"
+            ],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "site:wiki.example.org",
+            "title": 0,
+            "what": "wiki.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "listener:tcp/127.0.0.1/3001"
+            ],
+            "about_targets": [
+              [
+                "Nothing listens on ",
+                {
+                  "name": "127.0.0.1:3001"
+                },
+                "."
+              ]
+            ],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "site:camera.example.org",
+            "title": 0,
+            "what": "camera.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "listener:tcp/192.0.2.7/80"
+            ],
+            "about_targets": [
+              [
+                "We did not see ",
+                {
+                  "name": "192.0.2.7:80"
+                },
+                " on this server."
+              ]
+            ],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "site:reports.example.org",
+            "title": 0,
+            "what": "reports.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "listener:tcp/db.example.org/8080"
+            ],
+            "about_targets": [
+              [
+                "We look up no names, so we do not know where ",
+                {
+                  "name": "db.example.org"
+                },
+                " leads."
+              ]
+            ],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "site:app.example.org",
+            "title": 0,
+            "what": "app.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "container:app",
+              "socket:/run/app.sock"
+            ],
+            "about_targets": [
+              [
+                "We do not see who answers at the socket file ",
+                {
+                  "name": "/run/app.sock"
+                },
+                "."
+              ]
+            ],
+            "rests_on": [
+              "The web server's files name it, and the web server listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          }
+        ]
+      },
+      {
+        "key": "unknown",
+        "titles": [
+          "Not known"
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ],
+        "rows": [
+          {
+            "id": "service:shop/web",
+            "title": 0,
+            "what": "shop/web",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "about_targets": [
+              [
+                "We found no pods for the service ",
+                {
+                  "name": "shop/web"
+                },
+                "."
+              ]
+            ],
+            "rests_on": [
+              "A service of the cluster leads to it from an address outside of this server."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          }
+        ]
+      },
+      {
+        "key": "private",
+        "titles": [
+          "From the private network"
+        ],
+        "could_not_see": null,
+        "not_read": [],
+        "rows": []
+      },
+      {
+        "key": "containers",
+        "titles": [
+          [
+            "Only from this server and its containers, unless ",
+            {
+              "name": "nginx"
+            },
+            " passes it on"
+          ]
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "Not read: whether another container passes traffic on."
+        ],
+        "rows": [
+          {
+            "id": "container:app",
+            "title": 0,
+            "what": "app",
+            "port": null,
+            "address": "no port published",
+            "leads_to": [],
+            "rests_on": [
+              "No port published."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "container:photos",
+            "title": 0,
+            "what": "photos",
+            "port": null,
+            "address": "no port published",
+            "leads_to": [],
+            "rests_on": [
+              "No port published."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          }
+        ]
+      },
+      {
+        "key": "server",
+        "titles": [
+          [
+            "Only from this server, unless ",
+            {
+              "name": "nginx"
+            },
+            " passes it on"
+          ]
+        ],
+        "could_not_see": null,
+        "not_read": [],
+        "rows": [
+          {
+            "id": "listener:tcp/127.0.0.1/5432",
+            "title": 0,
+            "what": "port 5432 (tcp)",
+            "port": {
+              "number": 5432,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "process:postgres"
+            ],
+            "rests_on": [
+              "It listens on this server's own address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          }
+        ]
+      }
+    ],
+    "below": [
+      "We read this from inside the server. We could not read the firewall, and we did not test from the internet, so 'anywhere' means 'not limited by the program itself'."
+    ]
+  },
+  "everything": [],
+  "could_not_see": [],
+  "seen_in_part": []
+}

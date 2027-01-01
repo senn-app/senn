@@ -1,0 +1,17 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "result": "{\"importance\":\"can_wait\",\"note\":\"A made-up lamp stays on all night.\"}",
+  "structured_output": {
+    "importance": "can_wait",
+    "note": "A made-up lamp stays on all night."
+  },
+  "total_cost_usd": 0.0012,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 300,
+    "output_tokens": 20
+  }
+}

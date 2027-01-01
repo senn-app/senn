@@ -1,0 +1,18 @@
+Listing...
+bash/oldstable 5.2.15-2+b13 amd64 [upgradable from: 5.2.15-2+b2]
+bash/now 5.2.15-2+b2 amd64 [installed,upgradable to: 5.2.15-2+b13]
+
+libssl3/oldstable-security 3.0.22-1~deb12u2 amd64 [upgradable from: 3.0.11-1~deb12u1]
+libssl3/oldstable 3.0.20-1~deb12u2 amd64
+libssl3/oldstable-updates 3.0.17-1~deb12u2 amd64
+libssl3/now 3.0.11-1~deb12u1 amd64 [installed,upgradable to: 3.0.22-1~deb12u2]
+
+libssl3/oldstable-security 3.0.22-1~deb12u2 i386 [upgradable from: 3.0.11-1~deb12u1]
+libssl3/oldstable 3.0.20-1~deb12u2 i386
+libssl3/oldstable-updates 3.0.17-1~deb12u2 i386
+libssl3/now 3.0.11-1~deb12u1 i386 [installed,upgradable to: 3.0.22-1~deb12u2]
+
+libsystemd0/oldstable 252.39-1~deb12u2 amd64 [upgradable from: 252.17-1~deb12u1]
+libsystemd0/oldstable-security 252.38-1~deb12u1 amd64
+libsystemd0/now 252.17-1~deb12u1 amd64 [installed,upgradable to: 252.39-1~deb12u2]
+

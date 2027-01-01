@@ -1,0 +1,1 @@
+{"_schema_version": "v1", "data": {"attributes": {"livepatch_enabled": false, "reboot_required": "no", "reboot_required_packages": {"kernel_packages": null, "standard_packages": null}}, "type": "RebootRequired"}, "errors": [], "result": "success"}

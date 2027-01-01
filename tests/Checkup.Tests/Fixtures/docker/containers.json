@@ -1,0 +1,3 @@
+[{"Id":"aaa111","Names":["/shop-app"],"Image":"registry.example.org/shop:1.4","State":"running","Command":"run --token={canary0}","Labels":{"traefik.http.middlewares.auth.basicauth.users":"{canary1}"}},
+ {"Id":"bbb222","Names":["/db"],"Image":"postgres:17","State":"running","Command":"postgres","Labels":{}},
+ {"Id":"ccc333","Names":["/watcher"],"Image":"example/watcher:latest","State":"exited","Command":"watch","Labels":null}]

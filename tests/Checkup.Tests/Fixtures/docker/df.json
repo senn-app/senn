@@ -1,0 +1,7 @@
+{"LayersSize":31500000000,
+ "Images":[{"Id":"sha256:a","Containers":1,"Size":3000000000,"SharedSize":100000000,"Labels":{"x":"{canary0}","y":"{plain}"}},
+           {"Id":"sha256:1123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef","Containers":1,"Size":381000000,"SharedSize":0},
+           {"Id":"sha256:c","Containers":0,"Size":28219000000,"SharedSize":100000000}],
+ "BuildCache":[{"ID":"x","Size":2000000000,"InUse":false,"Shared":false,"Description":"RUN TOKEN={canary1} make"},
+               {"ID":"y","Size":300000000,"InUse":false,"Shared":false},
+               {"ID":"z","Size":50000000,"InUse":false,"Shared":true}]}

@@ -1,0 +1,5 @@
+server {
+    listen 80;
+    server_name admin.example.org;
+    include snippets/admin.conf;
+}

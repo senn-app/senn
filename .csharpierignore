@@ -1,0 +1,5 @@
+# Test fixtures are made-up files that the tests read as they are: they are compared, not laid out.
+tests/**/Fixtures/
+# Build output that dotnet writes itself (AssemblyInfo, GlobalUsings, ...): not ours to format.
+**/bin/
+**/obj/

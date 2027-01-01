@@ -1,0 +1,402 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "senn.view/v0-draft",
+  "description": "The note of one visit as data, as senn view prints it. The page of Senn reads it, and so can your own AI. It is a draft: both sides have to agree before it changes. It holds the names of the server and its apps, and the reasons that its owner typed. Names from the server stand apart from our words, because anybody who can start a container there can choose one.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "server", "visit", "answers", "questions", "everything", "changed_without_question", "left_out", "tiles", "reach", "could_not_see", "seen_in_part"],
+  "properties": {
+    "format": { "const": "senn.view/v0-draft" },
+    "server": { "$ref": "#/$defs/name" },
+    "visit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["at", "sentence", "partly", "compared_with"],
+      "properties": {
+        "at": { "$ref": "#/$defs/day" },
+        "sentence": { "$ref": "#/$defs/sentence" },
+        "partly": { "$ref": "#/$defs/sentence_or_null", "description": "Some of it we saw only in part. It is there exactly when seen_in_part has an entry, a tunnel too" },
+        "compared_with": {
+          "description": "What new and gone are measured from, as it was at the visit. null: there was nothing earlier to compare with. Then no finding has a since, changed_without_question is empty, and the tile since_last_visit has no numbers",
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "at"],
+              "properties": { "kind": { "enum": ["visit", "weekly_note"] }, "at": { "$ref": "#/$defs/day" } }
+            },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "answers": {
+      "description": "The answers that this Senn takes",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/says" }
+    },
+    "questions": { "type": "array", "items": { "$ref": "#/$defs/finding" }, "description": "What the owner has to decide, in the order of the note" },
+    "everything": { "type": "array", "items": { "$ref": "#/$defs/finding" }, "description": "All the other findings. No id stands in both lists" },
+    "changed_without_question": {
+      "description": "Ports and sites that raise no question, and are new, or have another program behind them, or are more of one program than before. In the order of the note. Never cut, and left_out does not count it",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["says", "rows"],
+        "properties": {
+          "says": { "$ref": "#/$defs/sentence" },
+          "rows": { "$ref": "#/$defs/things", "description": "The rows of the reach list that it is about. Empty when none of them is in the list" }
+        }
+      }
+    },
+    "left_out": { "$ref": "#/$defs/count", "description": "How many findings of the visit did not fit into this file. None of them is a question, and no tile counts one of them" },
+    "tiles": {
+      "description": "Each of the five once",
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": { "$ref": "#/$defs/tile" },
+      "allOf": [
+        { "contains": { "properties": { "key": { "const": "open_questions" } } } },
+        { "contains": { "properties": { "key": { "const": "known_holes" } } } },
+        { "contains": { "properties": { "key": { "const": "could_not_see" } } } },
+        { "contains": { "properties": { "key": { "const": "answered" } } } },
+        { "contains": { "properties": { "key": { "const": "since_last_visit" } } } }
+      ]
+    },
+    "reach": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["groups", "below"],
+      "properties": {
+        "groups": {
+          "description": "Each of the five once, in this order",
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": { "$ref": "#/$defs/group" },
+          "prefixItems": [
+            { "$ref": "#/$defs/group", "properties": { "key": { "const": "anywhere" } } },
+            { "$ref": "#/$defs/group", "properties": { "key": { "const": "unknown" } } },
+            { "$ref": "#/$defs/group", "properties": { "key": { "const": "private" } } },
+            { "$ref": "#/$defs/group", "properties": { "key": { "const": "containers" } } },
+            { "$ref": "#/$defs/group", "properties": { "key": { "const": "server" } } }
+          ]
+        },
+        "below": { "$ref": "#/$defs/sentences" }
+      }
+    },
+    "could_not_see": { "$ref": "#/$defs/sentences", "description": "The areas that we could not look into, and what we could not read of our own. Not empty when a group has a could_not_see" },
+    "seen_in_part": { "$ref": "#/$defs/sentences", "description": "What we could not see of areas that we looked into" }
+  },
+  "if": { "properties": { "visit": { "properties": { "compared_with": { "type": "null" } }, "required": ["compared_with"] } } },
+  "then": {
+    "properties": {
+      "changed_without_question": { "maxItems": 0 },
+      "tiles": {
+        "items": {
+          "if": { "properties": { "key": { "const": "since_last_visit" } } },
+          "then": { "properties": { "new": { "type": "null" }, "gone": { "type": "null" }, "without_question": { "type": "null" } } }
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "tiles": {
+        "items": {
+          "if": {
+            "properties": { "key": { "const": "since_last_visit" } },
+            "anyOf": [{ "properties": { "new": { "type": "null" } } }, { "properties": { "without_question": { "type": "null" } } }]
+          },
+          "then": { "properties": { "could_not_see": { "$ref": "#/$defs/sentence" } } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "count": { "type": "integer", "minimum": 0 },
+    "count_or_null": {
+      "description": "null: we found nothing and did not look at all where it could be, so not even 0 is true. Then leads_to is empty, and could_not_see says why",
+      "anyOf": [{ "$ref": "#/$defs/count" }, { "type": "null" }]
+    },
+    "text": { "type": "string", "pattern": "\\S" },
+    "name": { "type": "string", "minLength": 1, "description": "From the server. One of nothing but spaces is a name too" },
+    "id": { "$ref": "#/$defs/text" },
+    "ids": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+    "day": { "type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z)?$" },
+    "sentence": {
+      "description": "A text of ours. With names from the server in it, a list of our texts and those names. unsplit: names are in it, and we could not tell where. These two kinds are all that this Senn writes, and the page also takes one that is new",
+      "anyOf": [
+        { "$ref": "#/$defs/text" },
+        {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              { "type": "string", "minLength": 1 },
+              { "type": "object", "additionalProperties": false, "required": ["name"], "properties": { "name": { "$ref": "#/$defs/name" } } }
+            ]
+          },
+          "contains": { "type": "object" }
+        },
+        { "type": "object", "additionalProperties": false, "required": ["unsplit"], "properties": { "unsplit": { "$ref": "#/$defs/text" } } }
+      ]
+    },
+    "sentence_or_null": { "anyOf": [{ "$ref": "#/$defs/sentence" }, { "type": "null" }] },
+    "sentences": { "type": "array", "items": { "$ref": "#/$defs/sentence" } },
+    "titles": {
+      "description": "The headings of a group, in the order of the note. Never empty: a group without rows has the plain one. How many there can be is said here and nowhere else",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/sentence" }
+    },
+    "thing": {
+      "description": "A kind, a colon and a name, as in senn.reach/v0. Only the first colon counts. A name of more than 400 signs is written as its first 365, a \"…\" and the first 32 signs of the SHA-256 of the whole name, in four groups of eight with a \"-\" between them. That is always 401 signs, and the page knows a shortened name by exactly this shape. Where a secret was taken out right at the cut, more of \"…\" fill the 365. In a workload that goes for the namespace, the kind and the name each by itself. These kinds are all that this Senn writes, and the page also takes one that is new",
+      "type": "string",
+      "pattern": "^(listener|process|container|site|workload|service|socket|image):[\\s\\S]"
+    },
+    "things": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/thing" } },
+    "group_key": { "enum": ["anywhere", "unknown", "private", "containers", "server"] },
+    "says": { "enum": ["intended", "not_intended", "not_true"] },
+    "answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["says", "at"],
+      "properties": {
+        "says": { "$ref": "#/$defs/says" },
+        "why": { "anyOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }], "description": "What the owner typed" },
+        "at": { "$ref": "#/$defs/day" },
+        "covers": { "$ref": "#/$defs/sentence_or_null" },
+        "until": { "$ref": "#/$defs/sentence_or_null" }
+      }
+    },
+    "answer_or_null": { "anyOf": [{ "$ref": "#/$defs/answer" }, { "type": "null" }] },
+    "earlier_answer": {
+      "description": "An answer to something that is asked again now",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["says", "at", "changed"],
+      "properties": {
+        "says": { "$ref": "#/$defs/says" },
+        "why": { "anyOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }] },
+        "at": { "$ref": "#/$defs/day" },
+        "covers": { "$ref": "#/$defs/sentence_or_null" },
+        "until": { "$ref": "#/$defs/sentence_or_null" },
+        "changed": { "$ref": "#/$defs/sentence", "description": "What it was then, and what it is now" },
+        "then": { "anyOf": [{ "$ref": "#/$defs/thing" }, { "type": "null" }], "description": "What was there before, when something else is there now. It does not have to be a row" }
+      }
+    },
+    "later": {
+      "description": "What the owner said after the visit. It counts from the next visit on, and the tiles still have the numbers of this one. An answer of null: it was taken back. No later: nothing happened",
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["at", "answer"],
+          "properties": { "at": { "$ref": "#/$defs/day" }, "answer": { "$ref": "#/$defs/answer_or_null" } }
+        },
+        { "type": "null" }
+      ]
+    },
+    "part": {
+      "description": "One of the containers that a finding about an image names. Each has its own answer",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/name" },
+        "rows": { "anyOf": [{ "$ref": "#/$defs/things" }, { "type": "null" }] },
+        "covers": { "$ref": "#/$defs/sentence_or_null" },
+        "until": { "$ref": "#/$defs/sentence_or_null" },
+        "answer": { "$ref": "#/$defs/answer_or_null" },
+        "later": { "$ref": "#/$defs/later" }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "rule", "kind", "decides", "says", "not_checked"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "item": { "anyOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }], "description": "The same short key for all findings that are one item in the note. They stand one after the other" },
+        "rule": { "type": "string", "pattern": "^R-[A-Z]+-[0-9]+$", "description": "The id in the table of docs/answers-details.md" },
+        "kind": { "enum": ["secrets_in_wrong_place", "too_much_privilege", "too_much_reachable", "silent_expiry", "quiet_failure", "out_of_date", "no_way_back", "housekeeping", "could_not_see"] },
+        "decides": { "enum": ["you", "crew"], "description": "you: only you can decide it. crew: a later version of Senn may do it, if you allow it. This version repairs nothing, so both wait for you" },
+        "says": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sentence" }, "description": "All sentences of it. The first is the heading" },
+        "why_here": { "$ref": "#/$defs/sentence_or_null" },
+        "severity": { "enum": ["informational", "low", "medium", "high", "critical", null] },
+        "reach": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["group", "rests_on", "not_read"],
+              "properties": {
+                "group": { "$ref": "#/$defs/group_key" },
+                "rests_on": { "$ref": "#/$defs/sentences" },
+                "not_read": { "$ref": "#/$defs/sentences", "description": "All of it, also what stands at the group" }
+              }
+            },
+            { "type": "null" }
+          ]
+        },
+        "what_to_do": { "anyOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }], "description": "Our words only. A name from the server is never in it, so it is a plain text here, also where the page would take a sentence with names" },
+        "rows": { "anyOf": [{ "$ref": "#/$defs/things" }, { "type": "null" }], "description": "The rows of the reach list that it is about" },
+        "not_checked": { "$ref": "#/$defs/sentence_or_null", "description": "Why we could not check it this time" },
+        "since": { "enum": ["new", "gone", null] },
+        "each": { "anyOf": [{ "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/part" } }, { "type": "null" }] },
+        "covers": { "$ref": "#/$defs/sentence_or_null", "description": "What an answer counts for" },
+        "until": { "$ref": "#/$defs/sentence_or_null", "description": "What brings the question back" },
+        "answer": { "$ref": "#/$defs/answer_or_null" },
+        "earlier_answer": { "anyOf": [{ "$ref": "#/$defs/earlier_answer" }, { "type": "null" }] },
+        "later": { "$ref": "#/$defs/later" },
+        "reasons": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["intended", "not_intended"],
+              "properties": {
+                "intended": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+                "not_intended": { "type": "array", "items": { "$ref": "#/$defs/text" } }
+              }
+            },
+            { "type": "null" }
+          ]
+        }
+      },
+      "if": { "properties": { "each": { "type": "array" } }, "required": ["each"] },
+      "then": {
+        "description": "Then these stand at each container, and not here",
+        "properties": {
+          "rows": { "anyOf": [{ "type": "array", "maxItems": 0 }, { "type": "null" }] },
+          "covers": { "type": "null" },
+          "until": { "type": "null" },
+          "answer": { "type": "null" },
+          "later": { "type": "null" }
+        }
+      }
+    },
+    "tile": {
+      "type": "object",
+      "required": ["key"],
+      "properties": { "key": { "enum": ["open_questions", "known_holes", "could_not_see", "answered", "since_last_visit"] } },
+      "if": { "properties": { "key": { "const": "since_last_visit" } } },
+      "then": {
+        "additionalProperties": false,
+        "required": ["key", "new", "gone", "without_question", "leads_to", "not_checked", "could_not_see"],
+        "properties": {
+          "key": true,
+          "new": { "$ref": "#/$defs/count_or_null" },
+          "gone": { "$ref": "#/$defs/count_or_null", "description": "null when new is null, and only then" },
+          "without_question": { "$ref": "#/$defs/count_or_null", "description": "How many entries changed_without_question has. null: not one port or site could be compared. That can be so while new and gone are numbers, and the other way round" },
+          "leads_to": { "$ref": "#/$defs/ids" },
+          "not_checked": { "$ref": "#/$defs/count", "description": "How many of its findings have a not_checked" },
+          "could_not_see": { "$ref": "#/$defs/sentence_or_null", "description": "Why there may be more, or why a number is null. It is there whenever a number is null, but for one case: when compared_with is null, there may be nothing to say" }
+        },
+        "if": { "anyOf": [{ "properties": { "new": { "type": "null" } } }, { "properties": { "gone": { "type": "null" } } }] },
+        "then": {
+          "properties": {
+            "new": { "type": "null" },
+            "gone": { "type": "null" },
+            "leads_to": { "maxItems": 0 },
+            "not_checked": { "const": 0 }
+          }
+        }
+      },
+      "else": {
+        "additionalProperties": false,
+        "required": ["key", "count", "leads_to", "not_checked", "could_not_see"],
+        "properties": {
+          "key": true,
+          "count": { "$ref": "#/$defs/count_or_null", "description": "The number of findings in leads_to. Of could_not_see: how many sentences stand in could_not_see and seen_in_part together" },
+          "leads_to": { "$ref": "#/$defs/ids" },
+          "not_checked": { "$ref": "#/$defs/count" },
+          "could_not_see": { "$ref": "#/$defs/sentence_or_null", "description": "Why there may be more than it counts" }
+        },
+        "if": { "properties": { "key": { "const": "could_not_see" } } },
+        "then": {
+          "properties": {
+            "count": { "$ref": "#/$defs/count" },
+            "leads_to": { "maxItems": 0 },
+            "not_checked": { "const": 0 },
+            "could_not_see": { "type": "null" }
+          }
+        },
+        "else": {
+          "if": { "properties": { "count": { "type": "null" } } },
+          "then": {
+            "properties": {
+              "key": { "enum": ["open_questions", "known_holes"] },
+              "leads_to": { "maxItems": 0 },
+              "not_checked": { "const": 0 },
+              "could_not_see": { "$ref": "#/$defs/sentence" }
+            }
+          }
+        }
+      }
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "titles", "could_not_see", "not_read", "rows"],
+      "properties": {
+        "key": { "$ref": "#/$defs/group_key" },
+        "titles": { "$ref": "#/$defs/titles" },
+        "could_not_see": { "$ref": "#/$defs/sentence_or_null", "description": "Why rows may be missing here. It casts no doubt on the rows that are there" },
+        "not_read": { "$ref": "#/$defs/sentences", "description": "What was not read, for every row of this group" },
+        "rows": { "type": "array", "items": { "$ref": "#/$defs/row" } }
+      },
+      "if": { "properties": { "rows": { "maxItems": 0 } } },
+      "then": { "description": "A group without rows has the plain heading alone", "properties": { "titles": { "maxItems": 1 } } }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "what", "port", "leads_to", "rests_on", "not_read", "known_holes", "known_holes_not_checked"],
+      "properties": {
+        "id": { "$ref": "#/$defs/thing", "description": "Once in all groups. For a row of several listeners the first of them by its id" },
+        "title": { "$ref": "#/$defs/count", "description": "Under which of the titles of its group it stands. The first is 0" },
+        "what": { "$ref": "#/$defs/name" },
+        "port": {
+          "description": "null: it is no port, we know no number, or its protocol is none of these",
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["number", "protocol"],
+              "properties": { "number": { "type": "integer", "minimum": 1, "maximum": 65535 }, "protocol": { "enum": ["tcp", "udp", "sctp"] } }
+            },
+            { "type": "null" }
+          ]
+        },
+        "address": { "$ref": "#/$defs/sentence_or_null" },
+        "leads_to": { "$ref": "#/$defs/things" },
+        "about_targets": {
+          "description": "What we can say about where this row leads to, when there is a doubt: that nothing listens there, that we did not see it on this server, or that it is a name and we look up none. Whole sentences with the name of the target in them. One for each target that has something to say, each once, in the order of the note. A row that leads nowhere can have one too. Left out when there is nothing to say, and never an empty list",
+          "anyOf": [{ "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sentence" } }, { "type": "null" }]
+        },
+        "rests_on": { "$ref": "#/$defs/sentences" },
+        "not_read": { "$ref": "#/$defs/sentences", "description": "Only of this row. What stands at the group does not stand here again" },
+        "known_holes": {
+          "description": "Known holes with a fix in the image of the container behind this row. Of several containers those of the worst image that we looked into. null: nobody looked into any, and that is not the same as 0",
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["critical", "high"],
+              "properties": { "critical": { "$ref": "#/$defs/count" }, "high": { "$ref": "#/$defs/count" } }
+            },
+            { "type": "null" }
+          ]
+        },
+        "known_holes_not_checked": { "$ref": "#/$defs/sentence_or_null", "description": "Why nobody looked, when a look was due. Beside known_holes: what nobody looked into, so there may be more. That is some of several images, or a part of one image, such as Java archives. Both null: there is no image to look into" },
+        "answer": { "$ref": "#/$defs/answer_or_null" }
+      }
+    }
+  }
+}

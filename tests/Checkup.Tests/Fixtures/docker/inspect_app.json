@@ -1,0 +1,8 @@
+{"Id":"aaa111","Name":"/shop-app","Image":"sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef","RestartCount":2,
+ "Args":["--token={canary0}","{plain}"],"Path":"/run","State":{"Status":"running","Error":"{canary2} {plain}"},
+ "Config":{"User":"1000","Image":"registry.example.org/shop:1.4","Env":["DB_PASSWORD={canary4}","PORT=8080","PLAIN={plain}","{canary1}"],"Cmd":["--token={canary0}"],
+  "Labels":{"com.docker.compose.project":"shop","plain":"{plain}","traefik.http.middlewares.auth.basicauth.users":"{canary1}"},
+  "Healthcheck":{"Test":["CMD-SHELL","curl -H 'X-Key: {canary0}' localhost:8080"]}},
+ "HostConfig":{"Privileged":false,"NetworkMode":"shop_default","CapAdd":null},
+ "NetworkSettings":{"Ports":{"8080/tcp":[{"HostIp":"127.0.0.1","HostPort":"3000"}],"9000/tcp":null},"Networks":{"shop_default":{"IPAddress":"172.18.0.3","GlobalIPv6Address":"fd00:18::3","Aliases":["{canary0}","{plain}"],"DriverOpts":{"plain":"{plain}"}},"shop_back":null}},
+ "Mounts":[]}

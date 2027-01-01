@@ -1,0 +1,16 @@
+Listing...
+base-files/oldoldstable 11.1+deb11u11 amd64 [upgradable from: 11.1]
+base-files/now 11.1 amd64 [installed,upgradable to: 11.1+deb11u11]
+
+containerd/oldoldstable-security 1.4.13~ds1-1~deb11u6 amd64 [upgradable from: 1.4.5~ds1-2]
+containerd/oldoldstable 1.4.13~ds1-1~deb11u4 amd64
+containerd/now 1.4.5~ds1-2 amd64 [installed,upgradable to: 1.4.13~ds1-1~deb11u6]
+
+curl/oldoldstable-security 7.74.0-1.3+deb11u16 amd64 [upgradable from: 7.74.0-1.3+b1]
+curl/oldoldstable 7.74.0-1.3+deb11u13 amd64
+curl/now 7.74.0-1.3+b1 amd64 [installed,upgradable to: 7.74.0-1.3+deb11u16]
+
+docker.io/oldoldstable-security 20.10.5+dfsg1-1+deb11u4 amd64 [upgradable from: 20.10.5+dfsg1-1+b5]
+docker.io/oldoldstable 20.10.5+dfsg1-1+deb11u2 amd64
+docker.io/now 20.10.5+dfsg1-1+b5 amd64 [installed,upgradable to: 20.10.5+dfsg1-1+deb11u4]
+

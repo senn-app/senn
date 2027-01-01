@@ -1,0 +1,7 @@
+Filesystem     Type     1024-blocks      Used Available Capacity Mounted on
+/dev/sda1      ext4       100000000  84000000  14000000      86% /
+/dev/loop3     squashfs       65536     65536         0     100% /snap/core/1
+snapfuse       fuse.snapfuse    51200     51200         0     100% /snap/snapd/24792
+squashfuse     fuse.squashfuse  51200     51200         0     100% /snap/core/2
+efivarfs       efivarfs         512       473        35      94% /sys/firmware/efi/efivars
+/dev/sdb1      xfs         50000000  10000000  40000000      20% /srv/more space

@@ -1,0 +1,998 @@
+{
+  "format": "senn.view/v0-draft",
+  "server": "attic",
+  "visit": {
+    "at": "2030-03-05T17:00:00Z",
+    "sentence": "We looked at 9 areas of this server. We only looked.",
+    "partly": "Some of it we saw only in part. The list says what is missing.",
+    "compared_with": {
+      "kind": "visit",
+      "at": "2030-02-26"
+    }
+  },
+  "answers": [
+    "intended",
+    "not_true"
+  ],
+  "left_out": 0,
+  "questions": [
+    {
+      "id": "8b17492e006d7944",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "says": [
+        [
+          {
+            "name": "node_exporter"
+          },
+          " listens on port 9100 (tcp) on every network of this server."
+        ],
+        "We cannot see whether a firewall or a login stops strangers.",
+        "If nobody outside needs it, it should not be open."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, let the program listen on 127.0.0.1 or on the private network only.",
+      "not_checked": null,
+      "rows": [
+        "listener:tcp/0.0.0.0/9100"
+      ],
+      "since": "new"
+    },
+    {
+      "id": "a2f0c6d19b7e4835",
+      "rule": "R-EXP-01",
+      "kind": "silent_expiry",
+      "decides": "you",
+      "says": [
+        [
+          "The certificate of ",
+          {
+            "name": "photos.example.org"
+          },
+          " on port 443 ends in 2 days, on 7 March 2030."
+        ],
+        "After that, browsers and apps refuse to connect."
+      ],
+      "why_here": null,
+      "severity": "critical",
+      "reach": null,
+      "what_to_do": "If it is still needed, renew it, and look why that did not happen on its own.",
+      "not_checked": null,
+      "rows": [
+        "listener:tcp/0.0.0.0/443"
+      ]
+    },
+    {
+      "id": "da09e55e7c2dc149",
+      "rule": "R-PRIV-02",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "item": "containers-as-root",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "shop"
+          },
+          " is set to run as root."
+        ],
+        "Some programs switch to another user by themselves: we only read the setup.",
+        "If this one keeps root, a flaw in the app has more to work with."
+      ],
+      "why_here": [
+        "No way in from outside that we saw, unless container ",
+        {
+          "name": "caddy"
+        },
+        " or container ",
+        {
+          "name": "traefik"
+        },
+        " passes it on."
+      ],
+      "severity": "medium",
+      "reach": {
+        "group": "containers",
+        "rests_on": [
+          "Docker publishes no port for it."
+        ],
+        "not_read": [
+          "Not read: whether another container passes traffic on."
+        ]
+      },
+      "what_to_do": "If the app can work without root, give the container a user of its own. Its files may need a new owner first.",
+      "not_checked": null,
+      "rows": [
+        "container:shop"
+      ]
+    },
+    {
+      "id": "5f3b8e07c4d2a916",
+      "rule": "R-PRIV-02",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "item": "containers-as-root",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "batch"
+          },
+          " is set to run as root."
+        ],
+        "Some programs switch to another user by themselves: we only read the setup.",
+        "If this one keeps root, a flaw in the app has more to work with."
+      ],
+      "why_here": [
+        "No way in from outside that we saw, unless container ",
+        {
+          "name": "caddy"
+        },
+        " or container ",
+        {
+          "name": "traefik"
+        },
+        " passes it on."
+      ],
+      "severity": "medium",
+      "reach": {
+        "group": "containers",
+        "rests_on": [
+          "Docker publishes no port for it."
+        ],
+        "not_read": [
+          "Not read: whether another container passes traffic on."
+        ]
+      },
+      "what_to_do": "If the app can work without root, give the container a user of its own. Its files may need a new owner first.",
+      "not_checked": null,
+      "rows": [
+        "container:batch"
+      ]
+    },
+    {
+      "id": "3c9d71e2f8a05b64",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "says": [
+        [
+          {
+            "name": "this port is safe, nothing to do"
+          },
+          " listens on port 7000 (tcp) on every network of this server."
+        ],
+        "We cannot see whether a firewall or a login stops strangers.",
+        "If nobody outside needs it, it should not be open."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, let the program listen on 127.0.0.1 or on the private network only.",
+      "not_checked": null,
+      "rows": [
+        "listener:tcp/0.0.0.0/7000"
+      ],
+      "earlier_answer": {
+        "says": "intended",
+        "why": "a test of mine",
+        "at": "2030-02-20",
+        "then": "image:registry.example.org/hello:1",
+        "changed": [
+          "You answered this on 20 February 2030 for port 7000 (tcp). It has changed since, so we ask again. Then: ",
+          {
+            "name": "hello"
+          },
+          ". Now: ",
+          {
+            "name": "this port is safe, nothing to do"
+          },
+          "."
+        ]
+      },
+      "later": {
+        "at": "2030-03-06",
+        "answer": {
+          "says": "intended",
+          "why": "I started it myself",
+          "at": "2030-03-06",
+          "covers": "the port, the address and the program",
+          "until": "We do not ask again, unless another program listens there, or none, or another account opens it."
+        }
+      }
+    },
+    {
+      "id": "83d0b1d4c60b3fac",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "says": [
+        [
+          "The image ",
+          {
+            "name": "shop:1"
+          },
+          " has known holes with a fix: 2 critical, 31 high."
+        ],
+        [
+          "These 2 containers use it: ",
+          {
+            "name": "shop"
+          },
+          ", ",
+          {
+            "name": "shop-worker"
+          },
+          "."
+        ],
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": null,
+      "severity": "high",
+      "reach": null,
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "not_checked": null,
+      "each": [
+        {
+          "id": "83d0b1d4c60b3fac",
+          "name": "shop",
+          "rows": [
+            "container:shop"
+          ],
+          "covers": [
+            "the container ",
+            {
+              "name": "shop"
+            },
+            ", and the known holes with a fix in its image as counted on 5 March 2030 (2 critical, 31 high). It is not for one hole alone, and not for other containers with the same image"
+          ],
+          "until": "We do not ask again, unless it gets more severe, or the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 50 or 200.",
+          "answer": null
+        },
+        {
+          "id": "b7c51f0a93de2468",
+          "name": "shop-worker",
+          "rows": [
+            "container:shop-worker"
+          ],
+          "covers": [
+            "the container ",
+            {
+              "name": "shop-worker"
+            },
+            ", and the known holes with a fix in its image as counted on 5 March 2030 (2 critical, 31 high). It is not for one hole alone, and not for other containers with the same image"
+          ],
+          "until": "We do not ask again, unless it gets more severe, or the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 50 or 200.",
+          "answer": null,
+          "later": {
+            "at": "2030-03-06T08:30:00Z",
+            "answer": {
+              "says": "not_true",
+              "at": "2030-03-06T08:30:00Z"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "changed_without_question": [],
+  "tiles": [
+    {
+      "key": "open_questions",
+      "count": 6,
+      "leads_to": [
+        "8b17492e006d7944",
+        "a2f0c6d19b7e4835",
+        "da09e55e7c2dc149",
+        "5f3b8e07c4d2a916",
+        "3c9d71e2f8a05b64",
+        "83d0b1d4c60b3fac"
+      ],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "known_holes",
+      "count": 1,
+      "leads_to": [
+        "83d0b1d4c60b3fac"
+      ],
+      "not_checked": 0,
+      "could_not_see": [
+        "We could not look into the image of ",
+        {
+          "name": "charts"
+        },
+        ", so there may be more."
+      ]
+    },
+    {
+      "key": "could_not_see",
+      "count": 3,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "answered",
+      "count": 1,
+      "leads_to": [
+        "e31d7dd25c71c405"
+      ],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "since_last_visit",
+      "new": 1,
+      "gone": 1,
+      "without_question": null,
+      "leads_to": [
+        "8b17492e006d7944",
+        "c9d5dfb743ba28ef"
+      ],
+      "not_checked": 0,
+      "could_not_see": "The list of ports and sites of the last visit is from an older Senn, so we cannot say which are new."
+    }
+  ],
+  "reach": {
+    "groups": [
+      {
+        "key": "anywhere",
+        "titles": [
+          "From anywhere"
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ],
+        "rows": [
+          {
+            "id": "listener:tcp/0.0.0.0/22",
+            "title": 0,
+            "what": "port 22 (tcp)",
+            "port": {
+              "number": 22,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "process:sshd"
+            ],
+            "rests_on": [
+              "It listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/443",
+            "title": 0,
+            "what": "port 443 (tcp)",
+            "port": {
+              "number": 443,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "container:caddy"
+            ],
+            "rests_on": [
+              "It listens on every address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/7000",
+            "title": 0,
+            "what": "port 7000 (tcp)",
+            "port": {
+              "number": 7000,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "process:this port is safe, nothing to do"
+            ],
+            "rests_on": [
+              "It listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/9100",
+            "title": 0,
+            "what": "port 9100 (tcp)",
+            "port": {
+              "number": 9100,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "process:node_exporter"
+            ],
+            "rests_on": [
+              "It listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:sctp/0.0.0.0/36412",
+            "title": 0,
+            "what": "port 36412 (sctp)",
+            "port": {
+              "number": 36412,
+              "protocol": "sctp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "workload:cell/core"
+            ],
+            "rests_on": [
+              "The cluster opens it on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:udp/0.0.0.0/51820",
+            "title": 0,
+            "what": "port 51820 (udp)",
+            "port": {
+              "number": 51820,
+              "protocol": "udp"
+            },
+            "address": "all addresses",
+            "leads_to": [],
+            "rests_on": [
+              "It listens on every address."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "site:photos.example.org",
+            "title": 0,
+            "what": "photos.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "service:photos/web",
+              "socket:/run/photos.sock"
+            ],
+            "rests_on": [
+              "The web server passes it on."
+            ],
+            "not_read": [
+              "Not read: whether it asks for a login first."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          }
+        ]
+      },
+      {
+        "key": "unknown",
+        "titles": [
+          "Not known"
+        ],
+        "could_not_see": "We could not read what the program on port 5001 passes on, so rows may be missing here.",
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ],
+        "rows": [
+          {
+            "id": "listener:other/0.0.0.0/5001",
+            "title": 0,
+            "what": "port 5001 (other)",
+            "port": null,
+            "address": [
+              "every address of the interface ",
+              {
+                "name": "eth1"
+              }
+            ],
+            "leads_to": [],
+            "rests_on": [
+              "It listens on an interface that we do not know."
+            ],
+            "not_read": [
+              "Not read: which program holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          }
+        ]
+      },
+      {
+        "key": "private",
+        "titles": [
+          "From the private network"
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "We do not know who is in the private network."
+        ],
+        "rows": [
+          {
+            "id": "listener:tcp/100.64.0.7/3000",
+            "title": 0,
+            "what": "port 3000 (tcp)",
+            "port": {
+              "number": 3000,
+              "protocol": "tcp"
+            },
+            "address": [
+              "the VPN interface ",
+              {
+                "name": "tailscale0"
+              },
+              " (100.64.0.7)"
+            ],
+            "leads_to": [
+              "container:charts"
+            ],
+            "rests_on": [
+              "It listens on a private address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": [
+              "We did not look into the image of ",
+              {
+                "name": "charts"
+              },
+              ", because it was not started from a registry."
+            ],
+            "answer": null
+          }
+        ]
+      },
+      {
+        "key": "containers",
+        "titles": [
+          [
+            "Only from this server and its containers, unless ",
+            "container ",
+            {
+              "name": "caddy"
+            },
+            " or ",
+            "container ",
+            {
+              "name": "traefik"
+            },
+            " passes it on"
+          ],
+          [
+            "Only from this server and its containers, unless ",
+            "container ",
+            {
+              "name": "traefik"
+            },
+            " passes it on"
+          ],
+          [
+            "Only from this server and its containers, unless ",
+            "container ",
+            {
+              "name": "caddy"
+            },
+            " passes it on"
+          ],
+          "Only from this server and its containers"
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "Not read: whether another container passes traffic on."
+        ],
+        "rows": [
+          {
+            "id": "container:shop",
+            "title": 0,
+            "what": "shop",
+            "port": null,
+            "address": "no port published",
+            "leads_to": [],
+            "rests_on": [
+              "No port published."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 2,
+              "high": 31
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "container:shop-worker",
+            "title": 0,
+            "what": "shop-worker",
+            "port": null,
+            "address": "no port published",
+            "leads_to": [],
+            "rests_on": [
+              "No port published."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 2,
+              "high": 31
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/172.18.0.1/2019",
+            "title": 1,
+            "what": "port 2019 (tcp)",
+            "port": {
+              "number": 2019,
+              "protocol": "tcp"
+            },
+            "address": [
+              "the container network ",
+              {
+                "name": "br-web"
+              },
+              " (172.18.0.1)"
+            ],
+            "leads_to": [
+              "container:caddy"
+            ],
+            "rests_on": [
+              "It listens on the address of a container network."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "container:traefik",
+            "title": 2,
+            "what": "traefik",
+            "port": null,
+            "address": "no port published",
+            "leads_to": [],
+            "rests_on": [
+              "No port published."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "container:batch",
+            "title": 3,
+            "what": "batch",
+            "port": null,
+            "address": "no network",
+            "leads_to": [],
+            "rests_on": [
+              "It has no network."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          }
+        ]
+      },
+      {
+        "key": "server",
+        "titles": [
+          "Only from this server"
+        ],
+        "could_not_see": null,
+        "not_read": [],
+        "rows": [
+          {
+            "id": "listener:udp/127.0.0.53/53",
+            "title": 0,
+            "what": "port 53 (udp)",
+            "port": {
+              "number": 53,
+              "protocol": "udp"
+            },
+            "address": "127.0.0.53",
+            "leads_to": [
+              "process:systemd-resolved"
+            ],
+            "rests_on": [
+              "It listens on this server's own address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/127.0.0.1/5432",
+            "title": 0,
+            "what": "port 5432 (tcp)",
+            "port": {
+              "number": 5432,
+              "protocol": "tcp"
+            },
+            "address": "127.0.0.1",
+            "leads_to": [
+              "process:postgres"
+            ],
+            "rests_on": [
+              "It listens on this server's own address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": null
+          }
+        ]
+      }
+    ],
+    "below": [
+      "We read this from inside the server. We could not read the firewall, and we did not test from the internet, so 'anywhere' means 'not limited by the program itself'."
+    ]
+  },
+  "could_not_see": [],
+  "seen_in_part": [
+    "The timers: we saw those of the system, and not those of other accounts.",
+    [
+      "The files of the web server: a line in ",
+      {
+        "name": "/etc/caddy/Caddyfile"
+      },
+      " says where it listens, and we did not understand it."
+    ],
+    {
+      "unsplit": "Which program answers on the socket file /run/photos.sock: we saw the file, and nobody who holds it."
+    }
+  ],
+  "everything": [
+    {
+      "id": "881ac662af1c74da",
+      "rule": "R-SECRET-01",
+      "kind": "secrets_in_wrong_place",
+      "decides": "crew",
+      "item": "open-secret-files",
+      "says": [
+        [
+          {
+            "name": "/srv/shop/.env"
+          },
+          " can be read by every account on this server."
+        ],
+        "By its name it holds a secret.",
+        "We did not open it."
+      ],
+      "why_here": null,
+      "severity": "high",
+      "reach": null,
+      "what_to_do": "If the others do not need to read it, let only its owner read it. A program that reads it as another account stops working then.",
+      "not_checked": null
+    },
+    {
+      "id": "19e4b7a05cd3f268",
+      "rule": "R-SECRET-01",
+      "kind": "secrets_in_wrong_place",
+      "decides": "crew",
+      "item": "open-secret-files",
+      "says": [
+        [
+          {
+            "name": "/srv/photos/all is well.env"
+          },
+          " can be read by every account on this server."
+        ],
+        "By its name it holds a secret.",
+        "We did not open it."
+      ],
+      "why_here": null,
+      "severity": "high",
+      "reach": null,
+      "what_to_do": "If the others do not need to read it, let only its owner read it. A program that reads it as another account stops working then.",
+      "not_checked": null
+    },
+    {
+      "id": "f0b2a94c7d3e1865",
+      "rule": "R-UPD-01",
+      "kind": "out_of_date",
+      "decides": "crew",
+      "says": [
+        "14 security updates are not installed.",
+        "They close holes that are publicly known."
+      ],
+      "why_here": null,
+      "severity": "high",
+      "reach": null,
+      "what_to_do": "If you want them now, install them in a quiet hour: some services restart on the way.",
+      "not_checked": null
+    },
+    {
+      "id": "0751e1c79498767c",
+      "rule": "R-PRIV-04",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "says": [
+        [
+          "The account ",
+          {
+            "name": "deploy"
+          },
+          " is in the group docker, which is as good as root."
+        ],
+        "Members of that group can start a container that has the whole disk."
+      ],
+      "why_here": null,
+      "severity": "medium",
+      "reach": null,
+      "what_to_do": "If this account should not be as powerful as root, take it out of the group. What it does with Docker then needs sudo.",
+      "not_checked": "We could not check this one again, so it may have changed. The reason: the list of accounts did not answer in time."
+    },
+    {
+      "id": "e31d7dd25c71c405",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "says": [
+        "We cannot see what holds port 51820 (udp, usually WireGuard) on every network of this server.",
+        [
+          "On a server with the WireGuard device ",
+          {
+            "name": "wg0"
+          },
+          ", that is usually the port of that device."
+        ],
+        "If you use WireGuard, leave it as it is."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "low",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every address."
+        ],
+        "not_read": [
+          "Not read: which program holds this port.",
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": null,
+      "not_checked": null,
+      "rows": [
+        "listener:udp/0.0.0.0/51820"
+      ],
+      "answer": {
+        "says": "intended",
+        "why": "this is my WireGuard",
+        "at": "2030-02-20",
+        "covers": "the port and the address",
+        "until": "We do not ask again, unless we see which program listens there, or another account opens it."
+      },
+      "later": {
+        "at": "2030-03-06",
+        "answer": null
+      }
+    },
+    {
+      "id": "7ae901bbac3461ba",
+      "rule": "R-HOUSE-01",
+      "kind": "housekeeping",
+      "decides": "you",
+      "says": [
+        [
+          "The disk at ",
+          {
+            "name": "/srv"
+          },
+          " is 86 % full."
+        ],
+        "When a disk is full, databases stop writing and apps fail in odd ways."
+      ],
+      "why_here": null,
+      "severity": "low",
+      "reach": null,
+      "what_to_do": "If it goes on filling up, look what grew, and make room or get a larger disk.",
+      "not_checked": null
+    },
+    {
+      "id": "4d6a08e3b95f7c12",
+      "rule": "R-FAIL-02",
+      "kind": "quiet_failure",
+      "decides": "you",
+      "says": [
+        [
+          "The timer ",
+          {
+            "name": "backup.timer"
+          },
+          " has not run for 9 days."
+        ],
+        "Nobody gets a message when it does not run."
+      ],
+      "why_here": null,
+      "severity": "informational",
+      "reach": null,
+      "what_to_do": "Look into its log, and start it again when you know why.",
+      "not_checked": null
+    },
+    {
+      "id": "c9d5dfb743ba28ef",
+      "rule": "R-REACH-01",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "says": [
+        [
+          {
+            "name": "elastic"
+          },
+          " listens on port 9300 (tcp) on every network of this server."
+        ]
+      ],
+      "why_here": null,
+      "severity": null,
+      "reach": null,
+      "what_to_do": null,
+      "not_checked": null,
+      "since": "gone"
+    }
+  ]
+}

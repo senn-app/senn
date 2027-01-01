@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "senn.reach/v0",
+  "description": "The reach map of one visit: what we saw on the server, what leads to what, and from where. v0: this will change; the format id is in every file. A file without it is from before there was one, and has no seen, at_most, rests_on, iface, seen_by, doors, sockets, app or unread.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "nodes", "edges", "caveats", "tunnels", "unread"],
+  "properties": {
+    "format": { "const": "senn.reach/v0" },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "name", "zone"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "description": "kind:key. A listener's is listener:proto/address/port" },
+          "kind": { "enum": ["listener", "site", "container", "workload", "service", "process", "account", "group", "credential_file"] },
+          "name": { "type": "string" },
+          "zone": { "anyOf": [{ "$ref": "#/$defs/zone" }, { "type": "null" }], "description": "What the node says about itself. What comes in through a node before it is not in here" },
+          "seen": { "$ref": "#/$defs/zone", "description": "From where it can be reached by what we saw, over everything that leads to it: the widest of those. The note joins ports of one program in one row, and that row stands in the group of the widest of them. So this is the group of this node, and not always the one of its row" },
+          "at_most": { "$ref": "#/$defs/zone", "description": "It is not open to more than this, also when something in unread passes it on. The same as seen when nothing in unread gets to it and to more, and always the same where seen is unknown: that is what we could not tell, and no doubt about something we saw" },
+          "rests_on": { "$ref": "#/$defs/rests_on" },
+          "iface": { "type": "string", "minLength": 1, "description": "The network interface of a listener. With one of the ways to write every address: the program is bound to this interface" },
+          "seen_by": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["host.listeners", "docker", "kube", "web"] }, "description": "Of a listener or a site. web alone: only the web server's files name it" },
+          "doors": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Of a site: address:port, only those its zone rests on" },
+          "sockets": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Of a site: the socket files it passes on to where no other site answers. We do not see which program does. /var/run is written as /run" },
+          "app": { "type": "string", "description": "Of a Docker container: its Compose project, or itself" }
+        },
+        "if": { "properties": { "kind": { "enum": ["listener", "site", "container", "workload", "service"] } } },
+        "then": { "required": ["rests_on", "seen", "at_most"], "properties": { "zone": { "$ref": "#/$defs/zone" } } },
+        "else": { "properties": { "zone": { "type": "null" }, "rests_on": false, "seen": false, "at_most": false } }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to", "kind", "probe", "seen_at"],
+        "properties": {
+          "from": { "type": "string", "minLength": 1 },
+          "to": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["held_by", "fronted_by", "serves", "published_by", "routes_to", "runs_as", "member_of", "can_read"] },
+          "probe": { "type": "string", "minLength": 1 },
+          "seen_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "caveats": { "type": "array", "items": { "type": "string" } },
+    "tunnels": { "type": "array", "items": { "type": "string" } },
+    "unread": {
+      "type": "array",
+      "description": "What we did not read and what may pass on to something, so that it is open to more than we saw. Only what somebody from outside gets to, or may get to, is in here. at_most of each node says what that means for it",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["what", "count", "names", "from", "reaches"],
+        "properties": {
+          "what": { "$ref": "#/$defs/unread_part" },
+          "count": { "type": "integer", "minimum": 1 },
+          "names": { "type": "array", "items": { "type": "string" }, "description": "Files, targets, programs, ports or tunnels, by what it is. For web_port the ids of nodes. For cluster why we think that one runs here: a port, an interface, or kubeconfig. For one that answered the lists it refused: services, ingresses. For router: interfaces, when we could not read them, and nothing when none has a public IPv4 address" },
+          "by": {
+            "description": "Of proxy: each one, by its name and the id of the container or the app it runs in. Without in it runs on the server itself",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name"],
+              "properties": { "name": { "type": "string" }, "in": { "type": "string", "minLength": 1 } }
+            }
+          },
+          "from": { "$ref": "#/$defs/zone", "description": "The widest place from where somebody gets to it. unknown: we could not tell, so it counts as anywhere" },
+          "reaches": { "enum": ["everything", "not_loopback", "private_addresses"], "description": "To what it gets itself. not_loopback: it is in a container with a network of its own, so not to a port on loopback and not to a socket file. private_addresses: only to what is in the private network by its IPv4 address, and not by a VPN" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "zone": { "enum": ["anywhere", "private_network", "this_server", "containers_only", "unknown"] },
+    "rests_on": {
+      "enum": [
+        "loopback_interface", "vpn_interface", "container_interface", "every_address", "not_an_address", "loopback_address", "private_address", "public_address",
+        "one_interface", "interface_not_read",
+        "socket_file", "ingress", "nothing_listens", "not_seen_here", "not_looked_up", "listen_not_read",
+        "no_open_port", "no_network", "server_network", "other_containers_network", "not_running", "cluster_not_seen",
+        "outside_address", "swarm_network", "no_pods"
+      ]
+    },
+    "unread_part": { "enum": ["web_server", "web_files", "web_targets", "web_names", "web_listen", "proxy", "web_port", "proxy_port", "tunnel", "listeners", "docker", "cluster", "router"] }
+  }
+}

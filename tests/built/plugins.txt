@@ -1,0 +1,5 @@
+terminal     always  shows the note on the terminal
+file         always  writes the note to the file you name with --out
+known-holes  off     looks for known holes in the images of your containers
+hello        off     asks once a week whether a newer version is out. It is off because a variable of a build server is set (CI, TF_BUILD, JENKINS_URL or TEAMCITY_VERSION).
+Second opinion: not set up. See "senn judge show".

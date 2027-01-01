@@ -1,0 +1,947 @@
+# Every sentence of the note, one per line: key = text.
+# {slots} are filled in. A rule's sentence knows {title}, {name}, {count} and {names}; the ".many" sentence is used
+# when a rule found more than one thing. The openings know {areas} and {count}. Lines that start with # are not shown.
+
+title = Check-up of {host}, {date}
+
+opening.looked = We looked at {areas} areas of this server. We only looked.
+opening.looked.one = We looked at 1 area of this server. We only looked.
+opening.seen = What we saw there: {seen}.
+opening.kubeconfig = Senn only reads with the kubeconfig you gave it, even if it allows more.
+opening.yours = Things that are yours to decide: {count}.
+opening.answered = Things you have answered: {count}. We do not ask about them, and we keep looking.
+opening.blind = Areas we could not see: {count}. They are listed below, because "nothing found" would be wrong for them.
+opening.partly = We could look into every area, but into some only in part: {count}. What is missing is listed below.
+opening.none = We could look into every area we know how to look at.
+opening.plugin_open = A plugin that you turned on did not run. Why is listed below.
+opening.plugins = We could not use the settings of your plugins. What that means is listed below.
+opening.tunnels = We could look into every area. We cannot see yet which ports {names} passes on.
+
+seen.listeners = listeners: {count}
+seen.containers = running Docker containers: {count}
+seen.apps = apps in the cluster: {count} (namespaces: {namespaces})
+seen.jobs = scheduled jobs: {count}, of these with a name like a backup: {backups}
+seen.sites = sites: {count}
+seen.holes = images searched for known holes: {count}, of these with holes that have a fix: {fix}, age of the list of known holes: {days}
+seen.holes.java = of the one for Java: {days}
+
+section.yours = Yours to decide
+section.crew = What we would do, if you let us
+section.reach = What can reach what
+section.blind = What we could not see
+section.told = What you told us
+section.since = Since the last visit
+section.opinion = A second opinion
+section.all = Everything we saw
+
+# When we could not look everywhere, this one stands in place of the three that say "nothing".
+none.blind = Nothing in what we could see. What we could not see is listed under "What we could not see".
+yours.none = Nothing this time.
+# {command} is a whole one, for the first finding below.
+yours.how = To answer one, type this on the server: {command}, or `wrong` in place of `intended`.
+# When the command cannot be printed whole. One that is cut would answer in another folder.
+yours.how.no_folder = To answer one, use `{program} answer` on the server with its id, `intended` or `wrong`, and the `--data` of this visit. The path of that folder is too long or has signs that we cannot print safely, so the command is not here.
+# After a visit as root. Another account has a data folder of its own, and its answer would land there.
+yours.how.root = To answer one, type this on the server as root: {command}, or `wrong` in place of `intended`.
+yours.how.root.no_folder = To answer one, use `{program} answer` on the server as root with its id, `intended` or `wrong`, and the `--data` of this visit. The path of that folder is too long or has signs that we cannot print safely, so the command is not here.
+yours.how.ids = Each finding has its id beside it.
+yours.how.ids.some = Each finding that a line names has its id beside it. The others are under "Everything we saw", where each line begins with the id.
+yours.how.ids.long = Each finding that a line names has its id beside it. The others are under "Everything we saw", or in the file that is named at its end.
+# When a line names more than one id.
+yours.how.ids.several = A line with several ids needs an answer for each.
+yours.only_low.blind = Nothing that we rate medium or higher in what we could see. What we could not see is listed under "What we could not see". Rated low and yours too, if you want to look: {count}. They are listed below, under "Everything we saw".
+yours.only_low = Nothing that we rate medium or higher. Rated low and yours too, if you want to look: {count}. They are listed below, under "Everything we saw".
+yours.more = And {count} more below, under "Everything we saw".
+crew.none = Nothing this time.
+item.todo = What to do: {text}
+item.todo.same = What to do: the same as for {number}.
+# Known holes make a finding worse when there is a way in from anywhere to the container. With several, those are named.
+item.open_port = Of these, with a way in from anywhere: {names}.
+# What can hold ports whose holder we did not see. WireGuard uses UDP only.
+item.or_kernel = It can be programs or the kernel itself.
+item.or_kernel.udp = It can be programs or the kernel, which holds the port of WireGuard for example.
+item.devices = One of these may be the port of the kernel's {names}: {ports}.
+item.devices.many = Some of these may be the ports of the kernel's {names}: {ports}.
+# In the place of a number, at the beginning of a sentence.
+item.at_least = At least {count}
+item.open_port.all = There is a way in from anywhere to all of them.
+# Of those in the namespace kube-system.
+item.of_cluster = It came with the cluster.
+item.of_cluster.some = Those in kube-system came with the cluster.
+item.undo = Can be undone: {text}
+item.effect = After that: {text}
+# What the line is about, we did not see this time. ".all" and ".some" are for a line about several. The reason goes on after it.
+item.unchecked = We could not check this one again, so it may have changed.
+item.unchecked.all = We could not check these again, so they may have changed.
+item.unchecked.some = We could not check all of these again, so some may have changed.
+since.may_have_moved = {holder} is not on {ports} any more, and this visit cannot see whether it has another one now
+item.unchecked.why = The reason: {why}.
+item.off = {text}. It may have changed.
+item.off.all = {text}. They may have changed.
+item.off.some = {text}. Some may have changed.
+undo.yes = yes. {how}
+undo.partly = partly. {how}
+undo.no = no. {how}
+
+# Why a line in "Yours to decide" stands where it stands. How bad it is goes first, then from where it can be reached.
+# What we do not know counts as open to anywhere. {names} in ".unless" is who may pass it on.
+why.because = It stands here because of {names}.
+why.said = Rated {severity}.
+why.anywhere = Rated {severity}, and open to anywhere as far as we can see.
+why.unknown = Rated {severity}. We do not know from where it can be reached, so we count it as open to anywhere.
+why.private_network = Rated {severity}, and open to the private network.
+why.private_network.unless = Rated {severity}, and open to the private network, unless {names} passes it on.
+why.inside = Rated {severity}. No way in from outside that we saw.
+why.inside.unless = Rated {severity}. No way in from outside that we saw, unless {names} passes it on.
+why.not_asked = Rated {severity}. It is no port, container or app, so from where it can be reached does not count here.
+why.rests_on = We know this from: {text}.
+why.as_of = That was so on {date}. This time we could not look.
+# After the line above: what has to happen before it can come down.
+why.until.read = If it is closed, it comes down as soon as we can read {names}.
+why.until.checked = If it is closed, it comes down as soon as we can check it again.
+why.until.answer = There are lines about what listens on this server that we cannot read. While that is so, only your answer takes this off the list.
+why.until.part.web = the files of the web server
+why.until.part.docker = all of Docker
+why.until.part.kube = all of the cluster
+why.until.part.host.listeners = what listens on this server
+why.rests.port = it listens on {where}
+why.rests.port.docker = Docker publishes it on {where}
+why.rests.port.cluster = the cluster opens it on {where}
+why.rests.port.files = only the web server's files name it, on {where}
+why.rests.docker = Docker publishes its port on this server as port {port}, on {where}
+why.rests.cluster = the cluster opens port {port} of this server for it, on {where}
+why.rests.leads = port {port} of this server leads to it, on {where}
+why.rests.site = the site {name} passes it on
+why.rests.through = {name} leads to it
+why.rests.no_open_port.container = Docker publishes no port for it
+why.rests.no_open_port.workload = the cluster opens no port of this server for it, and no ingress names it
+why.rests.not_running.container = we did not see it running
+why.rests.not_running.workload = we did not see it running
+why.rests.done = it did its job and ended
+why.rests.not_in_map = it is not among the ways in that we could follow
+why.rests.not_written_down = we could not look this time, and the last note did not write it down
+
+told.intended = You told us these are meant to be so:
+told.wrong = You told us these are not true:
+told.item = {title}. You answered on {date}.
+told.item.why = {title}. You answered on {date}: {why}
+told.again.severity_rose = You answered this on {date} for {name}. It is more severe now than it was then, so we ask again.
+told.again.case_changed = You answered this on {date} for {name}. It is not the same case any more, so we ask again.
+told.again.facts_changed = You answered this on {date} for {name}. It has changed since, so we ask again.
+told.again.level_rose = You answered this on {date} for {name}. It has got worse since, so we ask again.
+told.again.way_in_before = You answered this on {date} for {name}. Since then we saw a way in from anywhere to it, so we ask again. This time we did not see one.
+# What an earlier visit saw on a port, on one that could not see it.
+told.last.day = On {date}
+told.last.earlier = On an earlier visit
+told.last.unread = a program without a readable name
+told.last.program = {when} we saw {name} there. This time we could not see which program it is.
+told.last.gone = {when} we saw {name} there. Since then another account has opened the port, so something else has it. We could not see which program it is.
+told.last.none = {when} we found no program there. This time we could not see every program.
+told.last.program.port = {when} we saw {name} on {port}. This time we could not see which program it is.
+told.last.gone.port = {when} we saw {name} on {port}. Since then another account has opened the port, so something else has it. We could not see which program it is.
+told.last.none.port = {when} we found no program on {port}. This time we could not see every program.
+told.unseen = We can no longer see which program is there.
+told.still = Your answer still holds.
+told.ports = When you answered, it was {ports}.
+told.moved = You answered {port} for {where} on {date}: {value}.
+told.moved.why = You answered {port} for {where} on {date}: {value}, because "{why}".
+told.moved.for = That was for {name}.
+# In the place of a program's name.
+told.moved.none = a port without a program
+told.moved.address = It is at another address now, so we ask again.
+told.moved.program = It is {name} now, so we ask again.
+told.moved.program.unseen = Something else has the port now, and we could not see which program it is. So we ask again.
+told.moved.both = It is {name} now, and at another address, so we ask again.
+told.moved.account = Another account has opened it since, so we ask again.
+told.moved.same = It is another finding now, so we ask again.
+# The same, when only an earlier visit saw who has it now.
+told.moved.unseen = So we ask again.
+# The new finding has an answer of its own, and that one holds.
+told.moved.program.holds = It is {name} now, and your answer for that holds.
+told.moved.holds = It belongs to another finding now, and your answer to that one holds.
+# The port was open on the last visit too, and another finding said it.
+told.called = An earlier note said of the same port: "{title}".
+told.called.port = An earlier note said of {ports}: "{title}".
+told.again.was = Your answer was: {value}.
+told.again.was.why = Your answer was: {value}, because "{why}".
+told.changed = Then: {then}. Now: {now}.
+told.changed.then = Then: {then}.
+
+# The weekly note. {yours} counts like the opening of the full note, and the other numbers count single findings.
+weekly.title = Weekly note for {host}, {date}, {time} UTC
+weekly.opening = New since the last weekly note: {new}. Gone: {gone}. Asked again: {back}. Things that are yours to decide: {yours}. We only looked.
+weekly.opening.first = Things that are yours to decide: {yours}. We only looked.
+weekly.first = There is no earlier weekly note to count from. The next one says what is new and what is gone since this one.
+weekly.quiet = Nothing new and nothing gone since the last weekly note, as far as we could look.
+weekly.lost = We could not tell where the last weekly note stood, so what changed since then is not listed here. The next note counts from this one.
+weekly.new = New since the last weekly note
+weekly.gone = Gone since then, in the words of the last note about it
+# For a line that stands for several.
+weekly.called = Open before too, under another name: {count}.
+weekly.took_over = You answered for {count} of them before, for something else, so we ask again.
+weekly.came_and_went = came and went
+weekly.back = Asked again
+weekly.worse = Changed or worse since the last weekly note
+weekly.more_severe = It is more severe now.
+weekly.yours = Still yours to decide
+weekly.yours.first = Yours to decide
+weekly.yours.above = What is yours to decide is all in the lists above.
+weekly.yours.only_low.blind = Nothing that we rate medium or higher in what we could see. What we could not see is listed below. Rated low and yours too, if you want to look: {count}. They are in the full note.
+weekly.yours.only_low = Nothing that we rate medium or higher. Rated low and yours too, if you want to look: {count}. They are in the full note.
+weekly.unchecked = not checked this time
+weekly.more = and {count} more in the full note
+weekly.blind.area = {area}: {why}
+weekly.blind.part = {part}: {why}
+weekly.blind.cluster = {part} in the cluster: {why}
+weekly.tunnels.yet = We cannot see yet which ports it passes on.
+weekly.tunnels.before = As before: which ports {names} passes on.
+weekly.blind.compare = We could not compare with the last weekly note, so what changed or got worse since then is not listed.
+weekly.close = Answers of yours that still hold: {count}. The full note is `{path}`.
+weekly.close.short = Answers of yours that still hold: {count}. The full note is `{path}` in the data folder.
+weekly.how = To answer one: {command}, or `wrong`.
+weekly.how.no_folder = To answer one, use `{program} answer` on the server with its ID, `intended` or `wrong`, and the `--data` of this visit. The path of that folder is too long or has signs that we cannot print safely, so the command is not here.
+weekly.how.root = To answer one as root: {command}, or `wrong`.
+weekly.how.root.no_folder = To answer one, use `{program} answer` on the server as root with its ID, `intended` or `wrong`, and the `--data` of this visit. The path of that folder is too long or has signs that we cannot print safely, so the command is not here.
+weekly.how.id = The ID is the code at the start of its line. A line with several IDs needs an answer for each.
+weekly.how.ids = The IDs that did not fit on a line are in the full note, under "Everything we saw".
+weekly.how.ids.long = The IDs that did not fit on a line are in the full note, under "Everything we saw", or in the file that is named at its end.
+weekly.how.gone = What is gone needs none.
+
+# The second opinion, only there when it is turned on. {who} is one of the opinion.who lines, {power} one of the opinion.power lines.
+opinion.opening = This part is from {who}, and you set it up. It read the findings we sent it. {power} It is one opinion and can be wrong. It knows less about your server than you do. What to do stays your decision.
+opinion.power.program = It cannot change anything on this server.
+opinion.power.address = We gave it no tools.
+opinion.who.named = the model {model}, asked through {program}
+opinion.who.address = the model {model}, asked at the address you named
+opinion.who.unnamed = the model that {program} picks
+opinion.next = If it were its server, the model would do these next:
+opinion.next.none = The model names nothing to do next. That does not mean all is well.
+opinion.next.closed = You have answered everything that it rated.
+opinion.next.several = We put together the orders of {count} questions, by its grades.
+opinion.grade.first = Its grade: look at it first.
+opinion.grade.wait = Its grade: it can wait. We rate this one {severity}.
+opinion.first.more = It would look at these first too: {ids}.
+opinion.first.answered = It would also look first at {count} that you have answered.
+opinion.reasons.none = It picked no reason from our list.
+opinion.reasons = Its reasons: {reasons}.
+opinion.words = In its own words: "{words}"
+opinion.higher = Here we disagree. The model would let these wait, and we rate them high. Please look at them yourself:
+opinion.rest = It also rated {count} other open findings. They are not in this list. Whether they can wait is yours to decide.
+opinion.rest.one = It also rated 1 other open finding. It is not in this list. Whether it can wait is yours to decide.
+opinion.rest.all = Open findings it rated: {count}. It would look at none of them first. Whether they can wait is yours to decide.
+opinion.not_judged = Not judged: {count}, because {why}.
+opinion.none = There is no second opinion this time, because {why}. The rest of this note is whole without it.
+opinion.importance.look_first = look at it first.
+opinion.importance.normal = neither first nor last.
+opinion.importance.can_wait = it can wait.
+opinion.reason.reachable_from_outside = others can reach it from outside
+opinion.reason.holds_data = it holds data
+opinion.reason.holds_secrets = it holds secrets
+opinion.reason.wide_rights = it has wide rights
+opinion.reason.no_way_back = there is no way back
+opinion.reason.easy_to_fix = it is easy to fix
+opinion.reason.many_at_once = it is about many things at once
+opinion.reason.probably_meant = it is probably meant to be so
+opinion.reason.little_at_stake = little is at stake
+opinion.why.no_answer = no answer came back
+opinion.why.not_json = the answer was not in the form we ask for
+opinion.why.wrong_shape = the answer had other fields or words than we ask for
+opinion.why.ids_differ = the answer was not about exactly the findings we asked about
+opinion.why.wrong_order = the order it gave did not follow our rules for it
+opinion.why.cut_off = the answer was cut off
+opinion.why.timeout = the answer took longer than the limit
+opinion.why.program_missing = we could not start the program, or others could have changed it
+opinion.why.refused = it answered with an error. That can be about the sign-in or the key
+opinion.why.over_limit = that would have been more questions than you allow
+opinion.why.wrong_tools = the program did not say that the model has no tools, so we stopped it and used nothing it said
+opinion.why.stopped = you stopped it
+opinion.why.bad_key = the key in the variable cannot be used
+opinion.why.no_libssl = an https address needs OpenSSL (libssl), and we found none here that works
+opinion.why.not_proven = its certificate did not pass our check. It must be one that this server trusts and come with its whole chain, because we do not fetch a missing part
+opinion.why.holds_key = the text of your key was in the answer, so we did not use it
+weekly.opinion = One model's opinion, which can be wrong: it would do this one next: {id} {title}. The full note says more.
+weekly.opinion.nothing = One model's opinion, which can be wrong: it names nothing to do next. That does not mean all is well.
+weekly.opinion.closed = One model gave a second opinion. You have answered everything that it rated.
+weekly.opinion.none = There is no second opinion this time, because {why}.
+
+# What the answer command says when it is done.
+answer.saved.intended = Noted: this is how you want it. {title} (severity: {severity}).
+answer.saved.wrong = Noted: this is not true. {title} (severity: {severity}).
+answer.port_only.intended = We cannot see which program holds this port, so your yes is for the port and the address.
+answer.port_only.wrong = We cannot see which program holds this port, so your answer is for the port and the address.
+answer.port_last.intended = On the last visit we could not see which program holds this port. The last one we saw was {name}, so your yes is for that one.
+answer.port_last.wrong = On the last visit we could not see which program holds this port. The last one we saw was {name}, so your answer is for that one.
+answer.port_none_last.intended = On the last visit we could not see every program. Before that we found none on this port, so your yes is for a port without a program.
+answer.port_none_last.wrong = On the last visit we could not see every program. Before that we found none on this port, so your answer is for a port without a program.
+answer.way_in_before = On an earlier visit we saw a way in from anywhere to it. Your answer counts for that too.
+answer.asks_again = We do not ask again, unless {when}.
+answer.never_again = We do not ask again about this one, as long as it is there.
+answer.no_reason = There was nothing in your reason that we can keep, so we kept none.
+answer.short_reason = We did not keep your reason whole. What we kept: {why}
+answer.cleared = Taken back. From the next visit on we ask again. {title}
+answer.put_away = Put away: {count}. You took these answers back or replaced them, or what they were for is gone. They do not count any more.
+
+# The ways in. Every line about reach is made of these sentences and of names, and of nothing else.
+zone.anywhere = From anywhere
+zone.anywhere.about = Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router. Not tried from outside.
+zone.anywhere.sites = For a site we do not read whether it passes on only one path, or asks for a login first.
+zone.unknown = Not known
+zone.unknown.about = We could not tell. These may be open to anywhere.
+zone.private_network = From the private network
+zone.private_network.about = We do not know who is in it. Not read: the firewall of this server. Not tried from there.
+zone.private_network.unless = From the private network, unless {names} passes it on
+zone.this_server = Only from this server
+zone.this_server.unless = Only from this server, unless {names} passes it on
+# Below that: the doubt about a tunnel that nobody can see.
+zone.this_server.tunnel = A tunnel that somebody started could pass on what is listed here. We run here without the right to see every program.
+# In place of that when no program that listens can hide from us.
+zone.this_server.tunnel.root = A tunnel that holds no port of its own could pass on what is listed here. We do not look for one yet.
+# The right was there, and a program has a name that we cannot read. Or a part of what listens did not come, or could not be read.
+zone.this_server.tunnel.unread = A tunnel that somebody started could pass on what is listed here. There is a program whose name we could not read, and it may be one.
+zone.this_server.tunnel.partly = A tunnel that somebody started could pass on what is listed here. We could not read everything about what listens.
+# The same four, when the heading names a tunnel that we did see.
+zone.this_server.tunnel.another = Another tunnel that somebody started could pass these on too. We run here without the right to see every program.
+zone.this_server.tunnel.another.root = Another tunnel, one that holds no port of its own, could pass these on too. We do not look for one yet.
+zone.this_server.tunnel.another.unread = Another tunnel that somebody started could pass these on too. There is a program whose name we could not read, and it may be one.
+zone.this_server.tunnel.another.partly = Another tunnel that somebody started could pass these on too. We could not read everything about what listens.
+zone.containers_only = Only from this server and its containers
+zone.containers_only.unless = Only from this server and its containers, unless {names} passes it on
+zone.containers_only.about = No way in from outside that we saw.
+zone.containers_only.container = Docker publishes no port for the containers listed without one.
+zone.containers_only.workload = The cluster opens no port of this server for the apps listed without one, and no ingress names them.
+zone.containers_only.cluster = In a cluster of several servers, the others get to its apps and its network too.
+zone.containers_only.not_read = Not read: whether another container passes traffic on to those without a port, and the kind of network, if any.
+
+# What we did not read and what may pass on a row, so that it is open to more than we saw. "unread.who" stands in the heading, the others one after the other behind "Not read". "many" is for more than one name.
+unread = Not read: {what}
+unread.who.web = the web server
+unread.who.port = the program on port {port}
+unread.who.program = a program that we did not see
+unread.who.in = {name} in {in}
+unread.who.container = a container that we did not see
+unread.who.app = an app of the cluster that we did not see
+unread.who.cluster = the cluster
+unread.who.router = your router or provider
+unread.who.more = something else that is named below
+unread.web_server = the files of the web server
+unread.web_files = files of the web server ({names})
+unread.web_targets = targets in the web server's files that we did not understand ({count})
+unread.web_names = where the web server passes on to a name, because we look up none ({names})
+unread.web_listen = lines that say where the web server listens, and that we did not understand ({count})
+unread.proxy = what {names} passes on
+unread.proxy.many = what {names} pass on
+unread.web_port = whether {names} passes on what comes in on its port for web pages
+unread.web_port.many = whether {names} pass on what comes in on their ports for web pages
+unread.proxy_port = what the program on port {names} passes on, because we could not see which program that is
+unread.proxy_port.many = what the programs on the ports {names} pass on, because we could not see which programs those are
+unread.tunnel = which ports {names} passes on
+unread.tunnel.many = which ports {names} pass on
+unread.tailscale = whether Tailscale passes a port on to your private network only (Serve) or to anywhere (Funnel)
+unread.listeners = what listens on this server, or a part of it
+unread.docker = what runs in Docker, or a part of it
+unread.cluster = what runs in the cluster
+unread.cluster.part = a part of the cluster ({names})
+unread.router = whether your router or provider passes ports on from outside
+unread.cluster.rows.part = Not read: a part of the cluster. So rows may be missing here.
+unread.cluster.rows = Not read: the cluster. One that runs on this server opens ports by firewall rules, and the system does not list those as listening. So rows may be missing here.
+
+reach.none = We saw nothing that answers on the network.
+reach.none.blind = We could not see everything that listens on this server, so we do not know what answers on the network.
+reach.none.partly = We saw nothing that answers on the network, but there are parts of this server that we could not see.
+reach.port = port {port} ({proto})
+reach.port.short = port {port}
+reach.port.on = {name} on {where}
+reach.leads = {name}: {to}
+reach.site = site {name}
+reach.site.leads = site {name}, passed on to {to}
+reach.container = container {name}
+reach.workload = app {name}
+reach.service = service {name} (we found no pods for it)
+reach.socket = the socket file {path} (we do not see who answers)
+reach.nothing_there = {name} (nothing listens there)
+reach.not_here = {name} (not seen on this server)
+reach.a_name = {name} (a name, and we look up none)
+reach.hidden.port = Ports whose program we could not see: {count}. The system names the program behind a port only to the account that runs it, and to root. Ports that the system itself holds have no program.
+# Root that may not look into every program, as in a container.
+reach.hidden.port.root = Ports whose program we could not see: {count}. We run here without the right to see every program. Ports that the system itself holds have no program.
+# Root that sees every program that does not hide.
+reach.hidden.port.all_seen = Ports for which we found no program: {count}. The system itself holds some ports, as it does for WireGuard and for folders that it shares (NFS). A program that hides from us looks the same.
+reach.hidden.site = Sites that we name no target for: {count}. We name one only when the web server's files or the cluster give an address and a port.
+reach.not_running = Containers and apps that we did not see running: {names}. We cannot tell from where they could be reached, and they are not in the lists.
+reach.done = Jobs that did their work and ended: {names}. Nothing answers there, so they are not in the lists.
+reach.more = And {count} more in reach.json, beside this note's copy in the data folder.
+
+# What a row rests on. They stand one after the other behind this, so the first one of a row begins small.
+reach.rests = We know this from: {text}
+# In place of that, above rows that follow each other and rest on the same.
+reach.rests.each = For each of these {count} we know this from: {text}
+rests.listens = it listens on {where}.
+rests.docker = Docker publishes it.
+rests.docker.where = Docker publishes it on {where}.
+rests.cluster = The cluster opens it.
+rests.cluster.where = the cluster opens it on {where}.
+rests.cluster.no_app = We found no app behind it.
+rests.files = only the web server's files name it, on {where}.
+rests.passed_on = The site {names} passes it on.
+rests.passed_on.many = These sites pass it on: {names}.
+rests.site = the web server's files name it, and the web server listens on {where}.
+rests.site.too = The web server's files name it too.
+rests.site.files = only the web server's files name it, on {where}.
+rests.site.unknown = we cannot tell where the web server listens for it.
+rests.listen_not_read = we did not understand where the web server's files say it listens.
+rests.socket_file = the web server's files put it on a socket file, which only programs on this server can open.
+rests.ingress = the cluster serves it, and we do not see on which address.
+rests.ingress.too = The cluster serves it too.
+rests.no_network = Docker gives it no network.
+rests.server_network = it uses the server's own network. We cannot tell which of the server's ports are its own.
+rests.other_containers_network = it uses the network of another container, and the ports of that one lead to it too. We do not see which one it is.
+rests.cluster_not_seen = the cluster did not let us list all its services and ingresses.
+rests.outside_address = a service of the cluster gives it an address outside the cluster, and we do not see from where that one can be reached.
+rests.outside_address.service = it has an address outside the cluster, and we do not see from where that one can be reached.
+rests.cluster_here.port = a program listens on port {name}, which clusters usually use.
+rests.cluster_here.interface = the network interface {name} is here, and such a one belongs to the network of a cluster.
+rests.cluster_here.part = we could not list this in the cluster: {name}.
+rests.no_public_ipv4 = no network interface of this server has a public IPv4 address.
+rests.interfaces_not_read = we could not read the network interfaces, so we do not know whether this server has a public address of its own.
+rests.cluster_here.kubeconfig = you gave us a kubeconfig. The cluster in it may also run on another server.
+rests.swarm_network = it is in the network called ingress. Docker Swarm opens ports through that one, and does not tell us which.
+where.every = every address
+where.cluster = the server's own addresses
+where.every_ipv4 = every IPv4 address
+where.every_ipv6 = every IPv6 address
+where.public_address = the public address {addresses}
+where.private_address = the private address {addresses}
+where.vpn_interface = the VPN interface {iface} ({addresses})
+where.vpn_address = an address of a VPN ({addresses})
+where.container_interface = the container network {iface} ({addresses})
+where.one_interface = every address of the interface {iface}
+where.interface_not_read = the interface {iface}, whose addresses we do not know
+where.not_an_address = {addresses}, which we cannot read as an address
+where.more = {first} and {second}
+
+blind.none = Nothing: every area we know how to look at let us in.
+blind.partly = We saw these only in part:
+blind.tunnels = We cannot see yet which ports are passed on to somewhere else by a program we saw here:
+tunnel.other = it can make a port that listens on this server only reachable from somewhere else.
+# After the one above, when the system named such a port and the note asks about no other of the same program.
+tunnel.own_port = If you use {name}, the UDP port of {program} is its own connection out.
+tunnel.tailscale = it can pass on a port that listens on this server only, to your private network (Serve) or to the internet (Funnel). We do not read yet whether it does.
+blind.records = Our own records from earlier visits: {count} could not be read. A finding in them may be missing here, or count as new and be asked again.
+blind.last_visit = We could not read our own record of the last visit. So we cannot say what was here then.
+blind.versions = Our own records that are from another version of this program, not damaged: {count}. We leave them as they are. A finding in them counts as new each time, and an answer to it does not count here. {way}
+versions.way = This happens when an older {product} runs after a newer one. If you want them to count again, use the newer one.
+blind.replies = We could not read {count} of your answers, so we ask again. If you answer once more, it counts again.
+blind.left = We could not put away {count} of your answers to findings that are gone. That changes nothing in this note. If you want to know why, look who may write in the folder answers of the data folder.
+blind.plugin_open = The plugin {name} did not run. We cannot use {path}: {why} To use another file or folder, turn the plugin on again with that one.
+blind.plugins = We could not use plugins.json: {why}. So no plugin that you turned on ran. If you want one back, turn it on again with `{program} plugin on`.
+
+since.counts = new: {new}, gone: {gone}, still there: {still}, not checked this time: {unchecked}
+since.new = New:
+# A program that has the name of a tunnel. Its ports raise no question, so another one would pass without a word.
+since.more_ports = {name} holds {count} UDP ports now that the system picked. Before, we saw {then}. Another program can have the same name.
+since.gone = Gone. This is what the last note said about it:
+# When only some of the ports of a finding are closed.
+since.gone.ports = {ports}. An earlier note said of it: "{title}".
+since.gone.answered = You answered it on {date}: {value}. If it comes back, we ask again.
+since.gone.answered.why = You answered it on {date}: {value}, because "{why}". If it comes back, we ask again.
+since.rows = Ports and sites that raise no question, and are new or have another program behind them:
+since.rows.new = New: {row}. It can be reached {from}.
+since.rows.changed = Another program: {row}. Then: {then}. Now: {now}.
+since.rows.no_program = a program we could not see
+since.rows.older = The list of ports and sites of the last visit is from an older Senn, so we cannot say which are new.
+since.rows.not_read = Some ports or sites may be new without a word about it here: before this visit we did not read {names}.
+since.rows.part.host.listeners = what listens on this server
+since.rows.part.docker = Docker
+since.rows.part.kube = the cluster
+since.rows.part.web = all files of the web server
+since.rows.unknown = We could not read the list of ports and sites of the last visit, so we cannot say which are new.
+since.rows.from.anywhere = from anywhere, as far as we can see
+since.rows.from.unknown = from where, we do not know. It may be open to anywhere
+since.rows.from.private_network = from the private network
+since.rows.from.this_server = from this server only, as far as we saw
+since.rows.from.containers_only = from this server and its containers only, as far as we saw
+since.more = and {count} more
+
+all.none = Nothing to report.
+all.how = Each line has the id of its record. The records are in the data folder.
+all.intended = you said: intended
+all.wrong = you said: wrong
+all.again = you answered, and it changed since
+# Only when the note names a page. {place} is a tag, or main for a build without a version.
+pages = The pages that this note names are here: {home}/tree/{place}/docs
+all.more = And {count} more in findings.json, beside this note's copy in the data folder.
+
+kind.secrets_in_wrong_place = Secrets in the wrong place
+kind.too_much_privilege = Too much privilege
+kind.too_much_reachable = Too much reachable
+kind.silent_expiry = About to run out
+kind.quiet_failure = Failing quietly
+kind.out_of_date = Out of date
+kind.no_way_back = No way back
+kind.housekeeping = Housekeeping
+kind.could_not_see = Could not see
+
+rule.R-REACH-01 = {title}. Databases and admin tools use this port. We cannot see whether a firewall or a login stops strangers.
+rule.R-REACH-01.many = Programs listen on {ports} that databases and admin tools use, on addresses beyond this server and its private network: {names}. We cannot see whether a firewall or a login stops strangers.
+rule.R-REACH-01.cluster = {title}. We cannot see the firewall, so we cannot tell who can reach it.
+rule.R-REACH-01.cluster.many = The cluster holds {ports} of its own beyond this server and its private network: {names}. We cannot see the firewall, so we cannot tell who can get there.
+rule.R-REACH-01.cluster_port = {title}. The kubeconfig you gave us names a cluster, which may be on this server or on another. We cannot see the firewall, so we cannot tell who can reach it.
+rule.R-REACH-01.cluster_port.many = We found no program behind {ports} that clusters use, beyond the private network: {names}. We cannot see the firewall. The kubeconfig you gave us names a cluster, maybe on another server.
+# We saw no program, and do not see every program. So it can be a program or the kernel.
+rule.R-REACH-01.unseen = {title}. Databases and admin tools use this port. We cannot see whether a firewall or a login stops strangers.
+rule.R-REACH-01.unseen.many = We cannot see what holds {ports} that databases and admin tools use, on addresses beyond this server and its private network: {names}. We cannot see whether a firewall or a login stops strangers.
+# We could look into every program, found none, and have no reason to think of the kernel.
+rule.R-REACH-01.none = {title}. Databases and admin tools use this port. We cannot see whether a firewall or a login stops strangers.
+rule.R-REACH-01.none.many = We found no program that holds {ports} that databases and admin tools use, on addresses beyond this server and its private network: {names}. A program that hides from us looks the same. We cannot see whether a firewall or a login stops strangers.
+# The same, and it was not root who opened the port.
+rule.R-REACH-01.opened = {title}. Databases and admin tools use this port. We cannot see whether a firewall or a login stops strangers.
+rule.R-REACH-01.opened.many = We found no program that holds {ports} that databases and admin tools use, on addresses beyond this server and its private network: {names}. A program that hides from us looks the same. It was not root who opened them. We cannot see whether a firewall or a login stops strangers.
+# A program holds it, and ss gave its name in a way that we cannot read.
+rule.R-REACH-01.unread = {title}. Databases and admin tools use this port. We cannot see whether a firewall or a login stops strangers.
+rule.R-REACH-01.unread.many = Programs with a name that we cannot read listen on {ports} that databases and admin tools use, on addresses beyond this server and its private network: {names}. Programs rarely have such a name, so find out what they are. We cannot see whether a firewall or a login stops strangers.
+rule.R-REACH-01.kernel = {title}. We cannot see whether a firewall stops strangers. If nobody outside needs it, it should not be open.
+rule.R-REACH-01.kernel.many = The kernel probably holds {ports} beyond this server and its private network: {names}. We found no program that does. We cannot see whether a firewall stops strangers. What nobody outside needs should not be open.
+rule.R-REACH-02 = {title}. We cannot see whether a firewall or a login stops strangers. If nobody outside needs it, it should not be open.
+rule.R-REACH-02.many = Programs listen on {ports}, on addresses beyond this server and its private network: {names}. We cannot see whether a firewall or a login stops strangers. What nobody outside needs should not be open.
+rule.R-REACH-02.cluster = {title}. We cannot see the firewall, so we cannot tell who can reach it.
+rule.R-REACH-02.cluster.many = The cluster holds {ports} of its own beyond this server and its private network: {names}. We cannot see the firewall, so we cannot tell who can get there.
+rule.R-REACH-02.swarm = {title}. We cannot see the firewall, so we cannot tell who can reach it.
+rule.R-REACH-02.swarm.many = Docker Swarm holds {ports} of its own beyond this server and its private network: {names}. We cannot see the firewall, so we cannot tell who can get there.
+rule.R-REACH-02.unseen = {title}. We cannot see whether a firewall or a login stops strangers. If nobody outside needs it, it should not be open.
+rule.R-REACH-02.unseen.many = We cannot see what holds {ports}, on addresses beyond this server and its private network: {names}. {or_kernel} We cannot see whether a firewall or a login stops strangers. What nobody outside needs should not be open.
+# We could look into every program, found none, and have no reason to think of the kernel.
+rule.R-REACH-02.none = {title}. We cannot see whether a firewall or a login stops strangers. If nobody outside needs it, it should not be open.
+rule.R-REACH-02.none.many = We found no program that holds {ports}, on addresses beyond this server and its private network: {names}. A program that hides from us looks the same. We cannot see whether a firewall or a login stops strangers. What nobody outside needs should not be open.
+# The same, and it was not root who opened the port.
+rule.R-REACH-02.opened = {title}. We cannot see whether a firewall or a login stops strangers. If nobody outside needs it, it should not be open.
+rule.R-REACH-02.opened.many = We found no program that holds {ports}, on addresses beyond this server and its private network: {names}. A program that hides from us looks the same. It was not root who opened them. We cannot see whether a firewall or a login stops strangers. What nobody outside needs should not be open.
+# A program holds it, and ss gave its name in a way that we cannot read.
+rule.R-REACH-02.unread = {title}. We cannot see whether a firewall or a login stops strangers. If nobody outside needs it, it should not be open.
+rule.R-REACH-02.unread.many = Programs with a name that we cannot read listen on {ports}, on addresses beyond this server and its private network: {names}. Programs rarely have such a name, so find out what they are. We cannot see whether a firewall or a login stops strangers. What nobody outside needs should not be open.
+rule.R-REACH-02.kernel = {title}. We cannot see whether a firewall stops strangers. If nobody outside needs it, it should not be open.
+rule.R-REACH-02.kernel.many = The kernel probably holds {ports} beyond this server and its private network: {names}. We found no program that does. We cannot see whether a firewall stops strangers. What nobody outside needs should not be open.
+rule.R-REACH-03 = {title}. Docker sets its own firewall rules, so a firewall on the server may not stop it.
+rule.R-REACH-03.many = Docker publishes {count} ports on addresses beyond this server and its private network, for {names}. Docker sets its own firewall rules, so a firewall on the server may not stop them.
+rule.R-REACH-04 = {title}. The rules between apps in the cluster do not hold for it.
+rule.R-REACH-04.many = {count} apps in the cluster share the server's own network: {names}. The rules between apps do not hold for them.
+rule.R-REACH-04.host_port = {title}. We cannot see whether a firewall or a login stops strangers.
+rule.R-REACH-04.host_port.many = {count} apps in the cluster open a port that databases and admin tools use on the server itself: {names}. We cannot see whether a firewall or a login stops strangers.
+rule.R-REACH-05 = {title}. Every other app in the cluster can try to talk to the apps in it.
+rule.R-REACH-05.many = {count} namespaces have no network policy: {names}. Every other app in the cluster can try to talk to the apps in them.
+rule.R-PRIV-01 = {title}. Whoever takes over this container has a short way to the whole server.
+rule.R-PRIV-01.many = {count} containers have rights that reach beyond the container: {names}. Whoever takes one over has a short way to the whole server.
+rule.R-PRIV-02 = {title}. Some programs switch to another user by themselves: we only read the setup. If this one keeps root, a flaw in the app has more to work with.
+rule.R-PRIV-02.many = {count} containers are set to run as root: {names}. Some programs switch to another user by themselves: we only read the setup. If one keeps root, a flaw in the app has more to work with.
+rule.R-PRIV-03 = {title}. {came}It may already run as another user: we only read the setup.
+rule.R-PRIV-03.many = {count} containers do not declare a non-root user: {names}. {came}They may already run as another user: we only read the setup.
+rule.R-PRIV-04 = {title}. Members of that group can start a container that has the whole disk.
+rule.R-PRIV-04.many = {count} accounts are in a group that is as good as root: {names}. Members can start a container that has the whole disk.
+rule.R-PRIV-04.lxd_unseen = {title}. We could not see whether it is. If so, members of that group can start a container that has the whole disk.
+rule.R-PRIV-04.lxd_unseen.many = {count} accounts are in the group lxd, which is as good as root if LXD is there: {names}. We could not see whether it is. If so, members can start a container that has the whole disk.
+rule.R-PRIV-05 = {title}. This is the part that talks to the internet.
+rule.R-PRIV-05.lxd_unseen = {title}. That is as good as root if LXD is there, and we could not see whether it is. This is the part that talks to the internet.
+rule.R-PRIV-05.lxd_unseen.many = The web server works with admin rights if LXD is there: {names}. We could not see whether it is. This is the part that talks to the internet.
+rule.R-PRIV-05.many = The web server works with admin rights: {names}. This is the part that talks to the internet.
+rule.R-PRIV-06 = {title}. Some programs switch to another user by themselves.
+rule.R-PRIV-06.many = Containers without a user are in {places}: {names}. The programs inside start as the container's root. Some switch to another user by themselves.
+rule.R-SECRET-01 = {title}. By its name it holds a secret. We did not open it.
+rule.R-SECRET-01.many = {count} files that by their names hold secrets can be read by more accounts than their owner: {names}. We did not open them.
+rule.R-EXP-01 = {title}. After that, browsers and apps refuse to connect.
+rule.R-EXP-01.many = {count} certificates have ended or end soon: {names}. Once one has ended, browsers and apps refuse to connect.
+rule.R-EXP-02 = {title}. After that, nobody can manage the cluster. k3s renews it by itself long before, and that has not happened.
+rule.R-EXP-02.many = {count} certificates of the cluster's own door have ended or end soon: {names}. Once they have, nobody can manage the cluster. k3s renews them by itself long before, and that has not happened.
+rule.R-EXP-02.other = {title}. We do not know which program answers there. After that, others refuse to connect to it.
+rule.R-EXP-02.other.many = {count} certificates on port 6443 have ended or end soon: {names}. We do not know which program answers there.
+rule.R-QUIET-01 = {title}. Until that changes, new versions may not arrive.
+rule.R-QUIET-01.many = {count} parts of Flux are paused, are not ready or take too long: {names}. Until that changes, new versions may not arrive there.
+rule.R-QUIET-02 = {title}. That is a sign of something that needs a look.
+rule.R-QUIET-02.many = {count} containers keep crashing, cannot get their image, or have restarted 10 times or more: {names}.
+rule.R-QUIET-03 = {title}, and it stayed down.
+rule.R-QUIET-03.many = {count} services of the system have failed and stayed down: {names}.
+rule.R-UPD-01 = {title}. They close holes that are publicly known.
+rule.R-UPD-01.one = {title}. It closes holes that are publicly known.
+rule.R-UPD-01.one.many = {title}. It closes holes that are publicly known.
+rule.R-UPD-01.many = {title}. They close holes that are publicly known.
+rule.R-UPD-02 = {title}. A few at a time are easier to check than many at once.
+rule.R-UPD-02.many = {title}. A few at a time are easier to check than many at once.
+rule.R-UPD-03 = {title}. Until then the old version keeps running.
+rule.R-UPD-03.many = {title}. Until then the old version keeps running.
+rule.R-UPD-04 = {title}. Fixes for known holes then wait for somebody to think of them.
+rule.R-UPD-04.many = {title}. Fixes for known holes then wait for somebody to think of them.
+rule.R-UPD-05 = {title}. Only a server that is attached to Ubuntu Pro gets such updates.
+rule.R-UPD-05.many = {title}. Only a server that is attached to Ubuntu Pro gets such updates.
+# "critical" is the case with a critical hole among them, "high" the one without.
+rule.R-HOLE-01 = {title}. The scanner only compares version numbers: it cannot tell whether one can be used here.
+rule.R-HOLE-01.many = The images of {count} containers have known holes with a fix: {names}. {open}The scanner only compares version numbers: it cannot tell whether one can be used here.
+rule.R-HOLE-01.critical = {title}. Somebody who can reach the program may be able to use one. The scanner only compares version numbers: it cannot tell whether one can be used here.
+rule.R-HOLE-01.critical.many = The images of {count} containers have critical known holes with a fix: {names}. {open}Somebody who can reach such a program may be able to use one. The scanner only compares version numbers: it cannot tell whether one can be used here.
+rule.R-HOLE-01.one = {title}.
+rule.R-HOLE-01.image = The image {image} has known holes with a fix: {numbers}. These {count} containers use it: {names}.
+rule.R-HOLE-01.rest = {images} more images have known holes with a fix. The {count} containers that use them: {names}. The worst of these images, {image}, has {numbers}.
+rule.R-HOLE-01.means = The scanner only compares version numbers: it cannot tell whether one can be used here.
+rule.R-HOLE-01.critical.means = Somebody who can reach such a program may be able to use one. The scanner only compares version numbers: it cannot tell whether one can be used here.
+rule.R-HOLE-01.high = {title}. The scanner only compares version numbers: it cannot tell whether one can be used here.
+rule.R-HOLE-01.high.many = The images of {count} containers have known holes with a fix, and no critical one: {names}. {open}The scanner only compares version numbers: it cannot tell whether one can be used here.
+rule.R-BACK-01 = {title}. We only look for scheduled jobs with a name like "backup", so there may be one we do not know of.
+rule.R-BACK-01.many = {count} apps keep data, and we saw no sign of a backup in their namespaces: {names}. We only look for scheduled jobs with a name like "backup", so there may be one we do not know of.
+rule.R-BACK-02 = {title}. When a container hangs, the server does not notice by itself.
+rule.R-BACK-02.many = Containers without a health check while they run are in {places}: {names}. When one of these containers hangs, the server does not notice by itself.
+rule.R-HOUSE-01 = {title}. When it is full, databases stop writing.
+rule.R-HOUSE-01.many = {count} disks are nearly full: {names}. When one is full, databases stop writing.
+rule.R-HOUSE-02 = {title}.
+rule.R-HOUSE-02.many = {title}.
+rule.R-HOUSE-03 = {title}. There may still be data in there that somebody wants.
+rule.R-HOUSE-03.many = Docker keeps things that nothing uses any more: {names}. There may still be data in there that somebody wants.
+rule.R-BLIND-01 = {title}.
+rule.R-BLIND-01.many = {count} areas did not let us in: {names}.
+
+# The plugins. What stands under the name of a plugin is its label in words: "what" goes on with its name, and "sends" with "Sends:".
+# {file} and {data} are the two paths as they were typed.
+plugin.terminal.what = shows the note on the terminal
+plugin.terminal.sends = the note, to the terminal you run it in
+plugin.terminal.failed = We could not write to the terminal
+plugin.file.what = writes the note to the file you name with --out
+plugin.file.sends = the note, to that file, readable by you only
+plugin.file.arrived = The note is in {file}. Everything else is in {data}.
+# With sudo, in the folder of another account.
+plugin.file.arrived.roots = The note is in {file}. It belongs to root, and only root can read it. Everything else is in {data}.
+# Why it is not there. "did not": we did not want to. "could not": the system did not let us. What would help stands under the same name with .way.
+plugin.file.no.link = We did not write to {file}: the link {link} could have been made or changed by another account, and it leads to {real}
+plugin.file.no.link.way = If that is where you want it, name {real}.
+plugin.file.no.links = We did not write to {file}: there are too many links on the way, or they lead in a circle
+plugin.file.no.second_name = We did not write to {file}: this file has a second name somewhere else
+plugin.file.no.second_name.way = Name a new file.
+plugin.file.no.whose = We did not write to {file}: this file belongs to the account {who}
+plugin.file.no.whose.way = Name a new file.
+plugin.file.no.theirs = We did not write to {file}: it is a pipe or a device of the account {who}
+plugin.file.no.theirs.way = Name a new file.
+plugin.file.no.folder = We did not write to {file}: it is a folder
+plugin.file.no.folder.way = Name a file.
+plugin.file.no.disk = We did not write to {file}: it is a disk
+plugin.file.no.disk.way = Name a file.
+plugin.file.no.changed = We did not write to {file}: somebody changed what is there while we looked
+plugin.file.no.not_open = We did not write to {file}: nothing was open there when we started
+plugin.file.no.only_read = We did not write to {file}: it is open only for reading
+plugin.file.no.process = We did not write to {file}: it is what a process has open
+plugin.file.no.process.way = Name /dev/stdout, and let the shell send it there with >.
+plugin.file.no.other_files = We did not write to {file}: {link} leads to the files of a process that sees other files than we do
+plugin.file.no.other_files.way = Name a file here, and then copy it there.
+plugin.file.no.mount = We could not write to {file}: this file is a mount of its own, and no other can take its place
+plugin.file.no.mount.way = Name a file in a folder that is mounted.
+plugin.file.no.shut = We could not write to {file}: we may not make a file in the folder {path}
+plugin.file.no.closed = We could not write to {file}: we may not look into the folder {path}
+plugin.file.no.no_folder = We could not write to {file}: there is no folder {path}
+plugin.file.no.not_a_folder = We could not write to {file}: {path} is no folder
+plugin.file.no.no_reader = We could not write to {file}: nobody reads from this pipe
+plugin.file.no.full = We could not write to {file}: the disk is full
+plugin.file.no.read_only_disk = We could not write to {file}: this disk is only for reading
+plugin.file.no.long = We could not write to {file}: a name in it is too long
+plugin.file.no.failed = We could not write to {file}
+
+# When a note does not arrive where it was to go. {why} is one of the three after it, or what the plugin says itself.
+plugin.not_arrived = {why}, so here is the note.
+plugin.not_shown = {why}. The note is saved: {path}
+plugin.too_slow = The note had not arrived after {count} seconds (plugin {name})
+plugin.stopped = You stopped us before the note had arrived (plugin {name})
+plugin.broke = The note did not arrive (plugin {name}): {why}
+
+# senn plugins, and senn plugin show, on and off.
+plugin.opinion_none = Second opinion: not set up. See "{program} judge show".
+plugin.opinion_there = Second opinion: set up. See "{program} judge show".
+plugin.is_fixed = {name} is always there. It {what}.
+plugin.is_on = {name} is on. It {what}.
+plugin.is_off = {name} is off. It {what}.
+plugin.is_on_by_itself = {name} is on, because nobody turned it off. It {what}.
+plugin.is_off_because = {name} is off, because {why}. It {what}.
+plugin.list_on_by_itself = {what}. It is on because nobody turned it off.
+plugin.list_off_because = {what}. It is off because {why}.
+plugin.cannot_keep = we could not remember it if you turned it off
+plugin.in_doubt = we could not tell whether you had turned it off. "{program} plugin on {name}" turns it on
+plugin.looks_at = Looks at:
+plugin.looks = {areas}, with {count} of our rules
+plugin.needs = Needs:
+plugin.missing = Missing:
+# Instead of the one above, for what nobody named so far: it may well be there.
+plugin.not_named_yet = Not named yet:
+plugin.starts = Starts:
+plugin.sends = Sends:
+plugin.request = Request:
+plugin.off_when = Off when:
+plugin.nothing = nothing
+plugin.sends_nothing = nothing by itself
+plugin.seconds = {count} seconds
+plugin.not_named = not named
+plugin.held = {product} starts nothing for it that is not on this label.
+plugin.not_held = {product} cannot hold it to this label: {why}
+plugin.turned_on = {name} is on, from the next visit on.
+plugin.on_later = You turned {name} on. It is still off, because {why}.
+plugin.only_one = We could not use the settings from before, so it is the only one.
+plugin.turned_off = {name} is off. What it found stays, and we do not check it while it is off.
+plugin.stays_off = {name} is off, and stays off until you turn it on.
+plugin.was_off = {name} was not on. It stays off until you turn it on.
+# Behind each of the ones above, and behind the next.
+plugin.counts_for = That counts only for visits with the data folder {path}.
+plugin.all_off = We could not use the settings, so we started over. Every plugin that can be off is off, and stays off until you turn it on.
+plugin.off_in_the_open = {name} is off, and we wrote that down. But we cannot use {path}: {why}. So every plugin that can be off is off there.
+plugin.off_not_kept = We could not write down that {name} is off: we could not read or write in {path}.
+plugin.off_all_the_same = It is off all the same, and stays off until you turn it on.
+plugin.off_for_now = It is off as long as that is so. After that it may be on again. So turn it off once more when we can write there.
+plugin.still_on = So it is still on. Turn it off once more when we can write there.
+plugin.off_only_because = It is off only because {why}. So turn it off once more when we can write there.
+plugin.was_not_on = It was not on, and that stays so.
+plugin.off_without_writing = It is also off when {why}. For that we write nothing.
+plugin.nothing_changed = Nothing was changed.
+plugin.unknown = We have no plugin {name}. "{program} plugins" lists them.
+plugin.fixed = The plugin {name} is always there. It cannot be turned on or off.
+plugin.no_such = The plugin {name} does not know {word}.
+plugin.no_value = {word} needs a value.
+plugin.needs_value = The plugin {name} needs {word}: {what}.
+plugin.no_seconds = {word} must be a whole number from {least} to {most}.
+plugin.no_path = {word} must be a full path, without "." or ".." in it.
+plugin.no_name = {word} must be the path of a file with the name {name}.
+plugin.no_file = There is no file {path}.
+plugin.no_folder = There is no folder {path}.
+plugin.no_program = {path} is no program: nobody has the right to run it.
+plugin.not_ours = We cannot use {path}: {why}
+plugin.secret = A part of what you named looks like a secret, and we do not write such a thing down. Use something else.
+plugin.others = We cannot use {path}: {why}. So we turned nothing on, and every plugin that can be off is off there.
+plugin.no_data = We could not read or write in {path}.
+plugin.found = Found:
+plugin.check_no = We did not turn on {name}: {why}.
+plugin.tried_no = We tried {name}: {why}.
+plugin.try_off = {name} is not on, so there is nothing to try.
+plugin.nothing_to_try = The plugin {name} has nothing to try.
+
+# Settings that are there, and that we may not use. {why} is one of the three after it.
+plugin.unusable = We cannot use {path}: {why}. So every plugin that you turned on is off. Turn it on again with "{program} plugin on".
+plugin.unusable_damaged = we cannot read it
+plugin.unusable_unknown = it names something that we do not have
+plugin.unusable_field = it has a field that we do not know, or has one twice
+plugin.field = The field is "{word}".
+plugin.off_unknown = Turned off, and not in this list: {names}.
+# And one for what a plugin was given: "plugin show" and a visit say it.
+plugin.open = The plugin {name} does not run. We cannot use {path}: {why} To use another file or folder, turn the plugin on again with that one.
+# {why} is one of the last three of these, also when it is turned on. The first two are for our own folder and settings.
+plugin.open_itself = others could change it, or a folder above it
+plugin.open_link = a link on the way leads to a place that others could change
+plugin.open_closed = we may not look there
+plugin.open_nowhere = it is a link that leads nowhere
+plugin.open_unclear = we cannot tell who could change it
+# Or, for what a plugin was given: which place is open, who could change it, and what would help.
+open_place.it = it
+open_place.above = the folder {path} above it
+open_place.link = a link on the way leads to {path}, which
+open_place.link_above = a link on the way leads to a place below {path}, which
+plugin.open_owner = {place} belongs to the account {who}, and not to you or to root
+plugin.open_owner_root = {place} belongs to the account {who}, and not to root
+plugin.open_group = {place} can be changed by everybody in the group {who}
+plugin.open_everybody = {place} can be changed by everybody
+# Only root is told. Who is on the list we do not read.
+plugin.open_list = {place} carries an access list (setfacl), which can let other accounts change it
+# Whoever could change a program may have done so. So there is no command that only gives it another owner, and no copy of it.
+open_way.changed = Somebody else could have changed it until now.
+open_way.anew = Get it anew, into a folder that only you can change.
+# Only root is told these. The first is for the thing itself, the next two are for a folder above it.
+open_way.root.there = Put it there anew as root, from where you got it. Do not copy it over the old file: then others could still change it.
+open_way.root.anew = Put it anew into root's home folder, from where you got it.
+open_way.install = As root, Senn starts only what root alone can change, with every folder above it. Install it anew as root, in such a folder.
+open_way.root = As root, Senn uses only what root alone can change, with every folder above it.
+open_way.root.lists = So load it as root, into a folder of root's. The page of the plugin shows how.
+open_way.root.no_place = Senn has no place of its own as root until that is put right.
+# Goes behind them, where a page of ours says how.
+open_way.page = The page {page} of Senn has the commands.
+# Goes in front of the others.
+open_way.nobody_here = This looks like a container with accounts of its own, and this one may not be among them. So maybe only somebody outside can change whose it is.
+
+# In a record, and in a note only for what a plugin found before it was turned off.
+plugin.why_off = not checked, because it is off (plugin {name})
+plugin.why_open = not checked, because we could not use the file or folder you gave it (plugin {name})
+plugin.why_unusable = not checked, because we could not use the settings (plugin {name})
+
+# The plugin known-holes. First its label.
+plugin.known-holes.what = looks for known holes in the images of your containers
+plugin.known-holes.needs.docker = Docker
+plugin.known-holes.needs.scanner = the program trivy
+plugin.known-holes.needs.list = its list of known holes (db/trivy.db)
+plugin.known-holes.needs.java = with --java its second list (java-db/trivy-java.db)
+plugin.known-holes.starts.trivy = trivy, once for each image. It takes a copy of the image from Docker. It also searches the settings in the image for secrets, and we cannot switch that off. That it uses no network is its promise, not ours.
+plugin.known-holes.options.java = look into Java archives too, with the second list
+plugin.known-holes.asks.program = the full path of trivy
+plugin.known-holes.asks.list = the folder with its lists
+plugin.known-holes.asks.limit = the longest time for one image. All of them together get 8 minutes
+# What it finds when it is turned on or tried.
+plugin.known-holes.found = trivy {version}.
+plugin.known-holes.found.other = We watched {version} at work, and not this version.
+plugin.known-holes.found.list = The list of known holes is {days} old.
+plugin.known-holes.found.no_list = It has no list of known holes yet. Loading it is yours to do: we download nothing.
+plugin.known-holes.found.java = The one for Java is {days} old.
+plugin.known-holes.found.no_java = The one for Java is not there, so we do not look into Java archives.
+# Why it could not look. Each goes on after a colon or after one of the first three, and ".way" is what would help.
+plugin.known-holes.into_none = we looked into no image, because {why}
+plugin.known-holes.not_into_it = we did not look into it, because {why}
+plugin.known-holes.not_into_them = we did not look into them, because {why}
+plugin.known-holes.gone = the scanner for known holes (trivy) is not at the place you gave us any more
+plugin.known-holes.gone.way = To use it again, put it back. If it is somewhere else now, type on the server: senn plugin on known-holes, with --program and --list.
+plugin.known-holes.unreadable = we may not read the file of the scanner for known holes (trivy)
+plugin.known-holes.changed = the scanner for known holes (trivy) is not the file you set up any more
+plugin.known-holes.changed.way = If you changed it, type on the server: senn plugin on known-holes, with --program and --list.
+plugin.known-holes.too_old = the scanner for known holes (trivy) is older than the oldest we can read ({version})
+plugin.known-holes.too_old.way = To use it again, put a newer one there. Then type on the server: senn plugin on known-holes, with --program and --list.
+plugin.known-holes.no_version = we could not read which version of the scanner for known holes (trivy) this is
+plugin.known-holes.no_list = the scanner for known holes (trivy) has no list of known holes yet
+plugin.known-holes.no_list.way = If you want that, load the list on the server: Senn downloads nothing. The page docs/known-holes.md of Senn has the command.
+plugin.known-holes.old_list = the scanner's list of known holes is {days} old
+plugin.known-holes.old_list.way = To see what became known since then, load a new list on the server. The page docs/known-holes.md of Senn has the command.
+plugin.known-holes.no_docker = there is no Docker here
+plugin.known-holes.no_containers = we could not see the containers, so we do not know their images
+plugin.known-holes.not_allowed = we may not run the scanner for known holes (trivy)
+plugin.known-holes.no_start = the scanner for known holes (trivy) could not be started
+plugin.known-holes.error = the scanner for known holes (trivy) ended with an error
+plugin.known-holes.no_form = the scanner for known holes (trivy) gave an answer we could not read
+plugin.known-holes.too_long = the answer of the scanner for known holes (trivy) was longer than we read
+plugin.known-holes.too_slow = the scanner for known holes (trivy) took longer than we allow
+plugin.known-holes.nothing_in_it = the scanner for known holes (trivy) found nothing in it that it knows how to search
+plugin.known-holes.nothing_in_them = the scanner for known holes (trivy) found nothing in them that it knows how to search
+plugin.known-holes.no_room = there was not enough room for a copy of the image
+plugin.known-holes.no_time = we ran out of time before that
+plugin.known-holes.stopped = we skip containers that are not running
+# What it did not see although it saw the rest, and why.
+plugin.known-holes.image = the image of {name}
+plugin.known-holes.images = the images of {count} containers ({names})
+plugin.known-holes.odd_word = how severe some holes in {images} are
+plugin.known-holes.odd_word.why = the scanner for known holes (trivy) used a word for it that we do not know
+plugin.known-holes.hidden = the images of containers without details
+plugin.known-holes.hidden.why = we could not see which image they use, so we did not look into it
+plugin.known-holes.no_updates = some holes in {images}
+plugin.known-holes.no_updates.why = the system in there gets no more updates, so the scanner for known holes (trivy) may miss them
+plugin.known-holes.java = Java archives in the images
+plugin.known-holes.java.off = the scanner for known holes (trivy) does not look into them unless you turn that on
+plugin.known-holes.java.off.way = If you want that, type on the server: senn plugin on known-holes --java, with --program and --list. It needs a second list. The page docs/known-holes.md of Senn has the command for it.
+plugin.known-holes.java.no_list = the second list, the one for Java, is not on this server, so we did not look into them
+plugin.known-holes.java.new = the newest holes in Java archives
+plugin.known-holes.java.old_list = the scanner's list for Java is {days} old
+plugin.known-holes.cluster = the images of the cluster
+plugin.known-holes.cluster.why = Senn does not read them yet, so we did not look for known holes there
+
+# The plugin hello. First its label.
+plugin.hello.what = asks once a week whether a newer version is out
+plugin.hello.sends = one request a week to getsenn.dev, with the version and a number from 1 to 4
+plugin.hello.off_when.ci = a variable of a build server is set (CI, TF_BUILD, JENKINS_URL or TEAMCITY_VERSION)
+plugin.hello.off_when.variable = the variable SENN_HELLO is set, and not to on
+plugin.hello.off_when.do_not_track = the variable DO_NOT_TRACK is set, and not to 0 or false
+plugin.hello.off_when.no_release = this is not a release (its version is 0.0.0, or not just three numbers)
+# What stands at the end of a note. {age} is the number from 1 to 4. The first one stands there before anything is sent.
+plugin.hello.first = Once a week Senn asks getsenn.dev whether a newer version is out. It sends its version and a number from 1 to 4 for how long it has been since this notice. No id. It did not ask this time. To turn it off: {command}
+plugin.hello.asked = Asked getsenn.dev for the newest version (sent: version {version}, age {age}).
+plugin.hello.no_answer = We got no answer that we can use.
+plugin.hello.not_asked = We could not reach getsenn.dev, so it was not asked.
+plugin.hello.no_libssl = We did not ask getsenn.dev for a newer version. That needs OpenSSL (libssl), and we found none here that works.
+plugin.hello.newer = Senn {newest} is out. You run {version}.
+plugin.hello.newer.security = Senn {newest} is out. It fixes a security bug. You run {version}.
+
+# In place of a command with the folder in it, when its name cannot stand in a note as it is, or makes the line too long.
+plugin.off_there = `{command}`, with the `--data` of this visit
+
+# On the error output, when a plugin fails after a visit.
+plugin.after_broke = Something went wrong with the plugin {name}. The visit is saved, and the note is without what it had to say.
+plugin.after_note_broke = Something went wrong with the plugin {name} after the note was done. The visit and the note are saved.
+
+# When a plugin says or asks for more than its label. The first is a reason, the next two are what is missing, each with its reason.
+plugin.other_words = the plugin {name} said something that is not on its label, so we left it out
+plugin.some_words = some of what the plugin {name} said
+plugin.left_out = it is not on its label, so we left it out
+plugin.asked = what the plugin {name} asked us to start ({rows})
+plugin.not_started = it is not on its label, so we did not start it
+plugin.fault = This is a fault in the plugin. A report with this line helps us fix it.
+
+# Which place in the data folder we cannot use, whose it is, and what is always right. No command: it is a folder, and we do not know what else is in there.
+shut.stopped = We stopped, because a file or folder could not be read or written.
+shut.read = We cannot read {path}.
+shut.write = We cannot write in {path}.
+shut.no_room = We cannot write in {path}. The disk may be full, or nobody may write on it.
+shut.no_folder = {path} should be a folder, and it is not.
+shut.no_file = {path} should be a file, and it is not.
+shut.open = {path} is open to other accounts, and we cannot close it.
+shut.link = {path} is a link, and we write through none.
+shut.others = It belongs to {owner}, and we run as {account}.
+shut.ours = It belongs to {account}, as it should, and is closed all the same.
+shut.always = The data folder and everything in it has to belong to the account that runs {product}, and that account has to be able to read and write it.
+
+# What an error means, in the middle of a sentence. The name that .NET has for it is in no sentence.
+fault.not_allowed = we were not allowed to do something
+fault.files = something could not be read or written
+fault.form = something was not in the form we know
+fault.other = we do not know why
+
+# The view (senn view) has the sentences of the note. These are the ones that it needs beside them.
+view.not_read.port = Not read: which program holds this port.
+view.not_read.port.all_seen = We found no program that holds this port. The system itself may hold it, and a program that hides from us looks the same.
+view.not_read.site = Not read: to where this site is passed on. We name that only when the web server's files or the cluster give an address and a port.
+view.reach.missing = We could not see, or only in part: {what}.
+view.unread.listeners = what listens on this server
+view.unread.docker = what runs in Docker
+view.unread.cluster = what runs in the cluster
+view.unread.web_server = the files of the web server
+view.holes.no_docker = This may be a container. We could not see all of Docker, so we did not look for known holes here.
+view.holes.because = We did not look into the image of {name}, because {why}.
+view.holes.not_looked = We did not look into the image of {name}.
+# Why there may be more holes than the number of a row says, although somebody looked. One or more of these lines are a sentence, and it says only the reason: the page says "at least", and the file says at the number of all that there may be more.
+# A site or a port can lead to several containers. {which} is one or more of the two lines below it, and only there stands a name: the page says once what is the same text on every row.
+view.holes.left = nobody looked into the image {which}
+view.holes.left.many = nobody looked into the images {which}
+view.holes.left.port = behind port {port}
+view.holes.left.name = of {name}
+view.holes.may.no_java = we did not look into Java archives
+view.holes.may.old_java = the scanner's list for Java is old
+view.holes.may.old_list = the scanner's list of known holes is old
+view.holes.may.no_updates = a system in there gets no more updates, so the scanner may miss some
+view.holes.may.odd_word = the scanner used a word for how severe a hole is that we do not know
+view.holes.may.other = we did not get to see everything in there
+# What the note has in brackets behind the target of a row (reach.nothing_there and the lines after it).
+view.target.nothing_there = Nothing listens on {name}.
+view.target.not_here = We did not see {name} on this server.
+view.target.a_name = We look up no names, so we do not know where {name} leads.
+view.target.service = We found no pods for the service {name}.
+view.target.socket = We do not see who answers at the socket file {path}.
+view.visit.every_area = We could look into every area we know how to look at.
+view.visit.partly = Some of it we saw only in part. The list says what is missing.
+view.visit.partly.rest = Some of the rest we saw only in part. The list says what is missing.
+view.rule.R-PRIV-02.means = If a container keeps root, a flaw in the app has more to work with.
+view.blind.past = Answers that were taken back or put away, and that we could not read: {count}. They no longer count. A finding that is gone may stand here without the answer it had.
+# Not "a secret: {count}": what stands behind such a word is taken out of every text, also out of ours.
+view.blind.same_name = Without the secret in their name we cannot tell some things on the map from another one, so they are not in this file: {count}.
+view.tile.questions = We could not look into every area, so there may be more to decide.
+view.tile.questions.part = We saw some areas only in part, so there may be more to decide.
+view.tile.questions.tunnel = We cannot see yet which ports {names} passes on, so there may be more to decide.
+view.tile.since = We could not look into every area, so more may be new or gone.
+view.tile.since.part = We saw some areas only in part, so more may be new or gone.
+view.tile.since.tunnel = We cannot see yet which ports {names} passes on, so more may be new or gone.
+view.tile.since.records = We could not read all of our own records, so more may be new or gone.
+view.tile.holes.none = Nobody looked for known holes on this visit.
+view.tile.holes = We could not look into every image, so there may be more.
+view.tile.holes.cluster = Senn does not look into the images of the cluster yet, so there may be more.
+view.tile.holes.part = We did not get to see everything in the images, so there may be more.
+view.tile.left_out = Some did not fit into this file. The full note counts them too.
+view.html.terminal = The page is a file for your browser, so type this on your own computer, with your account and your server in it: ssh {account}@your-server {path} view --html{data} > {program}.html
+view.no_visit = There is no visit yet. Run "{program} checkup" first.
+view.not_whole = The newest visit is not saved as a whole. It is being saved right now, or it was cut off. Try again in a minute, and if this stays, run "{program} checkup" for a new one.
+view.other_version = Another version of {product} made the last visit, so we cannot show it as data. Run "{program} checkup" for a new one.
+view.damaged = We cannot read the last visit: a file of it is damaged. Run "{program} checkup" for a new one.
+view.cannot_read = We could not read the last visit.
+view.too_big = This visit is more than a page can take, so we print none of it. Its full note is in the data folder.
+# The data folder, before anything in it is read or written.
+data.not_roots = As root, we do not use {path}: {why}. The data folder has to be root's, and nobody else may be able to change it, what is in it, or a folder above it. {way}
+# Said only after we looked at it.
+data.way_own = Root's own folder will do: --data {own}
+data.way_own_not = Root's own folder will not do either: {why}. {way}
+# For something in the folder. {how} is one of the three after it.
+data.way_trust = If you trust what is in it, {how}. If not, name another folder with --data. Senn starts there without your earlier answers.
+data.trust.owner = make it root's: {command}
+data.trust.write = take the right to change it away from the others: {command}
+data.trust.see = see to it that only root can change it
+data.way_trust.several = That is so for {count} files and folders in it, and this is the first. If you trust what is in them, see to it that only root can change them. If not, name another folder with --data. Senn starts there without your earlier answers.
+data.way_link = What we keep has to lie in the data folder itself. Put a folder or a file in the place of the link, or name another folder with --data. Senn starts there without your earlier answers.
+data.way_other = Name another one with --data.
+data.no_folder = {path} is a file, and the data folder has to be a folder. Name one with --data.
+data.link = We do not write to {path}: {link} is a link, and what we keep there would end somewhere else. Put a folder in its place, or name another data folder with --data.
+data.closed = We may not look into the data folder {path}, so we do not know what is in it. Name another one with --data. Or, if it belongs to another account, do this as that account.

@@ -1,0 +1,2 @@
+{"items":[{"metadata":{"namespace":"flux-system","name":"shop"},"spec":{"suspend":false},"status":{"conditions":[{"type":"Reconciling","status":"True","message":"x"},{"type":"Ready","status":"False","reason":"BuildFailed","message":"env[0]: Invalid value: {plain}, clone failed for https://bot:{canary0}@git.example.org/deploy"}]}},
+ {"metadata":{"namespace":"flux-system","name":"infra"},"spec":{"suspend":true},"status":{"conditions":[{"type":"Ready","status":"True","message":"Applied revision: main@sha1:0123456789abcdef0123456789abcdef01234567"}]}}]}

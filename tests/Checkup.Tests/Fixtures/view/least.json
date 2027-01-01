@@ -1,0 +1,109 @@
+{
+  "format": "senn.view/v0-draft",
+  "server": "testhost",
+  "visit": {
+    "at": "2030-03-05",
+    "sentence": "We looked at 1 area of this server.",
+    "partly": null,
+    "compared_with": null
+  },
+  "answers": [
+    "intended",
+    "not_true"
+  ],
+  "questions": [],
+  "everything": [],
+  "changed_without_question": [],
+  "left_out": 0,
+  "tiles": [
+    {
+      "key": "open_questions",
+      "count": 0,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "known_holes",
+      "count": 0,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "could_not_see",
+      "count": 0,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "answered",
+      "count": 0,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "since_last_visit",
+      "new": null,
+      "gone": null,
+      "without_question": null,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    }
+  ],
+  "reach": {
+    "groups": [
+      {
+        "key": "anywhere",
+        "titles": [
+          "From anywhere"
+        ],
+        "could_not_see": null,
+        "not_read": [],
+        "rows": []
+      },
+      {
+        "key": "unknown",
+        "titles": [
+          "Not known"
+        ],
+        "could_not_see": null,
+        "not_read": [],
+        "rows": []
+      },
+      {
+        "key": "private",
+        "titles": [
+          "From the private network"
+        ],
+        "could_not_see": null,
+        "not_read": [],
+        "rows": []
+      },
+      {
+        "key": "containers",
+        "titles": [
+          "Only from this server and its containers"
+        ],
+        "could_not_see": null,
+        "not_read": [],
+        "rows": []
+      },
+      {
+        "key": "server",
+        "titles": [
+          "Only from this server"
+        ],
+        "could_not_see": null,
+        "not_read": [],
+        "rows": []
+      }
+    ],
+    "below": []
+  },
+  "could_not_see": [],
+  "seen_in_part": []
+}

@@ -1,0 +1,16 @@
+Listing...
+apt/resolute-updates 3.2.2ubuntu0.1 amd64 [upgradable from: 3.2.1ubuntu0.1]
+apt/resolute-security,now 3.2.1ubuntu0.1 amd64 [installed,upgradable to: 3.2.2ubuntu0.1]
+apt/resolute 3.2.0 amd64
+
+bsdutils/resolute-updates,resolute-security 1:2.41.3-3ubuntu2.4 amd64 [upgradable from: 1:2.41.3-3ubuntu2.2]
+bsdutils/now 1:2.41.3-3ubuntu2.2 amd64 [installed,upgradable to: 1:2.41.3-3ubuntu2.4]
+bsdutils/resolute 1:2.41.3-3ubuntu2 amd64
+
+dpkg/resolute-updates,resolute-security 1.23.7ubuntu1.1 amd64 [upgradable from: 1.23.7ubuntu1]
+dpkg/resolute,now 1.23.7ubuntu1 amd64 [installed,upgradable to: 1.23.7ubuntu1.1]
+
+gpgv/resolute-updates 2.4.8-4ubuntu3.2 amd64 [upgradable from: 2.4.8-4ubuntu3.1]
+gpgv/resolute-security,now 2.4.8-4ubuntu3.1 amd64 [installed,upgradable to: 2.4.8-4ubuntu3.2]
+gpgv/resolute 2.4.8-4ubuntu3 amd64
+

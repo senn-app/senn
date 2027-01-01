@@ -1,0 +1,31 @@
+Listing...
+containerd.io/trixie 2.4.3-1~debian.13~trixie amd64 [upgradable from: 2.4.2-2~debian.13~trixie]
+containerd.io/trixie 2.4.2-4~debian.13~trixie amd64
+containerd.io/trixie 2.4.2-3~debian.13~trixie amd64
+containerd.io/trixie,now 2.4.2-2~debian.13~trixie amd64 [installed,upgradable to: 2.4.3-1~debian.13~trixie]
+containerd.io/trixie 2.4.2-1~debian.13~trixie amd64
+
+docker-buildx-plugin/trixie 0.39.1-1~debian.13~trixie amd64 [upgradable from: 0.38.1-1~debian.13~trixie]
+docker-buildx-plugin/trixie 0.39.0-1~debian.13~trixie amd64
+docker-buildx-plugin/trixie,now 0.38.1-1~debian.13~trixie amd64 [installed,upgradable to: 0.39.1-1~debian.13~trixie]
+docker-buildx-plugin/trixie 0.38.0-1~debian.13~trixie amd64
+
+docker-ce-cli/trixie 5:29.10.2-1~debian.13~trixie amd64 [upgradable from: 5:29.9.2-1~debian.13~trixie]
+docker-ce-cli/trixie 5:29.10.1-1~debian.13~trixie amd64
+docker-ce-cli/trixie 5:29.10.0-1~debian.13~trixie amd64
+docker-ce-cli/trixie 5:29.9.3-1~debian.13~trixie amd64
+docker-ce-cli/trixie,now 5:29.9.2-1~debian.13~trixie amd64 [installed,upgradable to: 5:29.10.2-1~debian.13~trixie]
+docker-ce-cli/trixie 5:29.9.1-1~debian.13~trixie amd64
+
+docker-ce/trixie 5:29.10.2-1~debian.13~trixie amd64 [upgradable from: 5:29.9.2-1~debian.13~trixie]
+docker-ce/trixie 5:29.10.1-1~debian.13~trixie amd64
+docker-ce/trixie 5:29.10.0-1~debian.13~trixie amd64
+docker-ce/trixie 5:29.9.3-1~debian.13~trixie amd64
+docker-ce/trixie,now 5:29.9.2-1~debian.13~trixie amd64 [installed,upgradable to: 5:29.10.2-1~debian.13~trixie]
+docker-ce/trixie 5:29.9.1-1~debian.13~trixie amd64
+
+kubectl/unknown 1.33.13-1.1 amd64 [upgradable from: 1.33.11-1.1]
+kubectl/unknown 1.33.12-1.1 amd64
+kubectl/unknown,now 1.33.11-1.1 amd64 [installed,upgradable to: 1.33.13-1.1]
+kubectl/unknown 1.33.10-1.1 amd64
+

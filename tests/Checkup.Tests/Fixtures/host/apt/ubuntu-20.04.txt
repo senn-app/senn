@@ -1,0 +1,16 @@
+Listing...
+accountsservice/focal-updates,focal-security 0.6.55-0ubuntu12~20.04.7 amd64 [upgradable from: 0.6.55-0ubuntu11]
+accountsservice/focal,now 0.6.55-0ubuntu11 amd64 [installed,upgradable to: 0.6.55-0ubuntu12~20.04.7]
+
+apt-utils/focal-updates 2.0.11 amd64 [upgradable from: 2.0.2]
+apt-utils/focal-security 2.0.2ubuntu0.2 amd64
+apt-utils/focal,now 2.0.2 amd64 [installed,upgradable to: 2.0.11]
+
+apt/focal-updates 2.0.11 amd64 [upgradable from: 2.0.2]
+apt/focal-security 2.0.2ubuntu0.2 amd64
+apt/focal,now 2.0.2 amd64 [installed,upgradable to: 2.0.11]
+
+cryptsetup-bin/focal-updates 2:2.2.2-3ubuntu2.5 amd64 [upgradable from: 2:2.2.2-3ubuntu2]
+cryptsetup-bin/focal-security 2:2.2.2-3ubuntu2.4 amd64
+cryptsetup-bin/focal,now 2:2.2.2-3ubuntu2 amd64 [installed,upgradable to: 2:2.2.2-3ubuntu2.5]
+

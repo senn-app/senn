@@ -1,0 +1,1 @@
+{"items":[{"metadata":{"namespace":"shop","name":"db-backup"},"spec":{"schedule":"17 22 * * 6","suspend":false,"jobTemplate":{"spec":{"template":{"spec":{"containers":[{"args":["{canary0}"]}]}}}}},"status":{"lastSuccessfulTime":"2030-03-02T22:18:41Z"}}]}

@@ -1,0 +1,120 @@
+{
+  "format": "senn.view/v0-draft",
+  "server": "small-server-03",
+  "visit": {
+    "at": "2030-03-05T12:00:00Z",
+    "sentence": "We looked at 1 area of this server. We only looked.",
+    "partly": "Some of it we saw only in part. The list says what is missing.",
+    "compared_with": null
+  },
+  "answers": [
+    "intended",
+    "not_true"
+  ],
+  "left_out": 0,
+  "questions": [],
+  "everything": [],
+  "changed_without_question": [],
+  "tiles": [
+    {
+      "key": "open_questions",
+      "count": null,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": "We could not look into every area, so there may be more to decide."
+    },
+    {
+      "key": "known_holes",
+      "count": null,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": "Nobody looked for known holes on this visit."
+    },
+    {
+      "key": "could_not_see",
+      "count": 5,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "answered",
+      "count": 0,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "since_last_visit",
+      "new": null,
+      "gone": null,
+      "without_question": null,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": "We could not look into every area, so more may be new or gone."
+    }
+  ],
+  "reach": {
+    "groups": [
+      {
+        "key": "anywhere",
+        "titles": [
+          "From anywhere"
+        ],
+        "could_not_see": "We could not see, or only in part: what listens on this server, what runs in Docker, what runs in the cluster, the files of the web server.",
+        "not_read": [],
+        "rows": []
+      },
+      {
+        "key": "unknown",
+        "titles": [
+          "Not known"
+        ],
+        "could_not_see": "We could not see, or only in part: what listens on this server, what runs in Docker, what runs in the cluster, the files of the web server.",
+        "not_read": [],
+        "rows": []
+      },
+      {
+        "key": "private",
+        "titles": [
+          "From the private network"
+        ],
+        "could_not_see": "We could not see, or only in part: what listens on this server, what runs in Docker, what runs in the cluster, the files of the web server.",
+        "not_read": [],
+        "rows": []
+      },
+      {
+        "key": "containers",
+        "titles": [
+          "Only from this server and its containers"
+        ],
+        "could_not_see": "We could not see, or only in part: what listens on this server, what runs in Docker, what runs in the cluster, the files of the web server.",
+        "not_read": [],
+        "rows": []
+      },
+      {
+        "key": "server",
+        "titles": [
+          "Only from this server"
+        ],
+        "could_not_see": "We could not see, or only in part: what listens on this server, what runs in Docker, what runs in the cluster, the files of the web server.",
+        "not_read": [],
+        "rows": []
+      }
+    ],
+    "below": [
+      "We could not see everything that listens on this server, so we do not know what answers on the network."
+    ]
+  },
+  "could_not_see": [
+    "What listens on the network, and which program holds it: ss is not installed. To see it, install the package iproute2, which brings ss.",
+    "Docker containers, published ports, images and volumes: this account may not use the Docker socket. To see it, run Senn as root.",
+    "Apps in the cluster: this kubeconfig may not list pods. To see them, let the account in the kubeconfig list what Senn asks for.",
+    "Sites that the web server passes on: this account may not read the files of the web server. To see them, run Senn as root."
+  ],
+  "seen_in_part": [
+    {
+      "unsplit": "Secret files in /srv: this account may not look into the folder."
+    }
+  ]
+}

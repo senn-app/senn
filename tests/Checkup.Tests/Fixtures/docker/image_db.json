@@ -1,0 +1,2 @@
+{"Id":"sha256:1123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef","Author":"{canary0}",
+ "Config":{"User":"","Env":["POSTGRES_PASSWORD={canary1}","PLAIN={plain}"],"Cmd":["--token={canary0}"],"Labels":{"note":"{plain}"}}}

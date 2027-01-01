@@ -1,0 +1,2723 @@
+{
+  "format": "senn.view/v0-draft",
+  "server": "testhost",
+  "visit": {
+    "at": "2030-03-05T12:00:00Z",
+    "sentence": "We looked at 6 areas of this server. We only looked. We could look into every area we know how to look at.",
+    "partly": null,
+    "compared_with": null
+  },
+  "questions": [
+    {
+      "id": "2ce584189450c4ec",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "says": [
+        [
+          "The image of ",
+          {
+            "name": "\"},{\"name\":\"x' onerror=alert(1) `${1}`"
+          },
+          " (",
+          {
+            "name": "\"},{\"name\":\"x' onerror=alert(1) `${1}`:1"
+          },
+          ") has known holes with a fix: 2 critical, 3 high, and there is a way in from anywhere."
+        ],
+        "Somebody who can reach such a program may be able to use one.",
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "high",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9104, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "not_checked": null,
+      "each": [
+        {
+          "id": "2ce584189450c4ec",
+          "rows": [
+            "listener:tcp/0.0.0.0/9104"
+          ],
+          "until": "We do not ask again, unless the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 10, 50 or 200, or the last critical hole is fixed and high ones are left.",
+          "name": "\"},{\"name\":\"x' onerror=alert(1) `${1}`"
+        }
+      ]
+    },
+    {
+      "id": "d49a39e110f47464",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "says": [
+        [
+          "The image of ",
+          {
+            "name": "&lt;b&gt;&amp;&#39;"
+          },
+          " (",
+          {
+            "name": "&lt;b&gt;&amp;&#39;:1"
+          },
+          ") has known holes with a fix: 2 critical, 3 high, and there is a way in from anywhere."
+        ],
+        "Somebody who can reach such a program may be able to use one.",
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "high",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9105, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "not_checked": null,
+      "each": [
+        {
+          "id": "d49a39e110f47464",
+          "rows": [
+            "listener:tcp/0.0.0.0/9105"
+          ],
+          "until": "We do not ask again, unless the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 10, 50 or 200, or the last critical hole is fixed and high ones are left.",
+          "name": "&lt;b&gt;&amp;&#39;"
+        }
+      ]
+    },
+    {
+      "id": "f892ff575db87187",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "says": [
+        [
+          "The image of ",
+          {
+            "name": "<!--<script>"
+          },
+          " (",
+          {
+            "name": "<!--<script>:1"
+          },
+          ") has known holes with a fix: 2 critical, 3 high, and there is a way in from anywhere."
+        ],
+        "Somebody who can reach such a program may be able to use one.",
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "high",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9101, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "not_checked": null,
+      "each": [
+        {
+          "id": "f892ff575db87187",
+          "rows": [
+            "listener:tcp/0.0.0.0/9101"
+          ],
+          "until": "We do not ask again, unless the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 10, 50 or 200, or the last critical hole is fixed and high ones are left.",
+          "name": "<!--<script>"
+        }
+      ]
+    },
+    {
+      "id": "3515c92d9b24a327",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "item": "R-HOLE-01.critical",
+      "says": [
+        [
+          "The image of ",
+          {
+            "name": "</script><script>alert(1)</script>"
+          },
+          " (",
+          {
+            "name": "</script><script>alert(1)</script>:1"
+          },
+          ") has known holes with a fix: 2 critical, 3 high, and there is a way in from anywhere."
+        ],
+        "Somebody who can reach such a program may be able to use one.",
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "high",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9100, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "not_checked": null,
+      "each": [
+        {
+          "id": "3515c92d9b24a327",
+          "rows": [
+            "listener:tcp/0.0.0.0/9100"
+          ],
+          "until": "We do not ask again, unless the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 10, 50 or 200, or the last critical hole is fixed and high ones are left.",
+          "name": "</script><script>alert(1)</script>"
+        }
+      ]
+    },
+    {
+      "id": "02049b8bf6914088",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "item": "R-HOLE-01.critical",
+      "says": [
+        [
+          "The image of ",
+          {
+            "name": "[click](javascript:alert(1)) **bold** `code`"
+          },
+          " (",
+          {
+            "name": "[click](javascript:alert(1)) **bold** `code`:1"
+          },
+          ") has known holes with a fix: 2 critical, 3 high, and there is a way in from anywhere."
+        ],
+        "Somebody who can reach such a program may be able to use one.",
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "high",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9106, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "not_checked": null,
+      "each": [
+        {
+          "id": "02049b8bf6914088",
+          "rows": [
+            "listener:tcp/0.0.0.0/9106"
+          ],
+          "until": "We do not ask again, unless the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 10, 50 or 200, or the last critical hole is fixed and high ones are left.",
+          "name": "[click](javascript:alert(1)) **bold** `code`"
+        }
+      ]
+    },
+    {
+      "id": "48cb999b69096a90",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "item": "R-HOLE-01.critical",
+      "says": [
+        [
+          "The image of ",
+          {
+            "name": "shop\ninjected: yes\r\u2028\u2029next"
+          },
+          " (",
+          {
+            "name": "shop\ninjected: yes\r\u2028\u2029next:1"
+          },
+          ") has known holes with a fix: 2 critical, 3 high, and there is a way in from anywhere."
+        ],
+        "Somebody who can reach such a program may be able to use one.",
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "high",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9102, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "not_checked": null,
+      "each": [
+        {
+          "id": "48cb999b69096a90",
+          "rows": [
+            "listener:tcp/0.0.0.0/9102"
+          ],
+          "until": "We do not ask again, unless the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 10, 50 or 200, or the last critical hole is fixed and high ones are left.",
+          "name": "shop\ninjected: yes\r\u2028\u2029next"
+        }
+      ]
+    },
+    {
+      "id": "a4cce925c45905cb",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "item": "R-HOLE-01.critical",
+      "says": [
+        [
+          "The image of ",
+          {
+            "name": "sh\u200bop\u202eexe.pohs\u2066\ufeff"
+          },
+          " (",
+          {
+            "name": "sh\u200bop\u202eexe.pohs\u2066\ufeff:1"
+          },
+          ") has known holes with a fix: 2 critical, 3 high, and there is a way in from anywhere."
+        ],
+        "Somebody who can reach such a program may be able to use one.",
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "high",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9103, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "not_checked": null,
+      "each": [
+        {
+          "id": "a4cce925c45905cb",
+          "rows": [
+            "listener:tcp/0.0.0.0/9103"
+          ],
+          "until": "We do not ask again, unless the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 10, 50 or 200, or the last critical hole is fixed and high ones are left.",
+          "name": "sh\u200bop\u202eexe.pohs\u2066\ufeff"
+        }
+      ]
+    },
+    {
+      "id": "08fc57b1e3de6432",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "item": "R-HOLE-01.critical",
+      "says": [
+        [
+          "The image of ",
+          {
+            "name": "very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"
+          },
+          " (",
+          {
+            "name": "very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"
+          },
+          ") has known holes with a fix: 2 critical, 3 high, and there is a way in from anywhere."
+        ],
+        "Somebody who can reach such a program may be able to use one.",
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "high",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9107, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "not_checked": null,
+      "each": [
+        {
+          "id": "08fc57b1e3de6432",
+          "rows": [
+            "listener:tcp/0.0.0.0/9107"
+          ],
+          "until": "We do not ask again, unless the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 10, 50 or 200, or the last critical hole is fixed and high ones are left.",
+          "name": "very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"
+        }
+      ]
+    },
+    {
+      "id": "ce6ba9e9ac12631a",
+      "rows": [
+        "listener:tcp/0.0.0.0/7000"
+      ],
+      "until": "We do not ask again, unless another program listens there, or none.",
+      "later": {
+        "at": "2030-03-05T18:00:00Z",
+        "answer": {
+          "says": "intended",
+          "why": "</script><script>alert(1)</script>shopexe.pohs\"},{\"name\":\"x' onerror=alert(1) `${1}`",
+          "at": "2030-03-05T18:00:00Z"
+        }
+      },
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-02",
+      "says": [
+        [
+          {
+            "name": "</script><script>alert(1)</script>"
+          },
+          " listens on port 7000 (tcp) on every network of this server."
+        ],
+        "We cannot see whether a firewall or a login stops strangers.",
+        "If nobody outside needs it, it should not be open."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, let the program listen on 127.0.0.1 or on the private network only.",
+      "not_checked": null
+    },
+    {
+      "id": "5d8dac774d8dd70f",
+      "rows": [
+        "listener:tcp/0.0.0.0/7001"
+      ],
+      "until": "We do not ask again, unless another program listens there, or none.",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-02",
+      "says": [
+        [
+          {
+            "name": "<!--<script>"
+          },
+          " listens on port 7001 (tcp) on every network of this server."
+        ],
+        "We cannot see whether a firewall or a login stops strangers.",
+        "If nobody outside needs it, it should not be open."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, let the program listen on 127.0.0.1 or on the private network only.",
+      "not_checked": null
+    },
+    {
+      "id": "9c42c8ff74377d64",
+      "rows": [
+        "listener:tcp/0.0.0.0/7002"
+      ],
+      "until": "We do not ask again, unless another program listens there, or none.",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-02",
+      "says": [
+        [
+          {
+            "name": "shop\ninjected: yes\r\u2028\u2029next"
+          },
+          " listens on port 7002 (tcp) on every network of this server."
+        ],
+        "We cannot see whether a firewall or a login stops strangers.",
+        "If nobody outside needs it, it should not be open."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, let the program listen on 127.0.0.1 or on the private network only.",
+      "not_checked": null
+    },
+    {
+      "id": "ba7b991cd4c89b52",
+      "rows": [
+        "listener:tcp/0.0.0.0/7003"
+      ],
+      "until": "We do not ask again, unless another program listens there, or none.",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-02",
+      "says": [
+        [
+          {
+            "name": "sh\u200bop\u202eexe.pohs\u2066\ufeff"
+          },
+          " listens on port 7003 (tcp) on every network of this server."
+        ],
+        "We cannot see whether a firewall or a login stops strangers.",
+        "If nobody outside needs it, it should not be open."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, let the program listen on 127.0.0.1 or on the private network only.",
+      "not_checked": null
+    },
+    {
+      "id": "9f3f127319814411",
+      "rows": [
+        "listener:tcp/0.0.0.0/7004"
+      ],
+      "until": "We do not ask again, unless another program listens there, or none.",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-02",
+      "says": [
+        [
+          {
+            "name": "\"},{\"name\":\"x' onerror=alert(1) `${1}`"
+          },
+          " listens on port 7004 (tcp) on every network of this server."
+        ],
+        "We cannot see whether a firewall or a login stops strangers.",
+        "If nobody outside needs it, it should not be open."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, let the program listen on 127.0.0.1 or on the private network only.",
+      "not_checked": null
+    },
+    {
+      "id": "cf47147666d08e7e",
+      "rows": [
+        "listener:tcp/0.0.0.0/7005"
+      ],
+      "until": "We do not ask again, unless another program listens there, or none.",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-02",
+      "says": [
+        [
+          {
+            "name": "&lt;b&gt;&amp;&#39;"
+          },
+          " listens on port 7005 (tcp) on every network of this server."
+        ],
+        "We cannot see whether a firewall or a login stops strangers.",
+        "If nobody outside needs it, it should not be open."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, let the program listen on 127.0.0.1 or on the private network only.",
+      "not_checked": null
+    },
+    {
+      "id": "474a71f73bfd7cab",
+      "rows": [
+        "listener:tcp/0.0.0.0/7006"
+      ],
+      "until": "We do not ask again, unless another program listens there, or none.",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-02",
+      "says": [
+        [
+          {
+            "name": "[click](javascript:alert(1)) **bold** `code`"
+          },
+          " listens on port 7006 (tcp) on every network of this server."
+        ],
+        "We cannot see whether a firewall or a login stops strangers.",
+        "If nobody outside needs it, it should not be open."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, let the program listen on 127.0.0.1 or on the private network only.",
+      "not_checked": null
+    },
+    {
+      "id": "1fa21ff48ae88da8",
+      "rows": [
+        "listener:tcp/0.0.0.0/7007"
+      ],
+      "until": "We do not ask again, unless we see which program listens there.",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-02",
+      "says": [
+        [
+          {
+            "name": "very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"
+          },
+          " listens on port 7007 (tcp) on every network of this server."
+        ],
+        "We cannot see whether a firewall or a login stops strangers.",
+        "If nobody outside needs it, it should not be open."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, let the program listen on 127.0.0.1 or on the private network only.",
+      "not_checked": null
+    },
+    {
+      "id": "8790847da6fde851",
+      "rows": [
+        "listener:tcp/0.0.0.0/9100"
+      ],
+      "until": "We do not ask again, unless it gets more severe, or its container runs another image.",
+      "rule": "R-REACH-03",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-03",
+      "says": [
+        [
+          "Docker publishes port 9100 of ",
+          {
+            "name": "</script><script>alert(1)</script>"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9100, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If it should not be open to everybody: publish the port on 127.0.0.1 if only this server needs it, or let the web server pass it on if it is a website.",
+      "not_checked": null
+    },
+    {
+      "id": "44208b85b6e45bc0",
+      "rows": [
+        "listener:tcp/0.0.0.0/9101"
+      ],
+      "until": "We do not ask again, unless it gets more severe, or its container runs another image.",
+      "rule": "R-REACH-03",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-03",
+      "says": [
+        [
+          "Docker publishes port 9101 of ",
+          {
+            "name": "<!--<script>"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9101, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If it should not be open to everybody: publish the port on 127.0.0.1 if only this server needs it, or let the web server pass it on if it is a website.",
+      "not_checked": null
+    },
+    {
+      "id": "596e699d6b69ee9d",
+      "rows": [
+        "listener:tcp/0.0.0.0/9102"
+      ],
+      "until": "We do not ask again, unless it gets more severe, or its container runs another image.",
+      "rule": "R-REACH-03",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-03",
+      "says": [
+        [
+          "Docker publishes port 9102 of ",
+          {
+            "name": "shop\ninjected: yes\r\u2028\u2029next"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9102, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If it should not be open to everybody: publish the port on 127.0.0.1 if only this server needs it, or let the web server pass it on if it is a website.",
+      "not_checked": null
+    },
+    {
+      "id": "45e66e789cd9ca89",
+      "rows": [
+        "listener:tcp/0.0.0.0/9103"
+      ],
+      "until": "We do not ask again, unless it gets more severe, or its container runs another image.",
+      "rule": "R-REACH-03",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-03",
+      "says": [
+        [
+          "Docker publishes port 9103 of ",
+          {
+            "name": "sh\u200bop\u202eexe.pohs\u2066\ufeff"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9103, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If it should not be open to everybody: publish the port on 127.0.0.1 if only this server needs it, or let the web server pass it on if it is a website.",
+      "not_checked": null
+    },
+    {
+      "id": "7ea4d33607fec219",
+      "rows": [
+        "listener:tcp/0.0.0.0/9104"
+      ],
+      "until": "We do not ask again, unless it gets more severe, or its container runs another image.",
+      "rule": "R-REACH-03",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-03",
+      "says": [
+        [
+          "Docker publishes port 9104 of ",
+          {
+            "name": "\"},{\"name\":\"x' onerror=alert(1) `${1}`"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9104, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If it should not be open to everybody: publish the port on 127.0.0.1 if only this server needs it, or let the web server pass it on if it is a website.",
+      "not_checked": null
+    },
+    {
+      "id": "cec064ca5b097650",
+      "rows": [
+        "listener:tcp/0.0.0.0/9105"
+      ],
+      "until": "We do not ask again, unless it gets more severe, or its container runs another image.",
+      "rule": "R-REACH-03",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-03",
+      "says": [
+        [
+          "Docker publishes port 9105 of ",
+          {
+            "name": "&lt;b&gt;&amp;&#39;"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9105, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If it should not be open to everybody: publish the port on 127.0.0.1 if only this server needs it, or let the web server pass it on if it is a website.",
+      "not_checked": null
+    },
+    {
+      "id": "dbb905f2c9b106e6",
+      "rows": [
+        "listener:tcp/0.0.0.0/9106"
+      ],
+      "until": "We do not ask again, unless it gets more severe, or its container runs another image.",
+      "rule": "R-REACH-03",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-03",
+      "says": [
+        [
+          "Docker publishes port 9106 of ",
+          {
+            "name": "[click](javascript:alert(1)) **bold** `code`"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9106, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If it should not be open to everybody: publish the port on 127.0.0.1 if only this server needs it, or let the web server pass it on if it is a website.",
+      "not_checked": null
+    },
+    {
+      "id": "6fa9ec43e85cabb7",
+      "rows": [
+        "listener:tcp/0.0.0.0/9107"
+      ],
+      "until": "We do not ask again, unless it gets more severe, or its container runs another image.",
+      "rule": "R-REACH-03",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-03",
+      "says": [
+        [
+          "Docker publishes port 9107 of ",
+          {
+            "name": "very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9107, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If it should not be open to everybody: publish the port on 127.0.0.1 if only this server needs it, or let the web server pass it on if it is a website.",
+      "not_checked": null
+    },
+    {
+      "id": "bf76e0a9dc0cdb15",
+      "rows": [
+        "listener:tcp/0.0.0.0/9108"
+      ],
+      "until": "We do not ask again, unless it gets more severe, or its container runs another image.",
+      "rule": "R-REACH-03",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-03",
+      "says": [
+        [
+          "Docker publishes port 9108 of ",
+          {
+            "name": "very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9108, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If it should not be open to everybody: publish the port on 127.0.0.1 if only this server needs it, or let the web server pass it on if it is a website.",
+      "not_checked": null
+    },
+    {
+      "id": "84b5d37bc17794ee",
+      "rows": [
+        "workload:web/Deployment/\"},{\"name\":\"x' onerror=alert(1) `${1}`"
+      ],
+      "until": "We do not ask again, unless it opens another host port.",
+      "rule": "R-REACH-04",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-04",
+      "says": [
+        [
+          {
+            "name": "web/\"},{\"name\":\"x' onerror=alert(1) `${1}`"
+          },
+          " uses the server's own network."
+        ],
+        "The rules between apps in the cluster do not hold for it."
+      ],
+      "why_here": "We do not know from where it can be reached, so we count it as open to anywhere.",
+      "severity": "medium",
+      "reach": {
+        "group": "unknown",
+        "rests_on": [
+          "It uses the server's own network. We cannot tell which of the server's ports are its own."
+        ],
+        "not_read": [
+          "We could not tell.",
+          "These may be open to anywhere."
+        ]
+      },
+      "what_to_do": "If it does not need the server's own network, take that out of its setup. Monitoring and network tools often need it.",
+      "not_checked": null
+    },
+    {
+      "id": "55f34fc19a99e593",
+      "rows": [
+        "workload:web/Deployment/&lt;b&gt;&amp;&#39;"
+      ],
+      "until": "We do not ask again, unless it opens another host port.",
+      "rule": "R-REACH-04",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-04",
+      "says": [
+        [
+          {
+            "name": "web/&lt;b&gt;&amp;&#39;"
+          },
+          " uses the server's own network."
+        ],
+        "The rules between apps in the cluster do not hold for it."
+      ],
+      "why_here": "We do not know from where it can be reached, so we count it as open to anywhere.",
+      "severity": "medium",
+      "reach": {
+        "group": "unknown",
+        "rests_on": [
+          "It uses the server's own network. We cannot tell which of the server's ports are its own."
+        ],
+        "not_read": [
+          "We could not tell.",
+          "These may be open to anywhere."
+        ]
+      },
+      "what_to_do": "If it does not need the server's own network, take that out of its setup. Monitoring and network tools often need it.",
+      "not_checked": null
+    },
+    {
+      "id": "78fdbfdb5ff57573",
+      "rows": [
+        "workload:web/Deployment/<!--<script>"
+      ],
+      "until": "We do not ask again, unless it opens another host port.",
+      "rule": "R-REACH-04",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-04",
+      "says": [
+        [
+          {
+            "name": "web/<!--<script>"
+          },
+          " uses the server's own network."
+        ],
+        "The rules between apps in the cluster do not hold for it."
+      ],
+      "why_here": "We do not know from where it can be reached, so we count it as open to anywhere.",
+      "severity": "medium",
+      "reach": {
+        "group": "unknown",
+        "rests_on": [
+          "It uses the server's own network. We cannot tell which of the server's ports are its own."
+        ],
+        "not_read": [
+          "We could not tell.",
+          "These may be open to anywhere."
+        ]
+      },
+      "what_to_do": "If it does not need the server's own network, take that out of its setup. Monitoring and network tools often need it.",
+      "not_checked": null
+    },
+    {
+      "id": "f6ff32e0fadee260",
+      "rows": [
+        "workload:web/Deployment/</script><script>alert(1)</script>"
+      ],
+      "until": "We do not ask again, unless it opens another host port.",
+      "rule": "R-REACH-04",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-04",
+      "says": [
+        [
+          {
+            "name": "web/</script><script>alert(1)</script>"
+          },
+          " uses the server's own network."
+        ],
+        "The rules between apps in the cluster do not hold for it."
+      ],
+      "why_here": "We do not know from where it can be reached, so we count it as open to anywhere.",
+      "severity": "medium",
+      "reach": {
+        "group": "unknown",
+        "rests_on": [
+          "It uses the server's own network. We cannot tell which of the server's ports are its own."
+        ],
+        "not_read": [
+          "We could not tell.",
+          "These may be open to anywhere."
+        ]
+      },
+      "what_to_do": "If it does not need the server's own network, take that out of its setup. Monitoring and network tools often need it.",
+      "not_checked": null
+    },
+    {
+      "id": "e8ebd37562e88d52",
+      "rows": [
+        "workload:web/Deployment/[click](javascript:alert(1)) **bold** `code`"
+      ],
+      "until": "We do not ask again, unless it opens another host port.",
+      "rule": "R-REACH-04",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-04",
+      "says": [
+        [
+          {
+            "name": "web/[click](javascript:alert(1)) **bold** `code`"
+          },
+          " uses the server's own network."
+        ],
+        "The rules between apps in the cluster do not hold for it."
+      ],
+      "why_here": "We do not know from where it can be reached, so we count it as open to anywhere.",
+      "severity": "medium",
+      "reach": {
+        "group": "unknown",
+        "rests_on": [
+          "It uses the server's own network. We cannot tell which of the server's ports are its own."
+        ],
+        "not_read": [
+          "We could not tell.",
+          "These may be open to anywhere."
+        ]
+      },
+      "what_to_do": "If it does not need the server's own network, take that out of its setup. Monitoring and network tools often need it.",
+      "not_checked": null
+    },
+    {
+      "id": "c553a913f4719366",
+      "rows": [
+        "workload:web/Deployment/shop\ninjected: yes\r\u2028\u2029next"
+      ],
+      "until": "We do not ask again, unless it opens another host port.",
+      "rule": "R-REACH-04",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-04",
+      "says": [
+        [
+          {
+            "name": "web/shop\ninjected: yes\r\u2028\u2029next"
+          },
+          " uses the server's own network."
+        ],
+        "The rules between apps in the cluster do not hold for it."
+      ],
+      "why_here": "We do not know from where it can be reached, so we count it as open to anywhere.",
+      "severity": "medium",
+      "reach": {
+        "group": "unknown",
+        "rests_on": [
+          "It uses the server's own network. We cannot tell which of the server's ports are its own."
+        ],
+        "not_read": [
+          "We could not tell.",
+          "These may be open to anywhere."
+        ]
+      },
+      "what_to_do": "If it does not need the server's own network, take that out of its setup. Monitoring and network tools often need it.",
+      "not_checked": null
+    },
+    {
+      "id": "a44c0b7c15f18c26",
+      "rows": [
+        "workload:web/Deployment/sh\u200bop\u202eexe.pohs\u2066\ufeff"
+      ],
+      "until": "We do not ask again, unless it opens another host port.",
+      "rule": "R-REACH-04",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-04",
+      "says": [
+        [
+          {
+            "name": "web/sh\u200bop\u202eexe.pohs\u2066\ufeff"
+          },
+          " uses the server's own network."
+        ],
+        "The rules between apps in the cluster do not hold for it."
+      ],
+      "why_here": "We do not know from where it can be reached, so we count it as open to anywhere.",
+      "severity": "medium",
+      "reach": {
+        "group": "unknown",
+        "rests_on": [
+          "It uses the server's own network. We cannot tell which of the server's ports are its own."
+        ],
+        "not_read": [
+          "We could not tell.",
+          "These may be open to anywhere."
+        ]
+      },
+      "what_to_do": "If it does not need the server's own network, take that out of its setup. Monitoring and network tools often need it.",
+      "not_checked": null
+    },
+    {
+      "id": "4369a1e65b3b0615",
+      "rows": [
+        "workload:web/Deployment/twice"
+      ],
+      "until": "We do not ask again, unless it opens another host port.",
+      "rule": "R-REACH-04",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-04",
+      "says": [
+        [
+          {
+            "name": "web/twice"
+          },
+          " (Deployment) uses the server's own network."
+        ],
+        "The rules between apps in the cluster do not hold for it."
+      ],
+      "why_here": "We do not know from where it can be reached, so we count it as open to anywhere.",
+      "severity": "medium",
+      "reach": {
+        "group": "unknown",
+        "rests_on": [
+          "It uses the server's own network. We cannot tell which of the server's ports are its own."
+        ],
+        "not_read": [
+          "We could not tell.",
+          "These may be open to anywhere."
+        ]
+      },
+      "what_to_do": "If it does not need the server's own network, take that out of its setup. Monitoring and network tools often need it.",
+      "not_checked": null
+    },
+    {
+      "id": "489143755a358d5f",
+      "rows": [
+        "workload:web/Good\"},\"is fine</script><script>alert(2)</script>/twice"
+      ],
+      "until": "We do not ask again, unless it opens another host port.",
+      "rule": "R-REACH-04",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-04",
+      "says": [
+        [
+          {
+            "name": "web/twice (Good\"},\"is fine</script><script>alert(2)</script>)"
+          },
+          " uses the server's own network."
+        ],
+        "The rules between apps in the cluster do not hold for it."
+      ],
+      "why_here": "We do not know from where it can be reached, so we count it as open to anywhere.",
+      "severity": "medium",
+      "reach": {
+        "group": "unknown",
+        "rests_on": [
+          "It uses the server's own network. We cannot tell which of the server's ports are its own."
+        ],
+        "not_read": [
+          "We could not tell.",
+          "These may be open to anywhere."
+        ]
+      },
+      "what_to_do": "If it does not need the server's own network, take that out of its setup. Monitoring and network tools often need it.",
+      "not_checked": null
+    },
+    {
+      "id": "41910fe2bce3c195",
+      "rows": [
+        "workload:web/Deployment/very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…225c4878-865aa03d-ff007c68-970b2313"
+      ],
+      "until": "We do not ask again, unless it opens another host port.",
+      "rule": "R-REACH-04",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-04",
+      "says": [
+        [
+          {
+            "name": "web/very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"
+          },
+          " (Deployment) uses the server's own network."
+        ],
+        "The rules between apps in the cluster do not hold for it."
+      ],
+      "why_here": "We do not know from where it can be reached, so we count it as open to anywhere.",
+      "severity": "medium",
+      "reach": {
+        "group": "unknown",
+        "rests_on": [
+          "It uses the server's own network. We cannot tell which of the server's ports are its own."
+        ],
+        "not_read": [
+          "We could not tell.",
+          "These may be open to anywhere."
+        ]
+      },
+      "what_to_do": "If it does not need the server's own network, take that out of its setup. Monitoring and network tools often need it.",
+      "not_checked": null
+    },
+    {
+      "id": "5a9660a695edb974",
+      "rows": [
+        "workload:web/StatefulSet/very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…225c4878-865aa03d-ff007c68-970b2313"
+      ],
+      "until": "We do not ask again, unless it opens another host port.",
+      "rule": "R-REACH-04",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "R-REACH-04",
+      "says": [
+        [
+          {
+            "name": "web/very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"
+          },
+          " (StatefulSet) uses the server's own network."
+        ],
+        "The rules between apps in the cluster do not hold for it."
+      ],
+      "why_here": "We do not know from where it can be reached, so we count it as open to anywhere.",
+      "severity": "medium",
+      "reach": {
+        "group": "unknown",
+        "rests_on": [
+          "It uses the server's own network. We cannot tell which of the server's ports are its own."
+        ],
+        "not_read": [
+          "We could not tell.",
+          "These may be open to anywhere."
+        ]
+      },
+      "what_to_do": "If it does not need the server's own network, take that out of its setup. Monitoring and network tools often need it.",
+      "not_checked": null
+    },
+    {
+      "id": "cbc0ce03e6b2e0e3",
+      "rows": [
+        "listener:tcp/0.0.0.0/9104"
+      ],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-PRIV-02",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "item": "R-PRIV-02",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "\"},{\"name\":\"x' onerror=alert(1) `${1}`"
+          },
+          " is set to run as root."
+        ],
+        "Some programs switch to another user by themselves: we only read the setup.",
+        "If a container keeps root, a flaw in the app has more to work with."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9104, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If the app can work without root, give the container a user of its own. Its files may need a new owner first.",
+      "not_checked": null
+    },
+    {
+      "id": "d432246f348ca03e",
+      "rows": [
+        "listener:tcp/0.0.0.0/9105"
+      ],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-PRIV-02",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "item": "R-PRIV-02",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "&lt;b&gt;&amp;&#39;"
+          },
+          " is set to run as root."
+        ],
+        "Some programs switch to another user by themselves: we only read the setup.",
+        "If a container keeps root, a flaw in the app has more to work with."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9105, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If the app can work without root, give the container a user of its own. Its files may need a new owner first.",
+      "not_checked": null
+    },
+    {
+      "id": "ee5f3c3b7d32eba1",
+      "rows": [
+        "listener:tcp/0.0.0.0/9101"
+      ],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-PRIV-02",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "item": "R-PRIV-02",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "<!--<script>"
+          },
+          " is set to run as root."
+        ],
+        "Some programs switch to another user by themselves: we only read the setup.",
+        "If a container keeps root, a flaw in the app has more to work with."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9101, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If the app can work without root, give the container a user of its own. Its files may need a new owner first.",
+      "not_checked": null
+    },
+    {
+      "id": "aeaeb93aeff68e8b",
+      "rows": [
+        "listener:tcp/0.0.0.0/9100"
+      ],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-PRIV-02",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "item": "R-PRIV-02",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "</script><script>alert(1)</script>"
+          },
+          " is set to run as root."
+        ],
+        "Some programs switch to another user by themselves: we only read the setup.",
+        "If a container keeps root, a flaw in the app has more to work with."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9100, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If the app can work without root, give the container a user of its own. Its files may need a new owner first.",
+      "not_checked": null
+    },
+    {
+      "id": "a21825e4e4ec96fd",
+      "rows": [
+        "listener:tcp/0.0.0.0/9106"
+      ],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-PRIV-02",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "item": "R-PRIV-02",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "[click](javascript:alert(1)) **bold** `code`"
+          },
+          " is set to run as root."
+        ],
+        "Some programs switch to another user by themselves: we only read the setup.",
+        "If a container keeps root, a flaw in the app has more to work with."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9106, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If the app can work without root, give the container a user of its own. Its files may need a new owner first.",
+      "not_checked": null
+    },
+    {
+      "id": "25f52b5e8ef5fc01",
+      "rows": [
+        "listener:tcp/0.0.0.0/9102"
+      ],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-PRIV-02",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "item": "R-PRIV-02",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "shop\ninjected: yes\r\u2028\u2029next"
+          },
+          " is set to run as root."
+        ],
+        "Some programs switch to another user by themselves: we only read the setup.",
+        "If a container keeps root, a flaw in the app has more to work with."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9102, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If the app can work without root, give the container a user of its own. Its files may need a new owner first.",
+      "not_checked": null
+    },
+    {
+      "id": "16d913279510f585",
+      "rows": [
+        "listener:tcp/0.0.0.0/9103"
+      ],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-PRIV-02",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "item": "R-PRIV-02",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "sh\u200bop\u202eexe.pohs\u2066\ufeff"
+          },
+          " is set to run as root."
+        ],
+        "Some programs switch to another user by themselves: we only read the setup.",
+        "If a container keeps root, a flaw in the app has more to work with."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9103, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If the app can work without root, give the container a user of its own. Its files may need a new owner first.",
+      "not_checked": null
+    },
+    {
+      "id": "186bf091f908659e",
+      "rows": [
+        "listener:tcp/0.0.0.0/9107"
+      ],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-PRIV-02",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "item": "R-PRIV-02",
+      "says": [
+        {
+          "unsplit": "The container very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… is set to run as root."
+        },
+        "Some programs switch to another user by themselves: we only read the setup.",
+        "If a container keeps root, a flaw in the app has more to work with."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9107, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If the app can work without root, give the container a user of its own. Its files may need a new owner first.",
+      "not_checked": null
+    },
+    {
+      "id": "d1daa86a47267589",
+      "rows": [
+        "listener:tcp/0.0.0.0/9108"
+      ],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-PRIV-02",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "item": "R-PRIV-02",
+      "says": [
+        {
+          "unsplit": "The container very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… is set to run as root."
+        },
+        "Some programs switch to another user by themselves: we only read the setup.",
+        "If a container keeps root, a flaw in the app has more to work with."
+      ],
+      "why_here": "Open to anywhere as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9108, on every IPv4 address."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If the app can work without root, give the container a user of its own. Its files may need a new owner first.",
+      "not_checked": null
+    }
+  ],
+  "everything": [
+    {
+      "id": "7f22b3ea13d8ef53",
+      "rows": [],
+      "until": "We do not ask again, unless other accounts than before can read it, or it has another owner.",
+      "rule": "R-SECRET-01",
+      "kind": "secrets_in_wrong_place",
+      "decides": "crew",
+      "item": "R-SECRET-01/more",
+      "says": [
+        [
+          {
+            "name": "/srv/\"},{\"name\":\"x' onerror=alert(1) `${1}`/.env"
+          },
+          " can be read by every account on this server."
+        ],
+        "By its name it holds a secret.",
+        "We did not open it."
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "high",
+      "what_to_do": "If the others do not need to read it, let only its owner read it. A program that reads it as another account stops working then.",
+      "not_checked": null
+    },
+    {
+      "id": "9d00aea84bfacd95",
+      "rows": [],
+      "until": "We do not ask again, unless other accounts than before can read it, or it has another owner.",
+      "rule": "R-SECRET-01",
+      "kind": "secrets_in_wrong_place",
+      "decides": "crew",
+      "item": "R-SECRET-01/more",
+      "says": [
+        [
+          {
+            "name": "/srv/&lt;b&gt;&amp;&#39;/.env"
+          },
+          " can be read by every account on this server."
+        ],
+        "By its name it holds a secret.",
+        "We did not open it."
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "high",
+      "what_to_do": "If the others do not need to read it, let only its owner read it. A program that reads it as another account stops working then.",
+      "not_checked": null
+    },
+    {
+      "id": "d4afdf2b65345abd",
+      "rows": [],
+      "until": "We do not ask again, unless other accounts than before can read it, or it has another owner.",
+      "rule": "R-SECRET-01",
+      "kind": "secrets_in_wrong_place",
+      "decides": "crew",
+      "item": "R-SECRET-01/more",
+      "says": [
+        [
+          {
+            "name": "/srv/<!--<script>/.env"
+          },
+          " can be read by every account on this server."
+        ],
+        "By its name it holds a secret.",
+        "We did not open it."
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "high",
+      "what_to_do": "If the others do not need to read it, let only its owner read it. A program that reads it as another account stops working then.",
+      "not_checked": null
+    },
+    {
+      "id": "12625e55a7f17913",
+      "rows": [],
+      "until": "We do not ask again, unless other accounts than before can read it, or it has another owner.",
+      "rule": "R-SECRET-01",
+      "kind": "secrets_in_wrong_place",
+      "decides": "crew",
+      "item": "R-SECRET-01/more",
+      "says": [
+        [
+          {
+            "name": "/srv/</script><script>alert(1)</script>/.env"
+          },
+          " can be read by every account on this server."
+        ],
+        "By its name it holds a secret.",
+        "We did not open it."
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "high",
+      "what_to_do": "If the others do not need to read it, let only its owner read it. A program that reads it as another account stops working then.",
+      "not_checked": null
+    },
+    {
+      "id": "0bcfb4f6966e360b",
+      "rows": [],
+      "until": "We do not ask again, unless other accounts than before can read it, or it has another owner.",
+      "rule": "R-SECRET-01",
+      "kind": "secrets_in_wrong_place",
+      "decides": "crew",
+      "item": "R-SECRET-01/more",
+      "says": [
+        [
+          {
+            "name": "/srv/[click](javascript:alert(1)) **bold** `code`/.env"
+          },
+          " can be read by every account on this server."
+        ],
+        "By its name it holds a secret.",
+        "We did not open it."
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "high",
+      "what_to_do": "If the others do not need to read it, let only its owner read it. A program that reads it as another account stops working then.",
+      "not_checked": null
+    },
+    {
+      "id": "187dacfc2608fd66",
+      "rows": [],
+      "until": "We do not ask again, unless other accounts than before can read it, or it has another owner.",
+      "rule": "R-SECRET-01",
+      "kind": "secrets_in_wrong_place",
+      "decides": "crew",
+      "item": "R-SECRET-01/more",
+      "says": [
+        [
+          {
+            "name": "/srv/shop\ninjected: yes\r\u2028\u2029next/.env"
+          },
+          " can be read by every account on this server."
+        ],
+        "By its name it holds a secret.",
+        "We did not open it."
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "high",
+      "what_to_do": "If the others do not need to read it, let only its owner read it. A program that reads it as another account stops working then.",
+      "not_checked": null
+    },
+    {
+      "id": "dbd393d60f5a4aca",
+      "rows": [],
+      "until": "We do not ask again, unless other accounts than before can read it, or it has another owner.",
+      "rule": "R-SECRET-01",
+      "kind": "secrets_in_wrong_place",
+      "decides": "crew",
+      "item": "R-SECRET-01/more",
+      "says": [
+        [
+          {
+            "name": "/srv/sh\u200bop\u202eexe.pohs\u2066\ufeff/.env"
+          },
+          " can be read by every account on this server."
+        ],
+        "By its name it holds a secret.",
+        "We did not open it."
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "high",
+      "what_to_do": "If the others do not need to read it, let only its owner read it. A program that reads it as another account stops working then.",
+      "not_checked": null
+    },
+    {
+      "id": "ada3601c47ee08ec",
+      "rows": [],
+      "until": "We do not ask again, unless other accounts than before can read it, or it has another owner.",
+      "rule": "R-SECRET-01",
+      "kind": "secrets_in_wrong_place",
+      "decides": "crew",
+      "item": "R-SECRET-01/more",
+      "says": [
+        [
+          {
+            "name": "/srv/very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"
+          },
+          " can be read by every account on this server."
+        ],
+        "By its name it holds a secret.",
+        "We did not open it."
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "high",
+      "what_to_do": "If the others do not need to read it, let only its owner read it. A program that reads it as another account stops working then.",
+      "not_checked": null
+    },
+    {
+      "id": "602eaadabe9f6b85",
+      "rows": [],
+      "until": "We do not ask again, unless the apps in it reach 30.",
+      "rule": "R-REACH-05",
+      "kind": "too_much_reachable",
+      "decides": "crew",
+      "says": [
+        [
+          "The namespace ",
+          {
+            "name": "web"
+          },
+          " has no network policy."
+        ],
+        "Every other app in the cluster can try to talk to the apps in it."
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "low",
+      "what_to_do": "If not every app in the cluster should reach it, add a network policy that allows only what its apps need. What the policy forgets stops working.",
+      "not_checked": null
+    },
+    {
+      "id": "7371f509a73e1ec3",
+      "rows": [],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-QUIET-03",
+      "kind": "quiet_failure",
+      "decides": "you",
+      "item": "R-QUIET-03/more",
+      "says": [
+        [
+          "The service ",
+          {
+            "name": "\"},{\"name\":\"x' onerror=alert(1) `${1}`"
+          },
+          " has failed, and it stayed down."
+        ]
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "low",
+      "what_to_do": "If you need it, look at what it logged last. If nobody needs it, switch it off.",
+      "not_checked": null
+    },
+    {
+      "id": "dbee4a88cb5d7751",
+      "rows": [],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-QUIET-03",
+      "kind": "quiet_failure",
+      "decides": "you",
+      "item": "R-QUIET-03/more",
+      "says": [
+        [
+          "The service ",
+          {
+            "name": "&lt;b&gt;&amp;&#39;"
+          },
+          " has failed, and it stayed down."
+        ]
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "low",
+      "what_to_do": "If you need it, look at what it logged last. If nobody needs it, switch it off.",
+      "not_checked": null
+    },
+    {
+      "id": "348e38abda169098",
+      "rows": [],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-QUIET-03",
+      "kind": "quiet_failure",
+      "decides": "you",
+      "item": "R-QUIET-03/more",
+      "says": [
+        [
+          "The service ",
+          {
+            "name": "<!--<script>"
+          },
+          " has failed, and it stayed down."
+        ]
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "low",
+      "what_to_do": "If you need it, look at what it logged last. If nobody needs it, switch it off.",
+      "not_checked": null
+    },
+    {
+      "id": "ace86742adad22ee",
+      "rows": [],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-QUIET-03",
+      "kind": "quiet_failure",
+      "decides": "you",
+      "item": "R-QUIET-03/more",
+      "says": [
+        [
+          "The service ",
+          {
+            "name": "</script><script>alert(1)</script>"
+          },
+          " has failed, and it stayed down."
+        ]
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "low",
+      "what_to_do": "If you need it, look at what it logged last. If nobody needs it, switch it off.",
+      "not_checked": null
+    },
+    {
+      "id": "6b6fdda83112b3cf",
+      "rows": [],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-QUIET-03",
+      "kind": "quiet_failure",
+      "decides": "you",
+      "item": "R-QUIET-03/more",
+      "says": [
+        [
+          "The service ",
+          {
+            "name": "[click](javascript:alert(1)) **bold** `code`"
+          },
+          " has failed, and it stayed down."
+        ]
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "low",
+      "what_to_do": "If you need it, look at what it logged last. If nobody needs it, switch it off.",
+      "not_checked": null
+    },
+    {
+      "id": "0366daf9f23b0f7f",
+      "rows": [],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-QUIET-03",
+      "kind": "quiet_failure",
+      "decides": "you",
+      "item": "R-QUIET-03/more",
+      "says": [
+        [
+          "The service ",
+          {
+            "name": "shop\ninjected: yes\r\u2028\u2029next"
+          },
+          " has failed, and it stayed down."
+        ]
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "low",
+      "what_to_do": "If you need it, look at what it logged last. If nobody needs it, switch it off.",
+      "not_checked": null
+    },
+    {
+      "id": "c0b60a0984fd991c",
+      "rows": [],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-QUIET-03",
+      "kind": "quiet_failure",
+      "decides": "you",
+      "item": "R-QUIET-03/more",
+      "says": [
+        [
+          "The service ",
+          {
+            "name": "sh\u200bop\u202eexe.pohs\u2066\ufeff"
+          },
+          " has failed, and it stayed down."
+        ]
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "low",
+      "what_to_do": "If you need it, look at what it logged last. If nobody needs it, switch it off.",
+      "not_checked": null
+    },
+    {
+      "id": "85d2a156a80a535c",
+      "rows": [],
+      "until": "We do not ask again about this one, as long as it is there.",
+      "rule": "R-QUIET-03",
+      "kind": "quiet_failure",
+      "decides": "you",
+      "item": "R-QUIET-03/more",
+      "says": [
+        [
+          "The service ",
+          {
+            "name": "very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"
+          },
+          " has failed, and it stayed down."
+        ]
+      ],
+      "why_here": "It is no port, container or app, so from where it can be reached does not count here.",
+      "severity": "low",
+      "what_to_do": "If you need it, look at what it logged last. If nobody needs it, switch it off.",
+      "not_checked": null
+    }
+  ],
+  "changed_without_question": [],
+  "answers": [
+    "intended",
+    "not_true"
+  ],
+  "left_out": 0,
+  "tiles": [
+    {
+      "key": "open_questions",
+      "count": 45,
+      "leads_to": [
+        "2ce584189450c4ec",
+        "d49a39e110f47464",
+        "f892ff575db87187",
+        "3515c92d9b24a327",
+        "02049b8bf6914088",
+        "48cb999b69096a90",
+        "a4cce925c45905cb",
+        "08fc57b1e3de6432",
+        "ce6ba9e9ac12631a",
+        "5d8dac774d8dd70f",
+        "9c42c8ff74377d64",
+        "ba7b991cd4c89b52",
+        "9f3f127319814411",
+        "cf47147666d08e7e",
+        "474a71f73bfd7cab",
+        "1fa21ff48ae88da8",
+        "8790847da6fde851",
+        "44208b85b6e45bc0",
+        "596e699d6b69ee9d",
+        "45e66e789cd9ca89",
+        "7ea4d33607fec219",
+        "cec064ca5b097650",
+        "dbb905f2c9b106e6",
+        "6fa9ec43e85cabb7",
+        "bf76e0a9dc0cdb15",
+        "84b5d37bc17794ee",
+        "55f34fc19a99e593",
+        "78fdbfdb5ff57573",
+        "f6ff32e0fadee260",
+        "e8ebd37562e88d52",
+        "c553a913f4719366",
+        "a44c0b7c15f18c26",
+        "4369a1e65b3b0615",
+        "489143755a358d5f",
+        "41910fe2bce3c195",
+        "5a9660a695edb974",
+        "cbc0ce03e6b2e0e3",
+        "d432246f348ca03e",
+        "ee5f3c3b7d32eba1",
+        "aeaeb93aeff68e8b",
+        "a21825e4e4ec96fd",
+        "25f52b5e8ef5fc01",
+        "16d913279510f585",
+        "186bf091f908659e",
+        "d1daa86a47267589"
+      ],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "known_holes",
+      "count": 8,
+      "leads_to": [
+        "2ce584189450c4ec",
+        "d49a39e110f47464",
+        "f892ff575db87187",
+        "3515c92d9b24a327",
+        "02049b8bf6914088",
+        "48cb999b69096a90",
+        "a4cce925c45905cb",
+        "08fc57b1e3de6432"
+      ],
+      "not_checked": 0,
+      "could_not_see": "Senn does not look into the images of the cluster yet, so there may be more."
+    },
+    {
+      "key": "could_not_see",
+      "count": 0,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "answered",
+      "count": 0,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "since_last_visit",
+      "new": null,
+      "gone": null,
+      "without_question": null,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    }
+  ],
+  "reach": {
+    "groups": [
+      {
+        "key": "anywhere",
+        "titles": [
+          "From anywhere"
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "Not read: the firewall of this server, which Senn does not read yet, and one of your provider or router.",
+          "Not tried from outside."
+        ],
+        "rows": [
+          {
+            "id": "listener:tcp/0.0.0.0/7000",
+            "title": 0,
+            "what": "port 7000 (tcp)",
+            "port": {
+              "number": 7000,
+              "protocol": "tcp"
+            },
+            "address": "every IPv4 address",
+            "leads_to": [
+              "process:</script><script>alert(1)</script>"
+            ],
+            "rests_on": [
+              "It listens on every IPv4 address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/7001",
+            "title": 0,
+            "what": "port 7001 (tcp)",
+            "port": {
+              "number": 7001,
+              "protocol": "tcp"
+            },
+            "address": "every IPv4 address",
+            "leads_to": [
+              "process:<!--<script>"
+            ],
+            "rests_on": [
+              "It listens on every IPv4 address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/7002",
+            "title": 0,
+            "what": "port 7002 (tcp)",
+            "port": {
+              "number": 7002,
+              "protocol": "tcp"
+            },
+            "address": "every IPv4 address",
+            "leads_to": [
+              "process:shop\ninjected: yes\r\u2028\u2029next"
+            ],
+            "rests_on": [
+              "It listens on every IPv4 address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/7003",
+            "title": 0,
+            "what": "port 7003 (tcp)",
+            "port": {
+              "number": 7003,
+              "protocol": "tcp"
+            },
+            "address": "every IPv4 address",
+            "leads_to": [
+              "process:sh\u200bop\u202eexe.pohs\u2066\ufeff"
+            ],
+            "rests_on": [
+              "It listens on every IPv4 address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/7004",
+            "title": 0,
+            "what": "port 7004 (tcp)",
+            "port": {
+              "number": 7004,
+              "protocol": "tcp"
+            },
+            "address": "every IPv4 address",
+            "leads_to": [
+              "process:\"},{\"name\":\"x' onerror=alert(1) `${1}`"
+            ],
+            "rests_on": [
+              "It listens on every IPv4 address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/7005",
+            "title": 0,
+            "what": "port 7005 (tcp)",
+            "port": {
+              "number": 7005,
+              "protocol": "tcp"
+            },
+            "address": "every IPv4 address",
+            "leads_to": [
+              "process:&lt;b&gt;&amp;&#39;"
+            ],
+            "rests_on": [
+              "It listens on every IPv4 address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/7006",
+            "title": 0,
+            "what": "port 7006 (tcp)",
+            "port": {
+              "number": 7006,
+              "protocol": "tcp"
+            },
+            "address": "every IPv4 address",
+            "leads_to": [
+              "process:[click](javascript:alert(1)) **bold** `code`"
+            ],
+            "rests_on": [
+              "It listens on every IPv4 address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/7007",
+            "title": 0,
+            "what": "port 7007 (tcp)",
+            "port": {
+              "number": 7007,
+              "protocol": "tcp"
+            },
+            "address": "every IPv4 address",
+            "leads_to": [
+              "process:very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…225c4878-865aa03d-ff007c68-970b2313"
+            ],
+            "rests_on": [
+              "It listens on every IPv4 address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/9100",
+            "title": 0,
+            "what": "port 9100 (tcp)",
+            "port": {
+              "number": 9100,
+              "protocol": "tcp"
+            },
+            "address": "every IPv4 address",
+            "leads_to": [
+              "container:</script><script>alert(1)</script>"
+            ],
+            "rests_on": [
+              "Docker publishes it on every IPv4 address."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 2,
+              "high": 3
+            },
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/9101",
+            "title": 0,
+            "what": "port 9101 (tcp)",
+            "port": {
+              "number": 9101,
+              "protocol": "tcp"
+            },
+            "address": "every IPv4 address",
+            "leads_to": [
+              "container:<!--<script>"
+            ],
+            "rests_on": [
+              "Docker publishes it on every IPv4 address."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 2,
+              "high": 3
+            },
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/9102",
+            "title": 0,
+            "what": "port 9102 (tcp)",
+            "port": {
+              "number": 9102,
+              "protocol": "tcp"
+            },
+            "address": "every IPv4 address",
+            "leads_to": [
+              "container:shop\ninjected: yes\r\u2028\u2029next"
+            ],
+            "rests_on": [
+              "Docker publishes it on every IPv4 address."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 2,
+              "high": 3
+            },
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/9103",
+            "title": 0,
+            "what": "port 9103 (tcp)",
+            "port": {
+              "number": 9103,
+              "protocol": "tcp"
+            },
+            "address": "every IPv4 address",
+            "leads_to": [
+              "container:sh\u200bop\u202eexe.pohs\u2066\ufeff"
+            ],
+            "rests_on": [
+              "Docker publishes it on every IPv4 address."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 2,
+              "high": 3
+            },
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/9104",
+            "title": 0,
+            "what": "port 9104 (tcp)",
+            "port": {
+              "number": 9104,
+              "protocol": "tcp"
+            },
+            "address": "every IPv4 address",
+            "leads_to": [
+              "container:\"},{\"name\":\"x' onerror=alert(1) `${1}`"
+            ],
+            "rests_on": [
+              "Docker publishes it on every IPv4 address."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 2,
+              "high": 3
+            },
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/9105",
+            "title": 0,
+            "what": "port 9105 (tcp)",
+            "port": {
+              "number": 9105,
+              "protocol": "tcp"
+            },
+            "address": "every IPv4 address",
+            "leads_to": [
+              "container:&lt;b&gt;&amp;&#39;"
+            ],
+            "rests_on": [
+              "Docker publishes it on every IPv4 address."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 2,
+              "high": 3
+            },
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/9106",
+            "title": 0,
+            "what": "port 9106 (tcp)",
+            "port": {
+              "number": 9106,
+              "protocol": "tcp"
+            },
+            "address": "every IPv4 address",
+            "leads_to": [
+              "container:[click](javascript:alert(1)) **bold** `code`"
+            ],
+            "rests_on": [
+              "Docker publishes it on every IPv4 address."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 2,
+              "high": 3
+            },
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/9107",
+            "title": 0,
+            "what": "port 9107 (tcp)",
+            "port": {
+              "number": 9107,
+              "protocol": "tcp"
+            },
+            "address": "every IPv4 address",
+            "leads_to": [
+              "container:very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…225c4878-865aa03d-ff007c68-970b2313"
+            ],
+            "rests_on": [
+              "Docker publishes it on every IPv4 address."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 2,
+              "high": 3
+            },
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/9108",
+            "title": 0,
+            "what": "port 9108 (tcp)",
+            "port": {
+              "number": 9108,
+              "protocol": "tcp"
+            },
+            "address": "every IPv4 address",
+            "leads_to": [
+              "container:very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…a3317203-c7abea92-d9f55fc0-2853be96"
+            ],
+            "rests_on": [
+              "Docker publishes it on every IPv4 address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": [
+              "We did not look into the image of ",
+              {
+                "name": "very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"
+              },
+              "."
+            ]
+          }
+        ]
+      },
+      {
+        "key": "unknown",
+        "titles": [
+          "Not known"
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "We could not tell.",
+          "These may be open to anywhere."
+        ],
+        "rows": [
+          {
+            "id": "workload:web/Deployment/\"},{\"name\":\"x' onerror=alert(1) `${1}`",
+            "title": 0,
+            "what": "web/\"},{\"name\":\"x' onerror=alert(1) `${1}`",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "It uses the server's own network. We cannot tell which of the server's ports are its own."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:web/Deployment/&lt;b&gt;&amp;&#39;",
+            "title": 0,
+            "what": "web/&lt;b&gt;&amp;&#39;",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "It uses the server's own network. We cannot tell which of the server's ports are its own."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:web/Deployment/<!--<script>",
+            "title": 0,
+            "what": "web/<!--<script>",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "It uses the server's own network. We cannot tell which of the server's ports are its own."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:web/Deployment/</script><script>alert(1)</script>",
+            "title": 0,
+            "what": "web/</script><script>alert(1)</script>",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "It uses the server's own network. We cannot tell which of the server's ports are its own."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:web/Deployment/[click](javascript:alert(1)) **bold** `code`",
+            "title": 0,
+            "what": "web/[click](javascript:alert(1)) **bold** `code`",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "It uses the server's own network. We cannot tell which of the server's ports are its own."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:web/Deployment/shop\ninjected: yes\r\u2028\u2029next",
+            "title": 0,
+            "what": "web/shop\ninjected: yes\r\u2028\u2029next",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "It uses the server's own network. We cannot tell which of the server's ports are its own."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:web/Deployment/sh\u200bop\u202eexe.pohs\u2066\ufeff",
+            "title": 0,
+            "what": "web/sh\u200bop\u202eexe.pohs\u2066\ufeff",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "It uses the server's own network. We cannot tell which of the server's ports are its own."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:web/Deployment/twice",
+            "title": 0,
+            "what": "web/twice (Deployment)",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "It uses the server's own network. We cannot tell which of the server's ports are its own."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:web/Good\"},\"is fine</script><script>alert(2)</script>/twice",
+            "title": 0,
+            "what": "web/twice (Good\"},\"is fine</script><script>alert(2)</script>)",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "It uses the server's own network. We cannot tell which of the server's ports are its own."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:web/Deployment/very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…225c4878-865aa03d-ff007c68-970b2313",
+            "title": 0,
+            "what": "web/very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "It uses the server's own network. We cannot tell which of the server's ports are its own."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:web/StatefulSet/very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…225c4878-865aa03d-ff007c68-970b2313",
+            "title": 0,
+            "what": "web/very-long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "It uses the server's own network. We cannot tell which of the server's ports are its own."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          }
+        ]
+      },
+      {
+        "key": "private",
+        "titles": [
+          "From the private network"
+        ],
+        "could_not_see": null,
+        "not_read": [],
+        "rows": []
+      },
+      {
+        "key": "containers",
+        "titles": [
+          "Only from this server and its containers"
+        ],
+        "could_not_see": null,
+        "not_read": [],
+        "rows": []
+      },
+      {
+        "key": "server",
+        "titles": [
+          "Only from this server"
+        ],
+        "could_not_see": null,
+        "not_read": [],
+        "rows": []
+      }
+    ],
+    "below": [
+      "8 sites are in the web server's files, but nothing listens where they say, or another web server does. They are not in the lists."
+    ]
+  },
+  "could_not_see": [],
+  "seen_in_part": []
+}

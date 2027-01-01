@@ -1,0 +1,1 @@
+`second-visit.json`, `nearly-nothing-read.json` and `names-that-break-out.json` are what `senn view` prints for the made-up servers in `ViewFilesTests.cs`, and the page reads the same files. To make them anew: `UPDATE_GOLDEN=1 dotnet test tests/Checkup.Tests --filter FullyQualifiedName~ViewFilesTests`. The other two are written by hand.

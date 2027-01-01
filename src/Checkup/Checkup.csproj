@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <RootNamespace>Checkup</RootNamespace>
+        <AssemblyName>senn</AssemblyName>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <IsAotCompatible>true</IsAotCompatible>
+        <PublishAot>true</PublishAot>
+        <ServerPage>$(MSBuildThisFileDirectory)../../portal/built/own-server.html</ServerPage>
+    </PropertyGroup>
+    <ItemGroup>
+        <EmbeddedResource
+            Include="Notes/Wording.en.txt"
+            LogicalName="Wording.en.txt"
+            WithCulture="false"
+        />
+        <!-- The page that "senn view" prints with its flag "html". It is built in portal/, and this is the only copy of it. -->
+        <EmbeddedResource
+            Include="$(ServerPage)"
+            LogicalName="own-server.html"
+            WithCulture="false"
+        />
+        <InternalsVisibleTo Include="Checkup.Tests" />
+    </ItemGroup>
+    <Target Name="ThePageHasOnePlaceForTheData" BeforeTargets="PrepareForBuild">
+        <Error
+            Condition="!Exists('$(ServerPage)')"
+            Text="$(ServerPage) is missing. It is built in portal/ with: npm run build:own"
+        />
+        <PropertyGroup>
+            <PlaceForTheData>&lt;script type="application/json" id="files"&gt;&lt;/script&gt;</PlaceForTheData>
+            <PlacesInThePage>$([System.Text.RegularExpressions.Regex]::Matches($([System.IO.File]::ReadAllText('$(ServerPage)')), $(PlaceForTheData)).Count)</PlacesInThePage>
+        </PropertyGroup>
+        <Error
+            Condition="'$(PlacesInThePage)' != '1'"
+            Text="$(ServerPage) has to hold the place for the data once, and not $(PlacesInThePage) times: $(PlaceForTheData)"
+        />
+    </Target>
+</Project>

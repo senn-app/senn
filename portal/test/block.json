@@ -1,0 +1,137 @@
+[
+  {
+    "what": "signs that a browser or a reader of JavaScript could take for something else",
+    "data": "a<b>c&d\u2028e\u2029f",
+    "block": "\"a\\u003cb\\u003ec\\u0026d\\u2028e\\u2029f\""
+  },
+  {
+    "what": "the end of a script in a name",
+    "data": {"name":"</script><script>alert(1)</script>"},
+    "block": "{\"name\":\"\\u003c/script\\u003e\\u003cscript\\u003ealert(1)\\u003c/script\\u003e\"}"
+  },
+  {
+    "what": "the start of a comment",
+    "data": "<!-- <script>",
+    "block": "\"\\u003c!-- \\u003cscript\\u003e\""
+  },
+  {
+    "what": "the same signs in the name of a field",
+    "data": {"a<b>&":1},
+    "block": "{\"a\\u003cb\\u003e\\u0026\":1}"
+  },
+  {
+    "what": "signs that stay: plus, both quotes for a text, a slash",
+    "data": "+ \u0027 ` / = % # @",
+    "block": "\"+ ' ` / = % # @\""
+  },
+  {
+    "what": "a quote and a backslash, with a backslash before them",
+    "data": "\" \\ \\u003c \\\\",
+    "block": "\"\\\" \\\\ \\\\u003c \\\\\\\\\""
+  },
+  {
+    "what": "control signs with a short code",
+    "data": "\b\t\n\f\r",
+    "block": "\"\\b\\t\\n\\f\\r\""
+  },
+  {
+    "what": "control signs without one, in lower-case hex",
+    "data": "\u0000\u0001\u000b\u001b\u001f",
+    "block": "\"\\u0000\\u0001\\u000b\\u001b\\u001f\""
+  },
+  {
+    "what": "U+007F and U+0085, that are no control signs for every writer of JSON",
+    "data": "a\u007fb\u0085c",
+    "block": "\"a\\u007fb\\u0085c\""
+  },
+  {
+    "what": "U+00A0 and other blanks",
+    "data": "a\u00a0b\u202fc\u3000d",
+    "block": "\"a\\u00a0b\\u202fc\\u3000d\""
+  },
+  {
+    "what": "letters outside ASCII",
+    "data": "Z\u00fcrich \u00df \u017c\u00f3\u0142w \u041c\u043e\u0441\u043a\u0432\u0430 \u65e5\u672c \u0639",
+    "block": "\"Z\\u00fcrich \\u00df \\u017c\\u00f3\\u0142w \\u041c\\u043e\\u0441\\u043a\\u0432\\u0430 \\u65e5\\u672c \\u0639\""
+  },
+  {
+    "what": "a letter and a mark after it are not joined",
+    "data": "e\u0301 \u00e9",
+    "block": "\"e\\u0301 \\u00e9\""
+  },
+  {
+    "what": "an emoji, and one made of several",
+    "data": "\ud83d\ude00 \ud83d\udc69\u200d\ud83d\udcbb",
+    "block": "\"\\ud83d\\ude00 \\ud83d\\udc69\\u200d\\ud83d\\udcbb\""
+  },
+  {
+    "what": "signs that nobody sees",
+    "data": "a\u200bb\u202ec\ufeffd\u00ade",
+    "block": "\"a\\u200bb\\u202ec\\ufeffd\\u00ade\""
+  },
+  {
+    "what": "private-use signs, of both planes",
+    "data": "\ue000 \uf8ff \udb80\udc00",
+    "block": "\"\\ue000 \\uf8ff \\udb80\\udc00\""
+  },
+  {
+    "what": "signs that no letter will ever have",
+    "data": "\ufffe \uffff \ufffd",
+    "block": "\"\\ufffe \\uffff \\ufffd\""
+  },
+  {
+    "what": "the first half of a pair, alone",
+    "data": "a\ud83db",
+    "block": "\"a\\ud83db\""
+  },
+  {
+    "what": "the second half of a pair, alone",
+    "data": "a\ude00b",
+    "block": "\"a\\ude00b\""
+  },
+  {
+    "what": "two halves in the wrong order",
+    "data": "\ude00\ud83d",
+    "block": "\"\\ude00\\ud83d\""
+  },
+  {
+    "what": "a half before a whole pair",
+    "data": "\ud83d\ud83d\ude00",
+    "block": "\"\\ud83d\\ud83d\\ude00\""
+  },
+  {
+    "what": "numbers, true, false and null",
+    "data": [0,1,65535,2000000,true,false,null],
+    "block": "[0,1,65535,2000000,true,false,null]"
+  },
+  {
+    "what": "empty things",
+    "data": {"a":[],"b":{},"c":""},
+    "block": "{\"a\":[],\"b\":{},\"c\":\"\"}"
+  },
+  {
+    "what": "the fields keep their order, and no blank stands between them",
+    "data": {"b":1,"a":[{"name":"nc"}," listens."]},
+    "block": "{\"b\":1,\"a\":[{\"name\":\"nc\"},\" listens.\"]}"
+  },
+  {
+    "what": "a name with a letter outside ASCII",
+    "data": {"name":"b\u00fcro-nas"},
+    "block": "{\"name\":\"b\\u00fcro-nas\"}"
+  },
+  {
+    "what": "a name with a sign of two halves, and each half is a code",
+    "data": {"name":"backup-\ud83d\udcbe"},
+    "block": "{\"name\":\"backup-\\ud83d\\udcbe\"}"
+  },
+  {
+    "what": "a name with half a pair",
+    "data": {"name":"half-\ud83d-pair"},
+    "block": "{\"name\":\"half-\\ud83d-pair\"}"
+  },
+  {
+    "what": "a name with U+007F, the first sign that becomes a code",
+    "data": {"name":"a~\u007fb"},
+    "block": "{\"name\":\"a~\\u007fb\"}"
+  }
+]

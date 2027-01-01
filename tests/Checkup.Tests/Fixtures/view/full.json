@@ -1,0 +1,508 @@
+{
+  "format": "senn.view/v0-draft",
+  "server": "testhost",
+  "visit": {
+    "at": "2030-03-05T17:00:00Z",
+    "sentence": "We looked at 6 areas of this server. We only looked.",
+    "partly": "We could look into every area, but into some only in part: 1. What is missing is listed below.",
+    "compared_with": {
+      "kind": "visit",
+      "at": "2030-03-04T17:00:00Z"
+    }
+  },
+  "answers": [
+    "intended",
+    "not_true"
+  ],
+  "questions": [
+    {
+      "id": "8b17492e006d7944",
+      "item": null,
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "says": [
+        [
+          {
+            "name": "nc"
+          },
+          " listens on port 9100 (tcp) on every network of this server."
+        ],
+        "We cannot see whether a firewall or a login stops strangers."
+      ],
+      "why_here": "It can be reached from anywhere, as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every address."
+        ],
+        "not_read": [
+          "The firewall of this server.",
+          "A firewall of your provider or router.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, let the program listen on 127.0.0.1 only.",
+      "rows": [
+        "listener:tcp/0.0.0.0/9100"
+      ],
+      "not_checked": null,
+      "since": null,
+      "covers": null,
+      "until": "We do not ask again, unless another program listens there.",
+      "earlier_answer": {
+        "says": "intended",
+        "why": "the monitoring server asks this port",
+        "at": "2030-03-04T09:00:00Z",
+        "changed": [
+          "It has changed since, so we ask again. Then: ",
+          {
+            "name": "node_exporter"
+          },
+          ". Now: ",
+          {
+            "name": "nc"
+          },
+          "."
+        ],
+        "then": "process:node_exporter"
+      },
+      "later": {
+        "at": "2030-03-05T18:00:00Z",
+        "answer": {
+          "says": "intended",
+          "why": null,
+          "at": "2030-03-05T18:00:00Z"
+        }
+      }
+    },
+    {
+      "id": "1111111111111111",
+      "item": "r1",
+      "rule": "R-PRIV-02",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "says": [
+        [
+          "Container ",
+          {
+            "name": "a"
+          },
+          " is set to run as root."
+        ]
+      ],
+      "severity": "medium",
+      "not_checked": null
+    },
+    {
+      "id": "2222222222222222",
+      "item": "r1",
+      "rule": "R-PRIV-02",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "says": [
+        {
+          "unsplit": "Container b is set to run as root."
+        }
+      ],
+      "severity": "medium",
+      "not_checked": null
+    }
+  ],
+  "everything": [
+    {
+      "id": "4244549e53e72404",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "says": [
+        [
+          "The image of ",
+          {
+            "name": "shop"
+          },
+          " (",
+          {
+            "name": "shop:2"
+          },
+          ") has known holes with a fix: 13 critical, 118 high."
+        ]
+      ],
+      "severity": "high",
+      "not_checked": [
+        "We could not look into the image of ",
+        {
+          "name": "shop"
+        },
+        "."
+      ],
+      "since": "new",
+      "rows": [],
+      "each": [
+        {
+          "id": "4244549e53e72404",
+          "name": "shop",
+          "rows": [
+            "listener:tcp/0.0.0.0/443"
+          ],
+          "answer": {
+            "says": "intended",
+            "why": "the monitoring server asks this port",
+            "at": "2030-03-04T09:00:00Z"
+          },
+          "later": {
+            "at": "2030-03-05T18:00:00Z",
+            "answer": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "3333333333333333",
+      "rule": "R-EXP-01",
+      "kind": "silent_expiry",
+      "decides": "crew",
+      "says": [
+        "A certificate ends in 2 days."
+      ],
+      "severity": "critical",
+      "not_checked": null
+    },
+    {
+      "id": "4444444444444444",
+      "rule": "R-BLIND-01",
+      "kind": "could_not_see",
+      "decides": "you",
+      "says": [
+        "We could not look."
+      ],
+      "severity": "informational",
+      "not_checked": null
+    }
+  ],
+  "changed_without_question": [
+    {
+      "says": [
+        "New: site ",
+        {
+          "name": "shop.example.org"
+        },
+        ". It can be reached from anywhere, as far as we can see."
+      ],
+      "rows": [
+        "site:shop.example.org"
+      ]
+    }
+  ],
+  "left_out": 0,
+  "tiles": [
+    {
+      "key": "open_questions",
+      "count": 3,
+      "leads_to": [
+        "8b17492e006d7944",
+        "1111111111111111",
+        "2222222222222222"
+      ],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "known_holes",
+      "count": 1,
+      "leads_to": [
+        "4244549e53e72404"
+      ],
+      "not_checked": 1,
+      "could_not_see": "We could not look into every image."
+    },
+    {
+      "key": "could_not_see",
+      "count": 2,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "answered",
+      "count": 1,
+      "leads_to": [
+        "4244549e53e72404"
+      ],
+      "not_checked": 1,
+      "could_not_see": null
+    },
+    {
+      "key": "since_last_visit",
+      "new": 1,
+      "gone": 0,
+      "without_question": 1,
+      "leads_to": [
+        "4244549e53e72404"
+      ],
+      "not_checked": 1,
+      "could_not_see": null
+    }
+  ],
+  "reach": {
+    "groups": [
+      {
+        "key": "anywhere",
+        "titles": [
+          "From anywhere"
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "The firewall of this server.",
+          "A firewall of your provider or router.",
+          "Not tried from outside."
+        ],
+        "rows": [
+          {
+            "id": "site:shop.example.org",
+            "title": 0,
+            "what": "shop.example.org",
+            "port": null,
+            "address": null,
+            "leads_to": [
+              "socket:/run/shop.sock",
+              "site:api.example.org",
+              "service:shop/api"
+            ],
+            "rests_on": [
+              "The cluster serves it."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/443",
+            "title": 0,
+            "what": "port 443 (tcp)",
+            "port": {
+              "number": 443,
+              "protocol": "tcp"
+            },
+            "address": "every address",
+            "leads_to": [
+              "container:shop"
+            ],
+            "rests_on": [],
+            "not_read": [],
+            "known_holes": {
+              "critical": 13,
+              "high": 118
+            },
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/9100",
+            "title": 0,
+            "what": "port 9100 (tcp)",
+            "port": {
+              "number": 9100,
+              "protocol": "tcp"
+            },
+            "address": "every address",
+            "leads_to": [
+              "process:nc"
+            ],
+            "rests_on": [
+              "It listens on every address."
+            ],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null,
+            "answer": {
+              "says": "intended",
+              "why": "the monitoring server asks this port",
+              "at": "2030-03-04T09:00:00Z",
+              "covers": "the port",
+              "until": "We do not ask again."
+            }
+          }
+        ]
+      },
+      {
+        "key": "unknown",
+        "titles": [
+          "Not known"
+        ],
+        "could_not_see": "We could not read Docker, so containers may be missing here.",
+        "not_read": [],
+        "rows": [
+          {
+            "id": "container:cache",
+            "title": 0,
+            "what": "cache",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": [
+              "We could not look into the image of ",
+              {
+                "name": "cache"
+              },
+              "."
+            ]
+          }
+        ]
+      },
+      {
+        "key": "private",
+        "titles": [
+          "From the private network"
+        ],
+        "could_not_see": null,
+        "not_read": [],
+        "rows": [
+          {
+            "id": "listener:sctp/10.0.0.1/5000",
+            "title": 0,
+            "what": "port 5000 (sctp)",
+            "port": {
+              "number": 5000,
+              "protocol": "sctp"
+            },
+            "address": null,
+            "leads_to": [],
+            "rests_on": [],
+            "not_read": [
+              "What holds this port."
+            ],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          }
+        ]
+      },
+      {
+        "key": "containers",
+        "titles": [
+          [
+            "Only from this server and its containers, unless ",
+            {
+              "name": "Caddy"
+            },
+            " or ",
+            {
+              "name": "Traefik"
+            },
+            " passes it on"
+          ],
+          [
+            "Only from this server and its containers, unless ",
+            {
+              "name": "Traefik"
+            },
+            " passes it on"
+          ],
+          [
+            "Only from this server and its containers, unless ",
+            {
+              "name": "Caddy"
+            },
+            " passes it on"
+          ],
+          "Only from this server and its containers"
+        ],
+        "could_not_see": null,
+        "not_read": [],
+        "rows": [
+          {
+            "id": "container:shop",
+            "title": 0,
+            "what": "shop",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "container:   ",
+            "title": 1,
+            "what": "   ",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "container:queue",
+            "title": 2,
+            "what": "queue",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          },
+          {
+            "id": "workload:default/deployment/web",
+            "title": 3,
+            "what": "web",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          }
+        ]
+      },
+      {
+        "key": "server",
+        "titles": [
+          "Only from this server"
+        ],
+        "could_not_see": null,
+        "not_read": [],
+        "rows": [
+          {
+            "id": "listener:udp/127.0.0.53/53",
+            "title": 0,
+            "what": "port 53 (udp)",
+            "port": {
+              "number": 53,
+              "protocol": "udp"
+            },
+            "address": "127.0.0.53",
+            "leads_to": [],
+            "rests_on": [],
+            "not_read": [],
+            "known_holes": null,
+            "known_holes_not_checked": null
+          }
+        ]
+      }
+    ],
+    "below": [
+      "We read this from inside the server."
+    ]
+  },
+  "could_not_see": [
+    "Docker: we could not read it."
+  ],
+  "seen_in_part": [
+    [
+      "Certificates: we asked ",
+      {
+        "name": "100.64.0.7:8443"
+      },
+      " and got none."
+    ]
+  ]
+}

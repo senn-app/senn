@@ -1,0 +1,1 @@
+{"_schema_version": "v1", "data": {"attributes": {"apt_periodic_job_enabled": true, "unattended_upgrades_disabled_reason": null, "unattended_upgrades_last_run": "2030-03-05T06:00:00.123456+00:00", "unattended_upgrades_running": true}, "type": "UnattendedUpgradesStatus"}, "errors": [], "result": "success"}

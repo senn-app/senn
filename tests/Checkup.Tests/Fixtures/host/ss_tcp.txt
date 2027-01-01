@@ -1,0 +1,6 @@
+LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=812,fd=3),("systemd",pid=1,fd=99))
+LISTEN 0      244        127.0.0.1:5432       0.0.0.0:*
+LISTEN 0      511             [::]:443           [::]:*    users:(("nginx",pid=901,fd=7))
+LISTEN 0      4096 100.64.0.7%wg0:8443       0.0.0.0:*
+LISTEN 0      4096               *:9100             *:*    users:(("node_exporter",pid=77,fd=3))
+LISTEN 0      4096      172.17.0.1:53         0.0.0.0:*

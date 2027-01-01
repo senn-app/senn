@@ -1,0 +1,1 @@
+{"items":[{"metadata":{"namespace":"shop","name":"web"},"spec":{"tls":[{"secretName":"tls"}],"rules":[{"host":"shop.example.org","http":{"paths":[{"path":"/","backend":{"service":{"name":"web","port":{"number":80}}}}]}}]}}]}

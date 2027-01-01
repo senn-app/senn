@@ -1,0 +1,199 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "kustomize.toolkit.fluxcd.io/v1",
+      "kind": "Kustomization",
+      "metadata": {
+        "creationTimestamp": "2030-02-01T08:00:00Z",
+        "finalizers": [
+          "finalizers.fluxcd.io"
+        ],
+        "generation": 3,
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "flux-system",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "name": "shop",
+        "namespace": "flux-system",
+        "resourceVersion": "100001",
+        "uid": "00000000-0000-4000-8000-000000000001"
+      },
+      "spec": {
+        "decryption": {
+          "provider": "sops",
+          "secretRef": {
+            "name": "shop-key"
+          }
+        },
+        "dependsOn": [
+          {
+            "name": "base"
+          }
+        ],
+        "force": false,
+        "interval": "10m",
+        "path": "./",
+        "prune": true,
+        "retryInterval": "1m",
+        "serviceAccountName": "shop-deployer",
+        "sourceRef": {
+          "kind": "OCIRepository",
+          "name": "shop"
+        },
+        "targetNamespace": "shop",
+        "timeout": "5m",
+        "wait": true
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2030-03-05T11:00:00Z",
+            "message": "Running health checks for revision live@sha256:48168fa99cb7e014e77dbf4af79fc5b2a50caac8e820883ea7326f88bc713ac9 with a timeout of 5m0s",
+            "observedGeneration": 3,
+            "reason": "Progressing",
+            "status": "True",
+            "type": "Reconciling"
+          },
+          {
+            "lastTransitionTime": "2030-03-05T11:00:00Z",
+            "message": "Reconciliation in progress",
+            "observedGeneration": 3,
+            "reason": "Progressing",
+            "status": "Unknown",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2030-03-05T11:00:00Z",
+            "message": "Running health checks for revision live@sha256:48168fa99cb7e014e77dbf4af79fc5b2a50caac8e820883ea7326f88bc713ac9 with a timeout of 5m0s",
+            "observedGeneration": 3,
+            "reason": "Progressing",
+            "status": "Unknown",
+            "type": "Healthy"
+          }
+        ],
+        "history": [
+          {
+            "digest": "sha256:8d9001d32c6a703d95921a77115050f33dd823d3f1730bd35215dcbecad6dc20",
+            "firstReconciled": "2030-03-01T09:00:00Z",
+            "lastReconciled": "2030-03-05T10:50:21Z",
+            "lastReconciledDuration": "412.5ms",
+            "lastReconciledStatus": "ReconciliationSucceeded",
+            "metadata": {
+              "originRevision": "main@sha1:276faa477bd75d089935ce938ffed9ba35238b74",
+              "revision": "live@sha256:48168fa99cb7e014e77dbf4af79fc5b2a50caac8e820883ea7326f88bc713ac9"
+            },
+            "totalReconciliations": 400
+          }
+        ],
+        "inventory": {
+          "entries": [
+            {
+              "id": "shop_web_apps_Deployment",
+              "v": "v1"
+            }
+          ]
+        },
+        "lastAppliedOriginRevision": "main@sha1:276faa477bd75d089935ce938ffed9ba35238b74",
+        "lastAppliedRevision": "live@sha256:48168fa99cb7e014e77dbf4af79fc5b2a50caac8e820883ea7326f88bc713ac9",
+        "lastAttemptedRevision": "live@sha256:48168fa99cb7e014e77dbf4af79fc5b2a50caac8e820883ea7326f88bc713ac9",
+        "observedGeneration": 3
+      }
+    },
+    {
+      "apiVersion": "kustomize.toolkit.fluxcd.io/v1",
+      "kind": "Kustomization",
+      "metadata": {
+        "creationTimestamp": "2030-02-01T08:00:00Z",
+        "finalizers": [
+          "finalizers.fluxcd.io"
+        ],
+        "generation": 3,
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "flux-system",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "name": "infra",
+        "namespace": "flux-system",
+        "resourceVersion": "100002",
+        "uid": "00000000-0000-4000-8000-000000000002"
+      },
+      "spec": {
+        "decryption": {
+          "provider": "sops",
+          "secretRef": {
+            "name": "infra-key"
+          }
+        },
+        "dependsOn": [
+          {
+            "name": "base"
+          }
+        ],
+        "force": false,
+        "interval": "10m",
+        "path": "./",
+        "prune": true,
+        "retryInterval": "1m",
+        "serviceAccountName": "infra-deployer",
+        "sourceRef": {
+          "kind": "OCIRepository",
+          "name": "infra"
+        },
+        "targetNamespace": "infra",
+        "timeout": "5m",
+        "wait": true
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2030-03-05T10:55:09Z",
+            "message": "Applied revision: live@sha256:48168fa99cb7e014e77dbf4af79fc5b2a50caac8e820883ea7326f88bc713ac9",
+            "observedGeneration": 3,
+            "reason": "ReconciliationSucceeded",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2030-03-05T10:55:09Z",
+            "message": "Health check passed in 191.5ms",
+            "observedGeneration": 3,
+            "reason": "Succeeded",
+            "status": "True",
+            "type": "Healthy"
+          }
+        ],
+        "history": [
+          {
+            "digest": "sha256:eb0de251ac21fb6753f04bc96527b0ff0686b585de75f924aedd7ba90502d6b4",
+            "firstReconciled": "2030-03-01T09:00:00Z",
+            "lastReconciled": "2030-03-05T10:55:09Z",
+            "lastReconciledDuration": "412.5ms",
+            "lastReconciledStatus": "ReconciliationSucceeded",
+            "metadata": {
+              "originRevision": "main@sha1:276faa477bd75d089935ce938ffed9ba35238b74",
+              "revision": "live@sha256:48168fa99cb7e014e77dbf4af79fc5b2a50caac8e820883ea7326f88bc713ac9"
+            },
+            "totalReconciliations": 401
+          }
+        ],
+        "inventory": {
+          "entries": [
+            {
+              "id": "infra_web_apps_Deployment",
+              "v": "v1"
+            }
+          ]
+        },
+        "lastAppliedOriginRevision": "main@sha1:276faa477bd75d089935ce938ffed9ba35238b74",
+        "lastAppliedRevision": "live@sha256:48168fa99cb7e014e77dbf4af79fc5b2a50caac8e820883ea7326f88bc713ac9",
+        "lastAttemptedRevision": "live@sha256:48168fa99cb7e014e77dbf4af79fc5b2a50caac8e820883ea7326f88bc713ac9",
+        "observedGeneration": 3
+      }
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}
