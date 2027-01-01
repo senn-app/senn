@@ -676,7 +676,7 @@ public class ScanRunnerTests
         List<int> Lowered(int id, string of, params byte[]?[] looks)
         {
             var (lowered, left) = (new List<int>(), new Queue<byte[]?>(looks));
-            Runner.GiveWay(id, of, _ => left.Count > 1 ? left.Dequeue() : left.Peek(), lowered.Add, _ => []);
+            Runner.GiveWay(id, of, _ => left.Count > 1 ? left.Dequeue() : left.Peek(), lowered.Add, _ => [], _ => true);
             return lowered;
         }
         Assert.Equal([4242], Lowered(4242, call, Env("SENN_CALL=" + call)));
@@ -705,6 +705,191 @@ public class ScanRunnerTests
 
     private static byte[] MarkOf(string call) => Encoding.UTF8.GetBytes($"HOME=/\0SENN_CALL={call}\0");
 
+    /// <summary>What a program shows before it is in place: first the environment of whoever started it, then none.</summary>
+    [Theory]
+    [InlineData(1, 0)]
+    [InlineData(5, 0)]
+    [InlineData(3, 2)]
+    public void TheEnvironmentOfTheStarterIsNoAnswerYet(int ofTheStarter, int none)
+    {
+        const string call = "judge-0011223344556677";
+        var lowered = new List<int>();
+        var looks = 0;
+        byte[] Shows(int id) =>
+            ++looks <= ofTheStarter ? Encoding.UTF8.GetBytes("HOME=/root\0PATH=/usr/bin\0")
+            : looks <= ofTheStarter + none ? []
+            : MarkOf(call);
+        Runner.GiveWay(4242, call, Shows, lowered.Add, _ => [lowered.Count == 0 ? 0 : 10], _ => true);
+        Assert.Equal([4242], lowered);
+        Assert.Equal(ofTheStarter + none + 1, looks);
+    }
+
+    /// <summary>A wrapper script with nice, for example. For root the call would give it a better priority again.</summary>
+    [Theory]
+    [InlineData(1)]
+    [InlineData(4)]
+    public void AProgramThatLowersItselfBeforeItsMarkShowsIsLeftAlone(int without)
+    {
+        const string call = "judge-0011223344556677";
+        var lowered = new List<int>();
+        var looks = 0;
+        // It lowers itself after our last look without the mark. So only what we read after that look is true.
+        byte[] Shows(int id) => ++looks <= without ? [] : MarkOf(call);
+        Runner.GiveWay(4242, call, Shows, lowered.Add, _ => [looks < without ? 0 : 15], _ => true);
+        Assert.Empty(lowered);
+        Assert.Equal(without, looks);
+    }
+
+    [Fact]
+    public void RightBeforeEachCallWeReadThePrioritiesAndThenLookAtTheMark()
+    {
+        const string call = "judge-0011223344556677";
+        var (steps, looks, calls) = (new List<string>(), 0, 0);
+        Runner.GiveWay(
+            4242,
+            call,
+            _ =>
+            {
+                steps.Add("look");
+                return ++looks <= 2 ? [] : MarkOf(call);
+            },
+            _ =>
+            {
+                steps.Add("call");
+                calls++;
+            },
+            _ =>
+            {
+                steps.Add("read");
+                return [calls < 2 ? 0 : 10];
+            },
+            _ =>
+            {
+                steps.Add("wait");
+                return true;
+            }
+        );
+        Assert.Equal("read look wait read look wait read look call read look call read", string.Join(' ', steps));
+    }
+
+    [Fact]
+    public void AStrangerIsNeverAskedAndWeStopLooking()
+    {
+        var lowered = new List<int>();
+        var looks = 0;
+        byte[] Shows(int id)
+        {
+            looks++;
+            return MarkOf("judge-7766554433221100");
+        }
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        Runner.GiveWay(4242, "judge-0011223344556677", Shows, lowered.Add, _ => [0], _ => true);
+        Assert.Empty(lowered);
+        Assert.True(looks > 1);
+        Assert.InRange(clock.ElapsedMilliseconds, 100, 10_000); // room for a busy server, on both sides
+    }
+
+    [Fact]
+    public void WeDoNotWaitForAProgramThatHasEnded()
+    {
+        var lowered = new List<int>();
+        var (looks, asked) = (0, 0);
+        byte[] Shows(int id)
+        {
+            looks++;
+            return [];
+        }
+        Runner.GiveWay(4242, "judge-0011223344556677", Shows, lowered.Add, _ => [0], _ => ++asked < 3);
+        Assert.Empty(lowered);
+        Assert.Equal((3, 3), (looks, asked));
+    }
+
+    /// <summary>A real one that gets its mark late. It goes on only after we have seen it without.</summary>
+    [Fact]
+    public async Task AProgramThatGetsItsMarkLateGivesWayToo()
+    {
+        const string call = "judge-0011223344556677";
+        var start = new System.Diagnostics.ProcessStartInfo(
+            "/bin/sh",
+            ["-c", $"read go; exec env SENN_CALL={call} sleep 9.01371123"]
+        )
+        {
+            RedirectStandardInput = true,
+            StartDetached = true,
+        };
+        using var program = System.Diagnostics.Process.Start(start)!;
+        byte[]? first = null;
+        byte[]? Shows(int id)
+        {
+            var shown = Strays.EnvironmentOf(id);
+            if (first is null)
+            {
+                first = shown ?? [];
+                program.StandardInput.WriteLine("go");
+                program.StandardInput.Flush();
+                return shown;
+            }
+
+            // Three programs start one after the other here. On a busy server that can take longer than we wait for one.
+            for (var i = 0; i < 1000 && (shown is null || !Strays.IsOurs(id, shown, call)); i++)
+            {
+                Thread.Sleep(10);
+                shown = Strays.EnvironmentOf(id);
+            }
+
+            return shown;
+        }
+        Runner.GiveWay(
+            program.Id,
+            call,
+            Shows,
+            group => Libc.setpriority(1, (uint)group, 10),
+            Runner.ThreadsOf,
+            Runner.IsThere
+        );
+        var nice = NiceOf($"/proc/{program.Id}/stat");
+        program.Kill();
+        await program.WaitForExitAsync(Ct);
+        Assert.False(Strays.IsOurs(program.Id, first!, call));
+        Assert.Equal(Math.Max(NiceOf("/proc/self/stat"), 10), nice);
+    }
+
+    [Fact]
+    public async Task OneThatHasEndedIsNotThere()
+    {
+        // The shell becomes a program that never asks how its child ended. The child waits for our word, or the shell could
+        // still be there when it ends, and would ask.
+        var start = new System.Diagnostics.ProcessStartInfo(
+            "/bin/sh",
+            ["-c", "exec 3<&0; (read go <&3) & echo $!; exec sleep 9.01371124 3<&-"]
+        )
+        {
+            RedirectStandardInput = true,
+            RedirectStandardOutput = true,
+        };
+        using var program = System.Diagnostics.Process.Start(start)!;
+        var child = int.Parse((await program.StandardOutput.ReadLineAsync(Ct))!);
+        for (var i = 0; i < 500 && !File.ReadAllText($"/proc/{program.Id}/stat").Contains("(sleep)"); i++)
+        {
+            await Task.Delay(10, Ct);
+        }
+
+        Assert.True(Runner.IsThere(child));
+        await program.StandardInput.WriteLineAsync("go");
+        await program.StandardInput.FlushAsync(Ct);
+        for (var i = 0; i < 500 && Runner.IsThere(child); i++)
+        {
+            await Task.Delay(10, Ct);
+        }
+
+        var (ended, runs, stat) = (Runner.IsThere(child), Runner.IsThere(program.Id), $"/proc/{child}/stat");
+        var stillListed = File.Exists(stat);
+        program.Kill();
+        await program.WaitForExitAsync(Ct);
+        Assert.Equal((false, true, true), (ended, runs, stillListed));
+        Assert.False(Runner.IsThere(program.Id));
+    }
+
     [Fact]
     public void GiveWayAsksAgainWhenAThreadStillGivesWayTooLittle()
     {
@@ -721,7 +906,8 @@ public class ScanRunnerTests
                 return MarkOf(call);
             },
             lowered.Add,
-            Threads
+            Threads,
+            _ => true
         );
         Assert.Equal([4242, 4242], lowered);
         Assert.Equal((3, 2), (looks, marks));
@@ -746,7 +932,8 @@ public class ScanRunnerTests
                 return MarkOf(call);
             },
             lowered.Add,
-            Threads
+            Threads,
+            _ => true
         );
         Assert.Equal([4242], lowered);
         Assert.Equal((2, 1), (looks, marks));
@@ -772,7 +959,8 @@ public class ScanRunnerTests
                 return MarkOf(call);
             },
             lowered.Add,
-            Threads
+            Threads,
+            _ => true
         );
         Assert.Equal(Enumerable.Repeat(4242, Runner.GiveWayRounds), lowered);
         Assert.Equal((Runner.GiveWayRounds, Runner.GiveWayRounds), (looks, marks));
@@ -798,7 +986,8 @@ public class ScanRunnerTests
                 return marks == 1 ? MarkOf(call) : null;
             },
             lowered.Add,
-            Threads
+            Threads,
+            _ => true
         );
         Assert.Equal([4242], lowered);
         Assert.Equal((2, 2), (looks, marks));
@@ -814,7 +1003,7 @@ public class ScanRunnerTests
             ++looks == 1 ? [5]
             : looks == 2 ? [7]
             : [10];
-        Runner.GiveWay(4242, call, _ => MarkOf(call), lowered.Add, Threads);
+        Runner.GiveWay(4242, call, _ => MarkOf(call), lowered.Add, Threads, _ => true);
         Assert.Equal([4242, 4242], lowered);
         Assert.Equal(3, looks);
     }
@@ -831,7 +1020,7 @@ public class ScanRunnerTests
     {
         const string call = "judge-0011223344556677";
         var lowered = new List<int>();
-        Runner.GiveWay(4242, call, _ => MarkOf(call), lowered.Add, _ => lowered.Count == 0 ? threads : [10]);
+        Runner.GiveWay(4242, call, _ => MarkOf(call), lowered.Add, _ => lowered.Count == 0 ? threads : [10], _ => true);
         Assert.Equal(calls, lowered.Count);
     }
 
