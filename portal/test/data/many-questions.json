@@ -1,0 +1,1153 @@
+{
+  "format": "senn.view/v0-draft",
+  "server": "workshop",
+  "visit": {
+    "at": "2030-03-05T17:00:00Z",
+    "sentence": "We looked at 8 areas of this server. We only looked.",
+    "partly": null,
+    "compared_with": null
+  },
+  "answers": [
+    "intended",
+    "not_true"
+  ],
+  "left_out": 0,
+  "questions": [
+    {
+      "id": "0000000000000100",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "docker-ports",
+      "says": [
+        [
+          "Docker publishes port 5432 of ",
+          {
+            "name": "shop-db"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "high",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every address.",
+          "Docker publishes it."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, stop Docker from publishing this port.",
+      "not_checked": null,
+      "rows": [
+        "listener:tcp/0.0.0.0/5432"
+      ]
+    },
+    {
+      "id": "0000000000000101",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "docker-ports",
+      "says": [
+        [
+          "Docker publishes port 3000 of ",
+          {
+            "name": "shop-web"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every address.",
+          "Docker publishes it."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, stop Docker from publishing this port.",
+      "not_checked": null,
+      "rows": [
+        "listener:tcp/0.0.0.0/3000"
+      ]
+    },
+    {
+      "id": "0000000000000102",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "docker-ports",
+      "says": [
+        [
+          "Docker publishes port 3001 of ",
+          {
+            "name": "charts"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every address.",
+          "Docker publishes it."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, stop Docker from publishing this port.",
+      "not_checked": null,
+      "rows": [
+        "listener:tcp/0.0.0.0/3001"
+      ]
+    },
+    {
+      "id": "0000000000000103",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "docker-ports",
+      "says": [
+        [
+          "Docker publishes port 6001 of ",
+          {
+            "name": "deploy"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every address.",
+          "Docker publishes it."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, stop Docker from publishing this port.",
+      "not_checked": null,
+      "rows": [
+        "listener:tcp/0.0.0.0/6001"
+      ]
+    },
+    {
+      "id": "0000000000000104",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "docker-ports",
+      "says": [
+        [
+          "Docker publishes port 6002 of ",
+          {
+            "name": "deploy"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every address.",
+          "Docker publishes it."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, stop Docker from publishing this port.",
+      "not_checked": null,
+      "rows": [
+        "listener:tcp/0.0.0.0/6002"
+      ]
+    },
+    {
+      "id": "0000000000000105",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "docker-ports",
+      "says": [
+        [
+          "Docker publishes port 8000 of ",
+          {
+            "name": "deploy"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every address.",
+          "Docker publishes it."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, stop Docker from publishing this port.",
+      "not_checked": null,
+      "rows": [
+        "listener:tcp/0.0.0.0/8000"
+      ]
+    },
+    {
+      "id": "0000000000000106",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "docker-ports",
+      "says": [
+        [
+          "Docker publishes port 8080 of ",
+          {
+            "name": "front"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every address.",
+          "Docker publishes it."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, stop Docker from publishing this port.",
+      "not_checked": null,
+      "rows": [
+        "listener:tcp/0.0.0.0/8080"
+      ]
+    },
+    {
+      "id": "0000000000000107",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "docker-ports",
+      "says": [
+        [
+          "Docker publishes port 8088 of ",
+          {
+            "name": "admin"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every address.",
+          "Docker publishes it."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, stop Docker from publishing this port.",
+      "not_checked": null,
+      "rows": [
+        "listener:tcp/0.0.0.0/8088"
+      ]
+    },
+    {
+      "id": "0000000000000108",
+      "rule": "R-REACH-02",
+      "kind": "too_much_reachable",
+      "decides": "you",
+      "item": "docker-ports",
+      "says": [
+        [
+          "Docker publishes port 9443 of ",
+          {
+            "name": "boxes"
+          },
+          " on every network of this server."
+        ],
+        "Docker sets its own firewall rules, so a firewall on the server may not stop it."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "medium",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "It listens on every address.",
+          "Docker publishes it."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If nobody outside needs it, stop Docker from publishing this port.",
+      "not_checked": null,
+      "rows": [
+        "listener:tcp/0.0.0.0/9443"
+      ]
+    },
+    {
+      "id": "0000000000000109",
+      "rule": "R-PRIV-03",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "item": "container-rights",
+      "says": [
+        [
+          {
+            "name": "front"
+          },
+          " can use the Docker socket."
+        ],
+        "Whoever takes one over has a short way to the whole server."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "high",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 8080, on all addresses."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If it does not need Docker, remove the socket from it.",
+      "not_checked": null,
+      "rows": [
+        "listener:tcp/0.0.0.0/8080"
+      ]
+    },
+    {
+      "id": "000000000000010a",
+      "rule": "R-PRIV-03",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "item": "container-rights",
+      "says": [
+        [
+          {
+            "name": "boxes"
+          },
+          " can use the Docker socket."
+        ],
+        "Whoever takes one over has a short way to the whole server."
+      ],
+      "why_here": "Open to anywhere, as far as we can see.",
+      "severity": "high",
+      "reach": {
+        "group": "anywhere",
+        "rests_on": [
+          "Docker publishes its port on this server as port 9443, on all addresses."
+        ],
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ]
+      },
+      "what_to_do": "If it does not need Docker, remove the socket from it.",
+      "not_checked": null,
+      "rows": [
+        "listener:tcp/0.0.0.0/9443"
+      ]
+    },
+    {
+      "id": "000000000000010b",
+      "rule": "R-PRIV-03",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "item": "container-rights",
+      "says": [
+        [
+          {
+            "name": "watcher"
+          },
+          " can use the Docker socket."
+        ],
+        "Whoever takes one over has a short way to the whole server."
+      ],
+      "why_here": [
+        "No way in from outside that we saw, unless container ",
+        {
+          "name": "front"
+        },
+        " passes it on."
+      ],
+      "severity": "medium",
+      "reach": {
+        "group": "containers",
+        "rests_on": [
+          "Docker publishes no port for it."
+        ],
+        "not_read": [
+          "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any."
+        ]
+      },
+      "what_to_do": "If it does not need Docker, remove the socket from it.",
+      "not_checked": null,
+      "rows": [
+        "container:watcher"
+      ]
+    },
+    {
+      "id": "000000000000010c",
+      "rule": "R-PRIV-02",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "item": "container-rights",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "builder"
+          },
+          " runs as privileged."
+        ],
+        "Whoever takes one over has a short way to the whole server."
+      ],
+      "why_here": [
+        "No way in from outside that we saw, unless container ",
+        {
+          "name": "front"
+        },
+        " passes it on."
+      ],
+      "severity": "medium",
+      "reach": {
+        "group": "containers",
+        "rests_on": [
+          "Docker publishes no port for it."
+        ],
+        "not_read": [
+          "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any."
+        ]
+      },
+      "what_to_do": "If it can work without privileges, stop running it as privileged.",
+      "not_checked": null,
+      "rows": [
+        "container:builder"
+      ]
+    },
+    {
+      "id": "000000000000010d",
+      "rule": "R-QUIET-02",
+      "kind": "quiet_failure",
+      "decides": "you",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "crashy"
+          },
+          " has restarted 10 times."
+        ]
+      ],
+      "why_here": null,
+      "severity": "medium",
+      "reach": {
+        "group": "containers",
+        "rests_on": [
+          "It runs on this server."
+        ],
+        "not_read": [
+          "Not read: the log of this container."
+        ]
+      },
+      "what_to_do": "Look why it restarts.",
+      "not_checked": null,
+      "rows": [
+        "container:crashy"
+      ]
+    }
+  ],
+  "changed_without_question": [],
+  "tiles": [
+    {
+      "key": "open_questions",
+      "count": 14,
+      "leads_to": [
+        "0000000000000100",
+        "0000000000000101",
+        "0000000000000102",
+        "0000000000000103",
+        "0000000000000104",
+        "0000000000000105",
+        "0000000000000106",
+        "0000000000000107",
+        "0000000000000108",
+        "0000000000000109",
+        "000000000000010a",
+        "000000000000010b",
+        "000000000000010c",
+        "000000000000010d"
+      ],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "known_holes",
+      "count": 0,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "could_not_see",
+      "count": 0,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "answered",
+      "count": 0,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    },
+    {
+      "key": "since_last_visit",
+      "new": null,
+      "gone": null,
+      "without_question": null,
+      "leads_to": [],
+      "not_checked": 0,
+      "could_not_see": null
+    }
+  ],
+  "reach": {
+    "groups": [
+      {
+        "key": "anywhere",
+        "titles": [
+          "From anywhere"
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ],
+        "rows": [
+          {
+            "id": "listener:tcp/0.0.0.0/5432",
+            "title": 0,
+            "what": "port 5432 (tcp)",
+            "port": {
+              "number": 5432,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "container:shop-db"
+            ],
+            "rests_on": [
+              "It listens on every address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/3000",
+            "title": 0,
+            "what": "port 3000 (tcp)",
+            "port": {
+              "number": 3000,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "container:shop-web"
+            ],
+            "rests_on": [
+              "It listens on every address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/3001",
+            "title": 0,
+            "what": "port 3001 (tcp)",
+            "port": {
+              "number": 3001,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "container:charts"
+            ],
+            "rests_on": [
+              "It listens on every address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/6001",
+            "title": 0,
+            "what": "port 6001 (tcp)",
+            "port": {
+              "number": 6001,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "container:deploy"
+            ],
+            "rests_on": [
+              "It listens on every address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/6002",
+            "title": 0,
+            "what": "port 6002 (tcp)",
+            "port": {
+              "number": 6002,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "container:deploy"
+            ],
+            "rests_on": [
+              "It listens on every address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/8000",
+            "title": 0,
+            "what": "port 8000 (tcp)",
+            "port": {
+              "number": 8000,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "container:deploy"
+            ],
+            "rests_on": [
+              "It listens on every address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/8080",
+            "title": 0,
+            "what": "port 8080 (tcp)",
+            "port": {
+              "number": 8080,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "container:front"
+            ],
+            "rests_on": [
+              "It listens on every address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/8088",
+            "title": 0,
+            "what": "port 8088 (tcp)",
+            "port": {
+              "number": 8088,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "container:admin"
+            ],
+            "rests_on": [
+              "It listens on every address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "listener:tcp/0.0.0.0/9443",
+            "title": 0,
+            "what": "port 9443 (tcp)",
+            "port": {
+              "number": 9443,
+              "protocol": "tcp"
+            },
+            "address": "all addresses",
+            "leads_to": [
+              "container:boxes"
+            ],
+            "rests_on": [
+              "It listens on every address.",
+              "Docker publishes it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          }
+        ]
+      },
+      {
+        "key": "unknown",
+        "titles": [
+          "Not known"
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "Not read: the firewall of this server, and one of your provider.",
+          "Not tried from outside."
+        ],
+        "rows": []
+      },
+      {
+        "key": "private",
+        "titles": [
+          "From the private network"
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "We do not know who is in the private network."
+        ],
+        "rows": []
+      },
+      {
+        "key": "containers",
+        "titles": [
+          [
+            "Only from this server and its containers, unless container ",
+            {
+              "name": "front"
+            },
+            " passes it on"
+          ]
+        ],
+        "could_not_see": null,
+        "not_read": [
+          "Not read: whether another container passes traffic on to those without a port, and the kind of network, if any."
+        ],
+        "rows": [
+          {
+            "id": "container:watcher",
+            "title": 0,
+            "what": "watcher",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "Docker publishes no port for it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "container:builder",
+            "title": 0,
+            "what": "builder",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "Docker publishes no port for it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          },
+          {
+            "id": "container:crashy",
+            "title": 0,
+            "what": "crashy",
+            "port": null,
+            "address": null,
+            "leads_to": [],
+            "rests_on": [
+              "Docker publishes no port for it."
+            ],
+            "not_read": [],
+            "known_holes": {
+              "critical": 0,
+              "high": 0
+            },
+            "known_holes_not_checked": null,
+            "answer": null
+          }
+        ]
+      },
+      {
+        "key": "server",
+        "titles": [
+          "Only from this server"
+        ],
+        "could_not_see": null,
+        "not_read": [],
+        "rows": []
+      }
+    ],
+    "below": [
+      "We read this from inside the server. We could not read the firewall, and we did not test from the internet."
+    ]
+  },
+  "could_not_see": [],
+  "seen_in_part": [],
+  "everything": [
+    {
+      "id": "000000000000010e",
+      "rule": "R-UPD-01",
+      "kind": "out_of_date",
+      "decides": "crew",
+      "says": [
+        "7 security updates wait to be installed.",
+        "They close holes that are publicly known."
+      ],
+      "why_here": null,
+      "severity": "high",
+      "reach": null,
+      "what_to_do": "If you have no reason to hold them back, install them. A service may restart on the way.",
+      "not_checked": null
+    },
+    {
+      "id": "000000000000010f",
+      "rule": "R-FAIL-01",
+      "kind": "quiet_failure",
+      "decides": "crew",
+      "item": "missing-health-checks",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "shop-web"
+          },
+          " has no health check."
+        ],
+        "Docker cannot tell whether the service still works."
+      ],
+      "why_here": null,
+      "severity": "low",
+      "reach": null,
+      "what_to_do": "Give it a health check, or a check that runs from outside.",
+      "not_checked": null
+    },
+    {
+      "id": "0000000000000110",
+      "rule": "R-FAIL-01",
+      "kind": "quiet_failure",
+      "decides": "crew",
+      "item": "missing-health-checks",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "front"
+          },
+          " has no health check."
+        ],
+        "Docker cannot tell whether the service still works."
+      ],
+      "why_here": null,
+      "severity": "low",
+      "reach": null,
+      "what_to_do": "Give it a health check, or a check that runs from outside.",
+      "not_checked": null
+    },
+    {
+      "id": "0000000000000111",
+      "rule": "R-PRIV-04",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "says": [
+        [
+          "No user is set for the container ",
+          {
+            "name": "shop-web"
+          },
+          ", so it starts as the container's root."
+        ],
+        "It is a small risk on its own."
+      ],
+      "why_here": null,
+      "severity": "low",
+      "reach": null,
+      "what_to_do": null,
+      "not_checked": null
+    },
+    {
+      "id": "0000000000000112",
+      "rule": "R-HOUSE-01",
+      "kind": "housekeeping",
+      "decides": "you",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "shop-db"
+          },
+          " has no memory limit."
+        ],
+        "It is a small risk on its own."
+      ],
+      "why_here": null,
+      "severity": "low",
+      "reach": null,
+      "what_to_do": null,
+      "not_checked": null
+    },
+    {
+      "id": "0000000000000113",
+      "rule": "R-FAIL-02",
+      "kind": "quiet_failure",
+      "decides": "you",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "charts"
+          },
+          " has no restart policy."
+        ],
+        "It is a small risk on its own."
+      ],
+      "why_here": null,
+      "severity": "low",
+      "reach": null,
+      "what_to_do": null,
+      "not_checked": null
+    },
+    {
+      "id": "0000000000000114",
+      "rule": "R-HOUSE-01",
+      "kind": "housekeeping",
+      "decides": "you",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "deploy"
+          },
+          " has no log rotation."
+        ],
+        "It is a small risk on its own."
+      ],
+      "why_here": null,
+      "severity": "low",
+      "reach": null,
+      "what_to_do": null,
+      "not_checked": null
+    },
+    {
+      "id": "0000000000000115",
+      "rule": "R-PRIV-04",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "admin"
+          },
+          " has no user set, so it starts as the container's root."
+        ],
+        "It is a small risk on its own."
+      ],
+      "why_here": null,
+      "severity": "low",
+      "reach": null,
+      "what_to_do": null,
+      "not_checked": null
+    },
+    {
+      "id": "0000000000000116",
+      "rule": "R-SECRET-01",
+      "kind": "secrets_in_wrong_place",
+      "decides": "you",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "watcher"
+          },
+          " keeps a password in its environment."
+        ],
+        "It is a small risk on its own."
+      ],
+      "why_here": null,
+      "severity": "low",
+      "reach": null,
+      "what_to_do": null,
+      "not_checked": null
+    },
+    {
+      "id": "0000000000000117",
+      "rule": "R-HOUSE-01",
+      "kind": "housekeeping",
+      "decides": "you",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "builder"
+          },
+          " has no memory limit."
+        ],
+        "It is a small risk on its own."
+      ],
+      "why_here": null,
+      "severity": "low",
+      "reach": null,
+      "what_to_do": null,
+      "not_checked": null
+    },
+    {
+      "id": "0000000000000119",
+      "rule": "R-HOUSE-01",
+      "kind": "housekeeping",
+      "decides": "you",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "front"
+          },
+          " has no log rotation."
+        ],
+        "It is a small risk on its own."
+      ],
+      "why_here": null,
+      "severity": "low",
+      "reach": null,
+      "what_to_do": null,
+      "not_checked": null
+    },
+    {
+      "id": "000000000000011a",
+      "rule": "R-PRIV-04",
+      "kind": "too_much_privilege",
+      "decides": "you",
+      "says": [
+        [
+          "The container ",
+          {
+            "name": "boxes"
+          },
+          " has no user set, so it starts as the container's root."
+        ],
+        "It is a small risk on its own."
+      ],
+      "why_here": null,
+      "severity": "low",
+      "reach": null,
+      "what_to_do": null,
+      "not_checked": null
+    }
+  ]
+}

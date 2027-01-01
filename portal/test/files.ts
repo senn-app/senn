@@ -12,9 +12,9 @@ import { words } from '../src/words.ts';
 
 export const portal = join(import.meta.dirname, '..');
 export const text = (name: string): string => readFileSync(join(portal, name), 'utf8');
-export const names = ['one-question', 'quiet-week', 'docker-not-read', 'every-answer', 'many-ports', 'first-visit', 'doubtful-targets', 'strange-names', 'own-server', 'large-server', 'nearly-nothing'];
+export const names = ['one-question', 'quiet-week', 'docker-not-read', 'every-answer', 'many-ports', 'first-visit', 'doubtful-targets', 'strange-names', 'own-server', 'large-server', 'nearly-nothing', 'many-questions'];
 // These are only for the tests, and not in the page that build.ts makes.
-const onlyHere = ['strange-names', 'own-server', 'large-server', 'nearly-nothing'];
+const onlyHere = ['strange-names', 'own-server', 'large-server', 'nearly-nothing', 'many-questions'];
 const folder = (name: string): string => onlyHere.includes(name) ? 'test/data' : 'data';
 
 // These files are right, and the tests read each of them. So a test may take one for what it should be.

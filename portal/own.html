@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src {scripts}; style-src {style}; font-src data:; img-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="no-referrer">
 <script src="too-old.ts"></script>
@@ -11,8 +11,10 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><img src="logo.svg" alt="Senn" width="82" height="26"><p id="about" class="small"></p></header>
-<main id="page"><noscript><p>{noscript}</p></noscript></main>
+<div class="top-bound" role="region" aria-label="Senn"><div class="top"><img src="logo.svg" alt="Senn" width="82" height="26"><p id="about" class="small"></p></div></div>
+<div id="nav"></div>
+<main id="page"><p class="preview">{preview}</p></main>
+<div class="room-bound"><div class="bar-room"></div></div>
 <script type="application/json" id="files"></script>
 <script src="start.ts"></script>
 <!-- licences -->

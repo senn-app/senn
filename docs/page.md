@@ -4,7 +4,7 @@
 
 Your browser has to be Safari 16.4, Firefox 125 or Chrome 93, or newer.
 
-The page is for a computer. On an iPhone, Files opens it only as a preview, and that shows our logo and nothing else. On an Android phone, open it with Chrome. Its own HTML Viewer does not show the page.
+The page is for a computer. On an iPhone, Files opens it only as a preview, and there you see one sentence instead of the page. On an Android phone, open it with Chrome. Its own HTML Viewer does not show the page.
 
 It shows the last visit and what you answered since then. For a newer one, run `senn checkup` first and get the page again.
 
@@ -58,7 +58,7 @@ Type the second line when the first one is through.
 
 ## If the page shows only a sentence
 
-> Something stands before this page in the file, such as a line that the server prints when you log in. So the rules of the page do not hold, and it shows nothing. Take that away, and get the page again.
+> Something stands before this page in the file, such as a line that the server prints when you log in. So the page shows nothing. Stop the server from printing it, and get the page again.
 
 The first line of `senn.html` shows what it is. Mostly it comes from `~/.bashrc` on the server. Let it print only in a terminal, where somebody types:
 

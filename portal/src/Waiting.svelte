@@ -25,10 +25,12 @@
     {const says = $derived(sharedBy(item)?.says ?? [])}
     <li class="line">
       {#each item as question (question.key)}
-        <div class="line-inside"><Found {view} found={question} answers={given.answers} place="waiting" level={3} short shared={{ says, todo: null }} /></div>
+        <div class="line-inside">
+          <Found {view} found={question} answers={given.answers} place="waiting" level={3} short shared={{ says, todo: null }} />
+          {#if question.parts.some(part => given.picks.has(part.key))}<p class="small">{own ? own.says.tapped : words.notYetThere}</p>{/if}
+        </div>
       {/each}
       {#if says.length > 0}<p><b>{words.forEach}</b>{#each says as sentence, i (i)}{' '}<span><Text text={sentence} /></span>{/each}</p>{/if}
-      {#if item.some(question => question.parts.some(part => given.picks.has(part.key)))}<p class="small">{own ? own.says.tapped : words.notYetThere}</p>{/if}
       <button type="button" class="link" aria-describedby={item.map(question => `waiting-${question.key}`).join(' ')} onclick={() => onquestion(item[0])}>{words.showQuestion}</button>
     </li>
   {/each}

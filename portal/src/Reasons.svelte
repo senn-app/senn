@@ -6,7 +6,6 @@
   import { quick } from './motion.ts';
   import type { Finding, Part } from './read.ts';
   import type { Pick } from './state.ts';
-  import Text from './Text.svelte';
   import { words } from './words.ts';
 
   interface Props {
@@ -62,7 +61,6 @@
       </div>
     </div>
   {/if}
-  {#if pick.says === 'not_intended' && question.todo !== null}<p class="todo"><b>{words.todo}:</b> <Text text={question.todo} /></p>{/if}
   <Holds {part} here={pick} />
   {#if pick.says === 'not_intended'}<p class="small">{words.goesToFix}</p>{/if}
 </div>

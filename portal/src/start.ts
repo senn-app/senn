@@ -2,6 +2,7 @@
 import { mount } from 'svelte';
 import type { Broken } from './broken.ts';
 import BrokenFile from './BrokenFile.svelte';
+import Nav from './Nav.svelte';
 import type { Own } from './own-parts.ts';
 import Page from './Page.svelte';
 import { read, Unreadable } from './read.ts';
@@ -25,7 +26,13 @@ export const broken = (why: Broken): void => {
 
 export const open = (file: () => unknown, own: Own | null): void => {
   try {
-    mount(Page, { target: page, props: { view: read(file()), own } });
+    const view = read(file());
+    const navTarget = document.getElementById('nav');
+    if (navTarget) {
+      navTarget.replaceChildren();
+      mount(Nav, { target: navTarget });
+    }
+    mount(Page, { target: page, props: { view, own } });
   } catch (error) {
     if (error instanceof Unreadable) {
       broken(error.problem);

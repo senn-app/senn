@@ -47,7 +47,7 @@ We have not tested the page with a real screen reader, or with the high contrast
 ## Not there yet
 
 - There is no dark version.
-- On an iPhone the file opens only as a preview, with our logo and nothing else.
+- On an iPhone the file opens only as a preview, and there you see one sentence instead of the page.
 - Long names are cut in some places, so two can look the same until you open them.
 
 ## Fonts
