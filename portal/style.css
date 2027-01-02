@@ -181,7 +181,8 @@ button { cursor: pointer; }
 .rated-line { font-weight: 700; font-size: var(--size-small); }
 .cards-more, .worth-more { display: block; }
 
-.question .fold { margin-top: var(--space-2); margin-bottom: calc(-1 * var(--space-3)); }
+.question .fold, .question > .foot { margin-top: var(--space-2); }
+.question .fold { margin-bottom: calc(-1 * var(--space-3)); }
 .fold-button { display: flex; align-items: center; justify-content: space-between; gap: var(--space-7); width: 100%; min-height: 2.75rem; padding: 0; border: 0; background: none; text-align: left; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 .fold-button:hover { text-decoration-thickness: 2px; }
 .fold-button::after { content: ""; flex: none; width: 0.6rem; height: 0.6rem; margin-right: var(--space-1); border: solid var(--ink); border-width: 0 2px 2px 0; transform: translateY(-0.15rem) rotate(45deg); }
@@ -482,6 +483,17 @@ button { cursor: pointer; }
   /* Safari makes the room beside the camera larger with the letters, and large letters need the width. */
   body { --side-l: min(env(safe-area-inset-left), 7.5vw); --side-r: min(env(safe-area-inset-right), 7.5vw); padding-left: var(--side-l); padding-right: var(--side-r); }
   .line-top { margin-left: calc(-1 * var(--side-l)); margin-right: calc(-1 * var(--side-r)); padding-left: var(--side-l); padding-right: var(--side-r); }
+  /* Without size container queries the links on top wrap and do not stick out. */
+  .line-top-row { flex-wrap: wrap; gap: var(--space-1) var(--space-4); min-height: 2.7rem; }
+  .line-top h1 { flex: 1 1 6rem; }
+  .line-top .when { flex: 0 1 auto; white-space: normal; }
+  .links { flex: 0 1 auto; min-width: 0; }
+  @supports (container-type: inline-size) {
+    .line-top-row { flex-wrap: nowrap; gap: var(--space-1) var(--space-7); min-height: 3.1rem; }
+    .line-top h1 { flex: 0 1 auto; }
+    .line-top .when { flex: none; white-space: nowrap; }
+    .links { flex: none; min-width: auto; }
+  }
   @container line (max-width: 61.999rem) {
     .line-top-row { flex-wrap: wrap; gap: var(--space-1) var(--space-4); min-height: 2.7rem; }
     /* With this beginning the date goes to the next line before a short name is cut. */
@@ -501,37 +513,41 @@ button { cursor: pointer; }
     body[data-part="numbers"] .view [data-part]:not([data-part="numbers"]) { display: none; }
     body:has(.line-top) main :is(a, button, input, [tabindex]) { scroll-margin-bottom: 6rem; }
   }
-  @container room (max-width: 61.999rem) {
-    body:has(.bottom-bar) .bar-room { height: calc(6rem + env(safe-area-inset-bottom)); }
-  }
-  .bar-bound { display: block; position: fixed; bottom: 0; left: 50%; z-index: 40; width: min(var(--width-page), 100% - 2rem); transform: translateX(-50%); container: bar / inline-size; }
-  .bottom-bar { display: flex; width: 100vw; margin-left: calc(50% - 50vw); padding: 0 max(.25rem, var(--side-r)) max(.55rem, env(safe-area-inset-bottom)) max(.25rem, var(--side-l)); border-top: var(--edge) solid var(--line); background: var(--paper); }
-  .bottom-bar a { flex: 1; min-width: 0; min-height: calc(48px + .3rem); display: flex; flex-direction: column-reverse; align-items: center; gap: .1rem; position: relative; padding-top: .65rem; color: var(--grey); font-size: .8125rem; line-height: 1.2; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
-  .bottom-bar a[aria-current] { color: var(--ink); font-weight: 600; }
-  .bottom-bar a[aria-current]::before { content: ""; position: absolute; top: 0; width: min(2.6rem, 55%); height: 3px; background: var(--ink); }
-  .bottom-bar .bar-sign { position: relative; display: flex; justify-content: center; width: 100%; }
-  .bottom-bar svg { display: block; flex: none; width: 24px; height: 24px; }
-  .bottom-bar .n { position: absolute; top: -.15rem; left: calc(50% + .45rem); margin: 0; min-width: 1.1rem; padding: 0 .2rem; font-size: .75rem; line-height: 1.1rem; }
-  .bottom-bar .bar-word { display: block; }
-  @container bar (max-width: 17rem) {
-    .bottom-bar { display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; column-gap: 1em; padding-top: .25rem; font-size: min(.8125rem, 7.3vw); }
-    .bottom-bar a { min-height: clamp(32px, 15vw, 48px); flex-direction: row; align-items: center; justify-content: center; gap: .3rem; padding-top: .25rem; padding-bottom: .25rem; font-size: min(.8125rem, 7.3vw); overflow-wrap: normal; white-space: nowrap; }
-    .bottom-bar .bar-sign { width: auto; }
-    .bottom-bar .bar-sign svg { display: none; }
-    .bottom-bar .n { position: static; min-width: 0; padding: 0; font-size: .8125em; line-height: 1.2; }
-    .bottom-bar .bar-word { white-space: nowrap; }
-  }
-  @container bar (min-width: 62rem) {
-    .bottom-bar { display: none; }
+  @supports (container-type: inline-size) {
+    @container room (max-width: 61.999rem) {
+      body:has(.bottom-bar) .bar-room { height: calc(6rem + env(safe-area-inset-bottom)); }
+    }
+    .bar-bound { display: block; position: fixed; bottom: 0; left: 50%; z-index: 40; width: min(var(--width-page), 100% - 2rem - var(--side-l) - var(--side-r)); transform: translateX(-50%); container: bar / inline-size; }
+    .bottom-bar { display: flex; width: 100vw; margin-left: calc(50% - 50vw); padding: 0 max(.25rem, var(--side-r)) max(.55rem, env(safe-area-inset-bottom)) max(.25rem, var(--side-l)); border-top: var(--edge) solid var(--line); background: var(--paper); }
+    .bottom-bar a { flex: 1; min-width: 0; min-height: calc(48px + .3rem); display: flex; flex-direction: column-reverse; align-items: center; gap: .1rem; position: relative; padding-top: .65rem; color: var(--grey); font-size: .8125rem; line-height: 1.2; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
+    .bottom-bar a[aria-current] { color: var(--ink); font-weight: 600; }
+    .bottom-bar a[aria-current]::before { content: ""; position: absolute; top: 0; width: min(2.6rem, 55%); height: 3px; background: var(--ink); }
+    .bottom-bar .bar-sign { position: relative; display: flex; justify-content: center; width: 100%; }
+    .bottom-bar svg { display: block; flex: none; width: 24px; height: 24px; }
+    .bottom-bar .n { position: absolute; top: -.15rem; left: calc(50% + .45rem); margin: 0; min-width: 1.1rem; padding: 0 .2rem; font-size: .75rem; line-height: 1.1rem; }
+    .bottom-bar .bar-word { display: block; }
+    @container bar (max-width: 17rem) {
+      .bottom-bar { display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; column-gap: 1em; padding-top: .25rem; font-size: min(.8125rem, 7.3vw); }
+      .bottom-bar a { min-height: clamp(32px, 15vw, 48px); flex-direction: row; align-items: center; justify-content: center; gap: .3rem; padding-top: .25rem; padding-bottom: .25rem; font-size: min(.8125rem, 7.3vw); overflow-wrap: normal; white-space: nowrap; }
+      .bottom-bar .bar-sign { width: auto; }
+      .bottom-bar .bar-sign svg { display: none; }
+      .bottom-bar .n { position: static; min-width: 0; padding: 0; font-size: .8125em; line-height: 1.2; }
+      .bottom-bar .bar-word { white-space: nowrap; }
+    }
+    @container bar (min-width: 62rem) {
+      .bottom-bar { display: none; }
+    }
   }
 }
 /* In a low window, as on a phone on its side with large letters, a fixed bar leaves nothing of the page. So it scrolls away. */
 @media screen and (max-height: 13rem) {
-  /* It keeps its width, which decides between its rows and hides it at the desk. */
-  .bar-bound { position: static; margin-inline: auto; transform: none; }
-  /* Not 100vw: that counts a scrollbar, and a bar that is not fixed would stick out by it. */
-  .bottom-bar { width: auto; margin-inline: calc(-1rem - var(--side-l)) calc(-1rem - var(--side-r)); }
-  body:has(.bottom-bar) .bar-room { height: 0; }
+  @supports (container-type: inline-size) {
+    /* It keeps its width, which decides between its rows and hides it at the desk. */
+    .bar-bound { position: static; width: min(var(--width-page), 100% - 2rem); margin-inline: auto; transform: none; }
+    /* Not 100vw: that counts a scrollbar, and a bar that is not fixed would stick out by it. */
+    .bottom-bar { width: auto; margin-inline: calc(-1rem - var(--side-l)) calc(-1rem - var(--side-r)); }
+    body:has(.bottom-bar) .bar-room { height: 0; }
+  }
   body:has(.line-top) main :is(a, button, input, [tabindex]) { scroll-margin-bottom: 0; }
 }
 /* At the desk the line stays on top. 64rem is the 62rem of the page and its two margins. */
@@ -540,6 +556,7 @@ button { cursor: pointer; }
 }
 body:has(.line-top) main :target { scroll-margin-top: 4rem; }
 body:has(.line-top) main :is(a, button, input, [tabindex]) { scroll-margin-top: 4.5rem; }
+body:has(.line-top) main :is(#question, #worth, #map, #numbers) { scroll-margin-top: 4rem; scroll-margin-bottom: 0; }
 
 /* Printed, a heading takes the room of what comes after it, and pieces stay whole where they fit. */
 @media print {

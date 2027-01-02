@@ -39,7 +39,7 @@
 {#snippet one(found: Finding)}
   <div class="line-inside" id="worth-{found.key}" tabindex="-1">
     <div class="says">
-      <h3 class="heading"><Text text={found.says[0]} /></h3>
+      <h3 class="heading" id="worth-{found.key}-heading"><Text text={found.says[0]} /></h3>
     </div>
     {#if found.severity !== null && isRatedHigh(found)}
       <p class="rated-line">{say(words.rated, { severity: words.severity[found.severity] })}</p>
@@ -51,7 +51,7 @@
         <span><span class="small">{words.itsNumber}</span> <code>{found.shownId}</code></span>
         {#if found.places[0]}
           {const { index } = $derived(found.places[0])}
-          <button type="button" class="link" onclick={() => onrow(index)}>{words.onMap}</button>
+          <button type="button" class="link" aria-describedby="worth-{found.key}-heading" onclick={() => onrow(index)}>{words.onMap}</button>
         {/if}
       </p>
     </Why>
@@ -60,7 +60,7 @@
 
 {#if worth.length > 0}
   <section class="worth" aria-labelledby="worth" data-part="worth">
-    <h2 id="worth">{words.worth}</h2>
+    <h2 id="worth" tabindex="-1">{words.worth}</h2>
     <p class="small">{words.worthNote}</p>
     <ul class="lines">
       {#each itemsOf(worth) as item (item[0].key)}

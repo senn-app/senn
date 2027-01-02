@@ -125,6 +125,7 @@
       const top = partTop(one, null, true);
       scrolls.set(one, top);
       window.scrollTo({ top, behavior: 'instant' });
+      document.getElementById(one)?.focus({ preventScroll: true });
       replaceStep(one, top);
       return;
     }
@@ -140,6 +141,7 @@
       } else {
         const top = partTop(one);
         window.scrollTo({ top, behavior: 'instant' });
+        document.getElementById(one)?.focus({ preventScroll: true });
       }
     })();
   };
@@ -378,7 +380,7 @@
 <div class="columns">
   <div class="left">
     <section aria-labelledby="question" data-part="question">
-      <h2 id="question">{words.question}</h2>
+      <h2 id="question" tabindex="-1">{words.question}</h2>
       {#if current}
         {#key current}
           <Cards {view} questions={asked} {own} {answersFor} {given} {onpick} {onanswer} {ondraft} {onback} {onrow} onmore={focusQuestion} />

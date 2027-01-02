@@ -67,6 +67,17 @@ const withSides = (width: string) => (page: string): string => {
   const hash = `'sha256-${createHash('sha256').update(style).digest('base64')}'`;
   return next.replace(/style-src 'sha256-[^']+'/, `style-src ${hash}`);
 };
+// The page as a browser without size container queries sees it: every container query and property is unknown, and @supports does not hold.
+const withoutContainers = (page: string): string => {
+  const next = page.replace(/<style>([^]*?)<\/style>/, (_: string, style: string) => `<style>${style
+    .replaceAll('@container', '@unknown-container')
+    .replaceAll('container-type', 'unknown-container-type')
+    .replaceAll('container:', 'unknown-container:')}</style>`);
+  const style = /<style>([^]*?)<\/style>/.exec(next)?.[1];
+  assert.ok(style);
+  const hash = `'sha256-${createHash('sha256').update(style).digest('base64')}'`;
+  return next.replace(/style-src 'sha256-[^']+'/, `style-src ${hash}`);
+};
 const named = (server: string): SennFile => ({ ...file('own-server'), server });
 // Whether the middle of the first line of it is in the window with nothing over it.
 const inSight = (node: Locator): Promise<boolean> => node.evaluate(one => {
@@ -1742,6 +1753,122 @@ export const everyBrowser = (browser: BrowserName): void => {
     assert.equal(await sideways(page), 0);
     assert.deepEqual(await outside(page), []);
     await opened.done();
+  });
+
+  test(`${browser}: at 1024 with room at the sides the bar is as wide as the page and stays in a low window`, async () => {
+    const measure = (page: Page): Promise<{ main: number; mainLeft: number; bound: number; left: number; bar: string; position: string }> => page.evaluate(() => {
+      const main = document.querySelector('main')!.getBoundingClientRect();
+      const bound = document.querySelector('.bar-bound')!.getBoundingClientRect();
+      return {
+        main: main.width,
+        mainLeft: main.left,
+        bound: bound.width,
+        left: bound.left,
+        bar: getComputedStyle(document.querySelector('.bottom-bar')!).display,
+        position: getComputedStyle(document.querySelector('.bar-bound')!).position,
+      };
+    });
+    const fixed = await openChanged(withSides('59px'), browser, { viewport: { width: 1024, height: 844 } });
+    const seen = await measure(fixed.page);
+    assert.equal(seen.bar, 'flex', JSON.stringify(seen));
+    assert.equal(seen.position, 'fixed', JSON.stringify(seen));
+    assert.ok(Math.abs(seen.bound - seen.main) <= 1, JSON.stringify(seen));
+    assert.ok(Math.abs(seen.left - seen.mainLeft) <= 1, JSON.stringify(seen));
+    await fixed.done();
+
+    const low = await openChanged(withSides('59px'), browser, { viewport: { width: 1024, height: 200 } });
+    const lowSeen = await measure(low.page);
+    assert.equal(lowSeen.bar, 'flex', JSON.stringify(lowSeen));
+    assert.equal(lowSeen.position, 'static', JSON.stringify(lowSeen));
+    assert.ok(Math.abs(lowSeen.bound - lowSeen.main) <= 1, JSON.stringify(lowSeen));
+    assert.ok(Math.abs(lowSeen.left - lowSeen.mainLeft) <= 1, JSON.stringify(lowSeen));
+    await low.done();
+  });
+
+  test(`${browser}: without size container queries the page is whole, the links are on top, there is no bar, and a link reaches its part`, async () => {
+    for (const width of [390, 1280] as const) {
+      const opened = await openChanged(withoutContainers, browser, { viewport: { width, height: width === 390 ? 844 : 800 } });
+      const { page } = opened;
+      for (const selector of ['#question', '.worth', '.map-part', '#numbers']) {
+        assert.equal(await page.locator(selector).isVisible(), true, `${width} ${selector}`);
+      }
+      assert.equal(await page.locator('.links').isVisible(), true, String(width));
+      assert.equal(await page.locator('.bottom-bar').isVisible(), false, String(width));
+      for (const part of ['map', 'numbers'] as const) {
+        await page.locator(`.links a[href="#${part}"]`).click();
+        await page.waitForFunction(one => document.body.dataset.part === one, part);
+        await page.waitForTimeout(60);
+        const seen = await page.evaluate(one => {
+          const line = document.querySelector('.line-top')!.getBoundingClientRect();
+          const section = document.querySelector(`.view [data-part="${one}"]`)!.getBoundingClientRect();
+          const heading = document.getElementById(one)!.getBoundingClientRect();
+          return { y: scrollY, lineBottom: line.bottom, sectionTop: section.top, headingTop: heading.top };
+        }, part);
+        const says = `${width} ${part} ${JSON.stringify(seen)}`;
+        assert.ok(seen.y > 0, says);
+        assert.ok(Math.abs(seen.sectionTop - (seen.lineBottom + 12)) <= 1.5, says);
+        assert.ok(seen.headingTop >= seen.lineBottom - 1, says);
+      }
+      assert.equal(await sideways(page), 0, String(width));
+      await opened.done();
+    }
+  });
+
+  test(`${browser}: a part link puts the focus on the heading of its part, and the page stands where it did`, async () => {
+    const parts = ['question', 'worth', 'map', 'numbers'] as const;
+    for (const [width, height] of [[390, 844], [1280, 800]] as const) {
+      const opened = await openOwn(file('own-server'), { viewport: { width, height } }, browser);
+      const { page } = opened;
+      const nav = width < 1024 ? '.bottom-bar' : '.links';
+      for (const part of parts) {
+        await page.locator(`${nav} a[href="#${part}"]`).click();
+        await page.waitForFunction(one => document.body.dataset.part === one && document.activeElement?.id === one, part);
+        await page.waitForTimeout(80);
+        const seen = await page.evaluate(one => {
+          const heading = document.getElementById(one)!;
+          const style = getComputedStyle(heading);
+          const line = document.querySelector('.line-top')!.getBoundingClientRect().bottom;
+          const top = document.querySelector(`.view [data-part="${one}"]`)!.getBoundingClientRect().top;
+          const bottom = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          return {
+            tag: heading.tagName,
+            tabindex: heading.getAttribute('tabindex'),
+            outline: style.outlineStyle,
+            scroll: Math.round(scrollY),
+            belowLine: top - line,
+            atEnd: window.scrollY >= bottom - 1,
+          };
+        }, part);
+        const says = `${width} ${part} ${JSON.stringify(seen)}`;
+        assert.equal(seen.tag, 'H2', says);
+        assert.equal(seen.tabindex, '-1', says);
+        assert.equal(seen.outline, 'none', says);
+        if (width === 390 || part === 'question') {
+          assert.equal(seen.scroll, 0, says);
+        } else {
+          assert.ok(Math.abs(seen.belowLine - 12) <= 1.5 || seen.atEnd, says);
+        }
+      }
+      await page.locator(`${nav} a[href="#map"]`).focus();
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => document.body.dataset.part === 'map' && document.activeElement?.id === 'map');
+      const focused = await page.locator('#map').evaluate(node => {
+        const style = getComputedStyle(node);
+        return { outline: style.outlineStyle, width: parseFloat(style.outlineWidth) };
+      });
+      assert.equal(focused.outline, 'solid', String(width));
+      assert.ok(focused.width >= 3, JSON.stringify(focused));
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await page.goBack();
+      await page.waitForFunction(() => document.body.dataset.part === 'numbers');
+      await page.waitForTimeout(60);
+      assert.notEqual(await page.evaluate(() => document.activeElement?.id), 'numbers');
+      await page.goForward();
+      await page.waitForFunction(() => document.body.dataset.part === 'map');
+      await page.waitForTimeout(60);
+      assert.notEqual(await page.evaluate(() => document.activeElement?.id), 'map');
+      await opened.done();
+    }
   });
 
   test(`${browser}: a short name is whole on a narrow screen, and the date goes below it only when it has to`, async () => {

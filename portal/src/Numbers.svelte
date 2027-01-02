@@ -73,7 +73,7 @@
 
 <section aria-labelledby="numbers" data-part="numbers">
   <div class="numbers-head">
-    <h2 id="numbers">{words.numbers}</h2>
+    <h2 id="numbers" tabindex="-1">{words.numbers}</h2>
     <div class="tiles">
       {#each tiles as tile (tile.key)}
         {const doubt = $derived(isWide(tile) ? null : blindOf(tile))}

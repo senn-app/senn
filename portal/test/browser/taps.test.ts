@@ -650,9 +650,64 @@ test('when what to do is all that would stand under Why, the fold is not there',
   const opened = await openData(data);
   const { page } = opened;
   assert.equal(await page.locator('.fold').count(), 0);
+  const foot = page.locator('.question .foot');
+  assert.equal(await foot.isVisible(), true);
+  const footText = (await foot.innerText()).replace(/\s+/g, ' ');
+  assert.ok(footText.includes(`${words.itsNumber} ${first(data.questions).id}`), footText);
+  const inSight = await foot.evaluate(node => {
+    const box = node.getBoundingClientRect();
+    return box.top >= 0 && box.left >= 0 && box.bottom <= innerHeight && box.right <= innerWidth;
+  });
+  assert.equal(inSight, true);
   await page.locator('.not-wanted > button').click();
   assert.ok((await text(opened, '.not-wanted-box')).includes(said(first(data.questions).what_to_do)));
   await opened.done();
+});
+
+test('a finding rated high or critical without another detail keeps its number and last visit without a fold', async () => {
+  const data = file('one-question');
+  const question = first(data.questions);
+  Object.assign(question, { why_here: null, reach: null, earlier_answer: null, rows: [], covers: null, until: null, not_checked: null, severity: 'high', since: 'new' });
+  data.visit.compared_with = { kind: 'visit', at: '2030-03-02' };
+  const since = at(data.tiles, 4);
+  Object.assign(since, { new: 2, leads_to: [question.id, ...since.leads_to] });
+  const opened = await openData(data);
+  const { page } = opened;
+  assert.equal(await page.locator('.question .fold').count(), 0);
+  const foot = page.locator('.question .foot');
+  assert.equal(await foot.isVisible(), true);
+  const footText = (await foot.innerText()).replace(/\s+/g, ' ');
+  assert.ok(footText.startsWith(`${words.itsNumber} ${question.id}`), footText);
+  assert.ok(footText.includes(words.compared.visit.new), footText);
+  await opened.done();
+
+  const crewData = file('many-questions');
+  const model = crewData.everything.find(found => found.decides === 'crew');
+  assert.ok(model);
+  const crew: Finding = {
+    ...structuredClone(model),
+    id: '0000000000005000',
+    item: null,
+    severity: 'high',
+    says: ['The crew can fix this.'],
+    why_here: null,
+    reach: null,
+    earlier_answer: null,
+    rows: [],
+    covers: null,
+    until: null,
+    not_checked: null,
+  };
+  crewData.everything = [crew];
+  const worth = await openOwn(crewData, { viewport: { width: 390, height: 844 } });
+  await toPart(worth.page, 'worth');
+  const line = worth.page.locator('.worth .line-inside').filter({ hasText: 'The crew can fix this.' });
+  assert.equal(await line.locator('.fold').count(), 0);
+  const worthFoot = line.locator('.foot');
+  assert.equal(await worthFoot.isVisible(), true);
+  const worthText = (await worthFoot.innerText()).replace(/\s+/g, ' ');
+  assert.ok(worthText.startsWith(`${words.itsNumber} ${crew.id}`), worthText);
+  await worth.done();
 });
 
 test('a finding says what its number is, on the card, in Worth doing and in a row of the map', async () => {
@@ -2159,6 +2214,31 @@ test('the rating stands in the card for high and critical, and only once', async
   const plain = await openData(file('many-questions'));
   assert.deepEqual(await textsIn(plain.page, '.question .rated-line'), ['Rated high.']);
   await plain.done();
+});
+
+test('in Worth doing, Show it on the map is described by its finding heading', async () => {
+  const data = file('many-questions');
+  const crew = data.everything.filter(found => found.decides === 'crew');
+  const [one, two] = crew;
+  const [rowOne, rowTwo] = data.reach.groups.flatMap(group => group.rows);
+  assert.ok(one && two && rowOne && rowTwo);
+  one.rows = [rowOne.id];
+  two.rows = [rowTwo.id];
+  const opened = await openOwn(data, { viewport: { width: 390, height: 844 } });
+  const { page } = opened;
+  await toPart(page, 'worth');
+  await page.evaluate(() => document.querySelectorAll<HTMLElement>('.worth .fold-button').forEach(node => node.click()));
+  await page.waitForTimeout(50);
+  const buttons = page.locator('.worth .foot .link');
+  assert.ok(await buttons.count() >= 2);
+  const pairs = await buttons.evaluateAll(nodes => nodes.map(node => {
+    const id = node.getAttribute('aria-describedby') ?? '';
+    const heading = id === '' ? null : document.getElementById(id);
+    return { id, text: heading?.textContent ?? null, heading: heading?.classList.contains('heading') ?? false };
+  }));
+  assert.ok(pairs.every(pair => pair.id !== '' && pair.text && pair.text.length > 0 && pair.heading), JSON.stringify(pairs));
+  assert.equal(new Set(pairs.map(pair => pair.id)).size, pairs.length);
+  await opened.done();
 });
 
 test('Worth doing shows the crew findings that wait, their rating, three of an item first, and is absent when there are none', async () => {

@@ -41,7 +41,9 @@
   const isEmpty = $derived(rest.length === 0 && !earlier && found.whyHere === null && rated === null && !found.reach && found.places.length === 0 && parts.length === 0 && !(todo && found.todo !== null));
 </script>
 
-{#if !isEmpty}
+{#if isEmpty}
+  {@render children?.()}
+{:else}
   <Fold {title}>
     {#if rest.length > 0}
       <div class="rest">{#each rest as sentence, i (i)}<p><Text text={sentence} /></p>{/each}</div>

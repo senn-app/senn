@@ -25,7 +25,7 @@
 </script>
 
 <section class="map-part" aria-labelledby="map" data-part="map">
-  <h2 id="map">{words.map}</h2>
+  <h2 id="map" tabindex="-1">{words.map}</h2>
   {#if view.rows.length > 0}<p class="small map-head">{words.mapHead}{' '}<span class="map-tap">{words.mapTap}</span></p>{/if}
   {#if blind !== null}<p class="maybe-more map-doubt"><b>{words.maybeMore}</b> <span><Text text={blind} /></span></p>{/if}
   <div class={['groups', { 'no-doors': !hasDoors }]}>
