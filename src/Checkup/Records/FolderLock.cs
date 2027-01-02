@@ -10,12 +10,16 @@ namespace Checkup.Records;
 /// </summary>
 internal static class FolderLock
 {
-    // LOCK_EX, LOCK_NB
+    // LOCK_EX, LOCK_NB, LOCK_UN
     private const int ForUsAlone = 2,
-        DoNotWait = 4;
+        DoNotWait = 4,
+        LetGo = 8;
 
     /// <summary>For a test: called each time that somebody has to wait here.</summary>
     internal static readonly AsyncLocal<Action?> Waiting = new();
+
+    /// <summary>For a test: called while Works holds the folder.</summary>
+    internal static readonly AsyncLocal<Action?> Holding = new();
 
     /// <summary>Waits for another one, which needs only a moment. Throws an IOException when it cannot be had.</summary>
     public static IDisposable Take(string folder, TimeSpan? patience = null)
@@ -23,20 +27,27 @@ internal static class FolderLock
         var limit = patience ?? TimeSpan.FromSeconds(10);
         var waited = Stopwatch.StartNew();
         var held = Hold(folder);
-        while (true)
+        try
         {
-            if (Libc.flock(held, ForUsAlone | DoNotWait) == 0)
+            while (true)
             {
-                return held;
-            }
+                if (Libc.flock(held.File, ForUsAlone | DoNotWait) == 0)
+                {
+                    return held;
+                }
 
-            if (Marshal.GetLastPInvokeError() != Libc.WouldBlock || waited.Elapsed > limit)
-            {
-                held.Dispose();
-                throw new IOException("the folder cannot be locked");
+                if (Marshal.GetLastPInvokeError() != Libc.WouldBlock || waited.Elapsed > limit)
+                {
+                    throw new IOException("the folder cannot be locked");
+                }
+                Waiting.Value?.Invoke();
+                Thread.Sleep(5);
             }
-            Waiting.Value?.Invoke();
-            Thread.Sleep(5);
+        }
+        catch
+        {
+            held.Dispose();
+            throw;
         }
     }
 
@@ -44,7 +55,7 @@ internal static class FolderLock
     public static IDisposable? TakeNow(string folder)
     {
         var held = Hold(folder);
-        if (Libc.flock(held, ForUsAlone | DoNotWait) == 0)
+        if (Libc.flock(held.File, ForUsAlone | DoNotWait) == 0)
         {
             return held;
         }
@@ -58,11 +69,41 @@ internal static class FolderLock
     public static bool Works(string folder)
     {
         using var held = Hold(folder);
-        return Libc.flock(held, ForUsAlone | DoNotWait) == 0 || Marshal.GetLastPInvokeError() == Libc.WouldBlock;
+        if (Libc.flock(held.File, ForUsAlone | DoNotWait) == 0)
+        {
+            Holding.Value?.Invoke();
+            return true;
+        }
+
+        return Marshal.GetLastPInvokeError() == Libc.WouldBlock;
     }
 
-    private static SafeFileHandle Hold(string folder) =>
+    private static Held Hold(string folder) =>
         Libc.open(folder, Libc.ReadOnly | Libc.NotInChildren) is >= 0 and var it
-            ? new SafeFileHandle(it, ownsHandle: true)
+            ? new Held(new SafeFileHandle(it, ownsHandle: true))
             : throw new IOException("the folder cannot be opened");
+
+    /// <summary>
+    /// One open folder that holds a lock. Letting go unlocks before it closes: the lock belongs to the open file, and a program
+    /// that another thread starts has a copy of it between fork and exec. Unlocking counts for that copy too.
+    /// </summary>
+    private sealed class Held(SafeFileHandle folder) : IDisposable
+    {
+        private SafeFileHandle? _folder = folder;
+
+        public SafeFileHandle File => _folder ?? throw new ObjectDisposedException(nameof(Held));
+
+        public void Dispose()
+        {
+            var folder = Interlocked.Exchange(ref _folder, null);
+            if (folder is null)
+            {
+                return;
+            }
+
+            // If the unlock fails, closing still lets go of it.
+            _ = Libc.flock(folder, LetGo);
+            folder.Dispose();
+        }
+    }
 }
