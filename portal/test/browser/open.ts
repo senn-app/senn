@@ -69,7 +69,9 @@ const openAt = async (url: string, browser: BrowserName, options: BrowserContext
     }
   });
   await page.goto(url);
-  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  if (options.javaScriptEnabled !== false) {
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  }
   return {
     page,
     wrong,
@@ -99,8 +101,22 @@ export const openFromPowerShell = async (data: unknown, browser: BrowserName): P
 const codePage850 = 'ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ðÐÊËÈıÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµþÞÚÛÙýÝ¯´\u00ad±‗¾¶§÷¸°¨·¹³²■\u00a0';
 
 // The own page with data in it, after somebody or something changed the text of the file.
-export const openChanged = async (change: (page: string) => string, browser: BrowserName): Promise<Opened> =>
-  openAt(write(change(putData(await own, file('own-server')))), browser, {});
+export const openChanged = async (change: (page: string) => string, browser: BrowserName, options: BrowserContextOptions = {}): Promise<Opened> =>
+  openAt(write(change(putData(await own, file('own-server')))), browser, options);
+
+// The same page cut at many places, one after the other in one browser page. Gives what the body says at each cut.
+export const cutTexts = async (html: string, cuts: readonly number[], browser: BrowserName): Promise<string[]> => {
+  const context = await (await start(browser)).newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  page.setDefaultTimeout(5000);
+  const texts: string[] = [];
+  for (const cut of cuts) {
+    await page.goto(write(html.slice(0, cut)));
+    texts.push((await page.locator('body').innerText()).trim());
+  }
+  await context.close();
+  return texts;
+};
 
 // Both pages, each as slow as a bad line sends them: in pieces, with a break after each. Gives every text that stood in the body
 // meanwhile, and what a screen reader would have been told to say.
@@ -145,13 +161,28 @@ const withoutParsing = (page: string): string => {
 };
 
 // The page with a file that is not in data/.
-export const openData = (data: unknown): Promise<Opened> => openText(JSON.stringify(data));
-export const openText = async (data: string): Promise<Opened> => {
+export const openData = (data: unknown, options: BrowserContextOptions = {}): Promise<Opened> => openText(JSON.stringify(data), options);
+export const openText = async (data: string, options: BrowserContextOptions = {}): Promise<Opened> => {
   const json = `{"made":${data.replaceAll('<', '\\u003c')}}`;
-  return openAt(write((await one).replace(/(id="files">)[^<]*/, (_, before: string) => before + json)), 'chromium', {});
+  return openAt(write((await one).replace(/(id="files">)[^<]*/, (_, before: string) => before + json)), 'chromium', options);
 };
 
 export const tap = (page: Page, id: string): Promise<void> => page.locator(`[id="${id}"]`).click();
+// On the phone one part is there at a time. At the desk all parts are there already, and nothing needs to be done.
+export const toPart = async (page: Page, part: 'question' | 'worth' | 'map' | 'numbers'): Promise<void> => {
+  if (!(await page.locator('.bottom-bar').isVisible())) {
+    return;
+  }
+  if (await page.evaluate(() => document.body.dataset.part) === part) {
+    return;
+  }
+  const link = page.locator(`.bottom-bar a[href="#${part}"]`);
+  if (await link.count() === 0) {
+    return;
+  }
+  await link.click();
+  await page.waitForFunction(one => document.body.dataset.part === one, part);
+};
 export const button = (page: Page, name: string, inside = '#page'): Promise<void> => page.locator(inside).getByRole('button', { name, exact: true }).first().click();
 export const textsIn = (page: Page, selector: string): Promise<string[]> =>
   page.locator(selector).evaluateAll(nodes => nodes.map(node => (node.textContent ?? '').replace(/\s+/g, ' ').trim()));

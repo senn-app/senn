@@ -4,6 +4,7 @@
   import { drawn } from './drawn.ts';
   import Holds from './Holds.svelte';
   import Name from './Name.svelte';
+  import NotWanted from './NotWanted.svelte';
   import type { Own } from './own-parts.ts';
   import { saidBefore } from './phrases.ts';
   import type { Finding, Part, Says, View } from './read.ts';
@@ -12,7 +13,7 @@
   import Say from './Say.svelte';
   import { hasText } from './sentence.ts';
   import Sentences from './Sentences.svelte';
-  import { saysOf } from './state.ts';
+  import { isRatedHigh, saysOf } from './state.ts';
   import type { Pick, State } from './state.ts';
   import Text from './Text.svelte';
   import Why from './Why.svelte';
@@ -38,18 +39,21 @@
   // What the one above says word for word is not said again.
   const says = $derived<Finding['says']>([question.says[0], ...question.says.slice(1).filter(one => !hasText(before?.says ?? [], one))]);
   const drawing = $derived(drawn(view, question));
+  const place = $derived(question.places[0] ?? null);
   const answered = $derived(question.parts.filter(part => saysOf(given.answers, part) !== null).length);
   const firstOpen = $derived(question.parts.find(part => saysOf(given.answers, part) === null));
   // An old program in the drawing says what has changed. Then the sentence about it stands only in the part that opens.
   const saysChange = $derived(drawing === null || drawing.then === null);
   const hasInset = $derived(drawing !== null || question.whyHere !== null || question.notChecked !== null || question.earlier !== null);
+  // A new tap on an answer closes the box in NotWanted, while the line itself stays.
+  const picked = $derived(question.parts.map(part => `${part.key}:${given.picks.get(part.key)?.says ?? ''}`).join(' '));
 </script>
 
 <article class="question" aria-labelledby={asked}>
   {#if hasInset}
     <div class="inset">
       {#if drawing}
-        <Drawing {drawing} asks={row => row.asks.some(({ question: one, part }) => one === question && saysOf(given.answers, part) === null)} />
+        <Drawing {drawing} asks={row => row.asks.some(({ question: one, part }) => one === question && saysOf(given.answers, part) === null)} onMap={place ? () => onrow(place.index) : undefined} describedBy={asked} />
       {:else if question.whyHere !== null}
         <p><Text text={question.whyHere} />{#if question.severity !== null}{' '}{say(words.rated, { severity: words.severity[question.severity] })}{/if}</p>
       {/if}
@@ -62,6 +66,9 @@
   {/if}
 
   <Sentences {says} level={3} id={asked} />
+  {#if question.severity !== null && isRatedHigh(question)}
+    <p class="rated-line">{say(words.rated, { severity: words.severity[question.severity] })}</p>
+  {/if}
 
   {#if question.parts.length > 1}<p class="ask">{words.each}{#if answered > 0}{' '}{say(words.answeredOf, { count: answered, all: question.parts.length })}{/if}</p>{/if}
   {#each question.parts as part (part.key)}
@@ -82,12 +89,12 @@
           {/each}
         </div>
         {#if own && answersFor(part).length === 0}<p class="small">{own.says.noLine}</p>{/if}
-        {#if part === firstOpen && before === null}<p class="small nothing-changes">{view.answers.length === 2 ? words.changesNothing : words.noneChanges}</p>{/if}
+        {#if part === firstOpen && before === null}<p class="small nothing-changes">{answersFor(part).length === 2 ? words.changesNothing : words.noneChanges}</p>{/if}
         <!-- It is there from the start, so that a screen reader says what comes into it. -->
         <div class="ask not-yet" role="status">{#if pick && own}{own.says.typeIt}{:else if pick}{words.notYet}{#if pick.says !== 'not_true' && (question.reasons?.[pick.says] ?? []).length > 0}{' '}{words.oneTap}{/if}{/if}</div>
         {#if pick && own}
           <own.Line line={own.lineOf(part, pick.says) ?? ''} />
-          <p class="small">{words.countsLater}</p>
+          <p class="small next-look"><Text text={own.says.countsLater} /></p>
           <Holds {part} here={pick} />
         {:else if pick}
           <Reasons {question} {part} {pick} {onanswer} {ondraft} />
@@ -96,9 +103,13 @@
     </div>
   {/each}
 
-  <Why found={question} answers={given.answers} isAsked todo above={saysChange ? 'both' : 'said'}>
+  {#if answered < question.parts.length}
+    {#key picked}<NotWanted {question} />{/key}
+  {/if}
+
+  <Why found={question} answers={given.answers} isAsked todo={false} above={saysChange ? 'both' : 'said'} noRated={isRatedHigh(question)}>
     <p class="foot">
-      <code>{question.shownId}</code>
+      <span><span class="small">{words.itsNumber}</span> <code>{question.shownId}</code></span>
       {#if question.since !== null && view.compared}<span class="small">{words.compared[view.compared.kind][question.since]}</span>{/if}
       {#if question.places[0]}
         {const { index } = $derived(question.places[0])}

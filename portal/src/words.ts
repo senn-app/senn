@@ -14,16 +14,25 @@ export const words = {
   nothingLeaves: 'Nothing leaves this page yet. Load it again, and your answers here are gone.',
 
   question: 'Yours to decide',
+  parts: { question: 'Questions', worth: 'Worth doing', map: 'Map', numbers: 'Numbers' },
+  partsNav: 'Parts of the page',
+  navQuestions: 'Questions, {count} open',
   noQuestion: 'No open question.',
   allAnswered: 'You answered every question.',
   // Below one of these two. It leads to the list behind the tile.
   butChanged: { one: 'But 1 port or site is new or has another program behind it.', many: 'But {count} ports or sites are new or have another program behind them.' },
   // The part of the card that opens. The second is for when the file says what was not read.
   fold: { why: 'Why', unread: 'Why, and what we did not read' },
-  whyHere: 'Why it stands here',
+  whyHere: 'Why it is here',
   rated: 'Rated {severity}.',
   severity: { informational: 'informational', low: 'low', medium: 'medium', high: 'high', critical: 'critical' },
   todo: 'What to do',
+  itsNumber: 'Its number:',
+  notWanted: {
+    line: 'True, and I do not want it',
+    then: 'Then change it on the server.',
+    note: 'No answer is needed. When Senn sees the change, it stops asking.',
+  },
   changed: 'Asked again',
   // For a screen reader, where the eye sees a line through the name.
   before: 'Before, this was',
@@ -46,14 +55,23 @@ export const words = {
   portAnd: 'port {number} ({protocol})',
   onMap: 'Show it on the map',
   more: { one: '1 more waits for you', many: '{count} more wait for you' },
+  moreHigh: '{count} more wait for you, {high} of them rated high',
+  moreOneHigh: '1 more waits for you, rated high',
+  moreCritical: '{count} more wait for you, {critical} of them rated critical',
+  moreOneCritical: '1 more waits for you, rated critical',
+  moreKind: '{count} more of this kind',
+  moreKindHigh: '{count} more of this kind, {high} of them rated high',
+  moreKindCritical: '{count} more of this kind, {critical} of them rated critical',
+  worth: 'Worth doing',
+  worthNote: 'Nothing to answer here. When you have done it on the server, it goes away the next time Senn looks.',
 
   answer: { intended: 'Intended', not_intended: 'Not intended', not_true: 'Not true' },
   answerInText: { intended: 'intended', not_intended: 'not intended', not_true: 'not true' },
   each: 'Each of these has its own answer.',
   answeredOf: '{count} of {all} answered.',
-  changesNothing: 'Neither answer changes anything on the server.',
+  changesNothing: 'Neither answer changes how your server runs.',
   // When there are not two buttons.
-  noneChanges: 'No answer changes anything on the server.',
+  noneChanges: 'No answer changes how your server runs.',
   covers: 'Your answer is for: {covers}',
   coversNow: 'An answer now would be for: {covers}',
   until: 'Until when: {until}',
@@ -66,7 +84,7 @@ export const words = {
   oneTap: 'One tap is enough.',
   notYetThere: 'You tapped an answer here. It counts once you say why.',
   own: 'In your own words',
-  save: 'Save',
+  save: 'Use these words',
   takeBack: 'Take it back',
   toFix: 'Yours to fix',
   showQuestion: 'Show the question',
@@ -121,7 +139,8 @@ export const words = {
   close: 'Close',
 
   map: 'What can reach what',
-  mapHead: 'Known holes stand here when they are critical or high and have a fix. Tap a row to see whether we looked.',
+  mapHead: 'Known holes stand here only when they are critical or high and a fix is out.',
+  mapTap: 'Tap a row to see whether we looked for them.',
   leadsTo: 'leads to',
   // Where the program behind a port, or what a site is passed on to, should stand.
   missing: { program: 'program not read', target: 'target not read' },
@@ -158,8 +177,8 @@ export const words = {
   holesFoundAtLeastMany: 'At least {counts}, with a fix, in the worst of the images that we looked into.',
   // Then the numbers have no link.
   holesUnnamed: 'No finding under “Known holes with a fix” names this row.',
-  noHoles: 'We looked for critical and high ones with a fix, and found none.',
-  noHolesInPart: 'In what we looked into, we found no critical or high one with a fix.',
+  noHoles: 'We looked for critical and high holes with a fix, and found none.',
+  noHolesInPart: 'In what we looked into, we found no critical or high hole with a fix.',
   holesOnlyImages: 'We look for known holes only in the images of Docker containers.',
   holesNobody: 'Nobody looked for known holes here.',
   holesNoProgram: 'We did not read what is behind this port, so we did not look for known holes here.',
@@ -190,11 +209,11 @@ export const words = {
     // The name is not said, because it is from the address, and anybody can write a link.
     missing: 'There is no example with this name.',
     empty: 'There is none in this page yet.',
-    before: 'Something stands before this page in the file, such as a line that the server prints when you log in. So the rules of the page do not hold, and it shows nothing. Take that away, and get the page again.',
-    format: 'It is not in the format {format}.',
-    field: 'Something is missing in it, or not as it should be: {field}',
+    before: 'Something stands before this page in the file, such as a line that the server prints when you log in. So the page shows nothing. Stop the server from printing it, and get the page again.',
+    format: 'It is not a {format} file.',
+    field: 'A field is missing or not as it should be: {field}',
     size: 'It is too big. This page shows files of up to {characters} characters and {values} values.',
-    mistake: 'The page made a mistake while it drew the file.',
+    mistake: 'The page made a mistake while it showed the file.',
   },
 } as const;
 

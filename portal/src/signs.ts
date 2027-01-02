@@ -9,18 +9,21 @@ const unseen = /(?! )[\p{C}\p{Z}\p{Default_Ignorable_Code_Point}\u2800]/gu;
 // only as many stay as a word can need. We counted them in words of 17 scripts:
 // - of marks that belong to no script, such as accents: 3, in old Greek and in Arabic with all its vowels
 // - of the marks of a script itself: 3, and 4 leaves room for Hebrew as it is sung. In Burmese 6, in a word of every day
+// - in Thai 2, a vowel sign and a tone (Lao can need 3, so it keeps 4)
 // - the same mark twice in a row: never
 // A few signs of Tibetan prayers have up to 8. Those are not names of programs, and they show codes.
 const inARow = /\p{M}{2,}/gu;
 const ofNoScript = /\p{Script=Inherited}/u;
 const ofBurmese = /\p{Script=Myanmar}/u;
+const ofThai = /\p{Script=Thai}/u;
 const unpiled = (row: string): string => {
   let accents = 0;
   let before = '';
   return Array.from(row, (mark, i) => {
     const isAccent = ofNoScript.test(mark);
     accents += isAccent ? 1 : 0;
-    const isTooMuch = mark === before || accents > 3 || i >= (ofBurmese.test(mark) ? 6 : 4);
+    const limit = ofThai.test(mark) ? 2 : ofBurmese.test(mark) ? 6 : 4;
+    const isTooMuch = mark === before || accents > 3 || i >= limit;
     before = mark;
     return isTooMuch ? code(mark) : mark;
   }).join('');

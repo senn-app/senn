@@ -2,6 +2,7 @@
 import { hasText, isSameText } from './sentence.ts';
 import type { Sentence } from './sentence.ts';
 import type { Answer, Finding, Later, Part, Row, Says, Tile, TileKey, View } from './read.ts';
+import { say, words } from './words.ts';
 
 export interface Given {
   says: Says;
@@ -26,13 +27,15 @@ export interface State {
   tile: TileKey | null;
   current: string | null;
   moreOpen: boolean;
+  // The items whose fourth and later cards or Worth-doing findings are shown, by their item key.
+  openItems: ReadonlySet<string>;
   last: string | null;
   // The rows of the map that are open, by their index.
   rows: ReadonlySet<number>;
 }
 
 export const start = (): State => ({
-  answers: new Map(), picks: new Map(), tile: null, current: null, moreOpen: false, last: null, rows: new Set(),
+  answers: new Map(), picks: new Map(), tile: null, current: null, moreOpen: false, openItems: new Set(), last: null, rows: new Set(),
 });
 
 // The answer in the file that holds: the one that came after the visit takes the place of the one before, also when it was taken back.
@@ -118,6 +121,22 @@ export const statusAnswers = (answers: Answers, row: Row): Together => {
   }
   return holes.includes(null) ? together([...others, ...holes]) : together(others);
 };
+
+// The line of a group that has more findings than fit at first.
+export const moreKind = (hidden: number, critical: number, high: number): string =>
+  critical > 0
+    ? say(words.moreKindCritical, { count: hidden, critical })
+    : high === 0 ? say(words.moreKind, { count: hidden }) : say(words.moreKindHigh, { count: hidden, high });
+
+export const isRatedHigh = (found: Finding): boolean => found.severity === 'high' || found.severity === 'critical';
+export const isRatedCritical = (found: Finding): boolean => found.severity === 'critical';
+
+// The key of an item under "Yours to decide" and "Worth doing", for what somebody opened.
+export const itemKey = (found: Finding): string => found.item ?? found.key;
+
+// Three stand first. A fourth is not hidden alone: four need no line.
+export const shownCount = (count: number, open: boolean): number => open || count <= 4 ? count : 3;
+export const hiddenCount = (count: number, open: boolean): number => count - shownCount(count, open);
 
 // Neighbours in a list that are one item in the note stand in one line. Each keeps its own answer.
 export const itemsOf = (list: readonly Finding[]): [Finding, ...Finding[]][] => {

@@ -17,6 +17,96 @@
   "left_out": 0,
   "questions": [
     {
+      "id": "a2f0c6d19b7e4835",
+      "rule": "R-EXP-01",
+      "kind": "silent_expiry",
+      "decides": "you",
+      "says": [
+        [
+          "The certificate of ",
+          {
+            "name": "photos.example.org"
+          },
+          " on port 443 ends in 2 days, on 7 March 2030."
+        ],
+        "After that, browsers and apps refuse to connect."
+      ],
+      "why_here": null,
+      "severity": "critical",
+      "reach": null,
+      "what_to_do": "If it is still needed, renew it, and look why that did not happen on its own.",
+      "not_checked": null,
+      "rows": [
+        "listener:tcp/0.0.0.0/443"
+      ]
+    },
+    {
+      "id": "83d0b1d4c60b3fac",
+      "rule": "R-HOLE-01",
+      "kind": "out_of_date",
+      "decides": "you",
+      "says": [
+        [
+          "The image ",
+          {
+            "name": "shop:1"
+          },
+          " has known holes with a fix: 2 critical, 31 high."
+        ],
+        [
+          "These 2 containers use it: ",
+          {
+            "name": "shop"
+          },
+          ", ",
+          {
+            "name": "shop-worker"
+          },
+          "."
+        ],
+        "The scanner only compares version numbers: it cannot tell whether one can be used here."
+      ],
+      "why_here": null,
+      "severity": "high",
+      "reach": null,
+      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
+      "not_checked": null,
+      "each": [
+        {
+          "id": "83d0b1d4c60b3fac",
+          "name": "shop",
+          "rows": [
+            "container:shop"
+          ],
+          "covers": [
+            "the container ",
+            {
+              "name": "shop"
+            },
+            ", and the known holes with a fix in its image as counted on 5 March 2030 (2 critical, 31 high). It is not for one hole alone, and not for other containers with the same image"
+          ],
+          "until": "We do not ask again, unless it gets more severe, or the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 50 or 200.",
+          "answer": null
+        },
+        {
+          "id": "b7c51f0a93de2468",
+          "name": "shop-worker",
+          "rows": [
+            "container:shop-worker"
+          ],
+          "covers": [
+            "the container ",
+            {
+              "name": "shop-worker"
+            },
+            ", and the known holes with a fix in its image as counted on 5 March 2030 (2 critical, 31 high). It is not for one hole alone, and not for other containers with the same image"
+          ],
+          "until": "We do not ask again, unless it gets more severe, or the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 50 or 200.",
+          "answer": null
+        }
+      ]
+    },
+    {
       "id": "8b17492e006d7944",
       "rule": "R-REACH-02",
       "kind": "too_much_reachable",
@@ -49,30 +139,6 @@
         "listener:tcp/0.0.0.0/9100"
       ],
       "since": "new"
-    },
-    {
-      "id": "a2f0c6d19b7e4835",
-      "rule": "R-EXP-01",
-      "kind": "silent_expiry",
-      "decides": "you",
-      "says": [
-        [
-          "The certificate of ",
-          {
-            "name": "photos.example.org"
-          },
-          " on port 443 ends in 2 days, on 7 March 2030."
-        ],
-        "After that, browsers and apps refuse to connect."
-      ],
-      "why_here": null,
-      "severity": "critical",
-      "reach": null,
-      "what_to_do": "If it is still needed, renew it, and look why that did not happen on its own.",
-      "not_checked": null,
-      "rows": [
-        "listener:tcp/0.0.0.0/443"
-      ]
     },
     {
       "id": "da09e55e7c2dc149",
@@ -221,79 +287,6 @@
           "until": "We do not ask again, unless another program listens there, or none, or another account opens it."
         }
       }
-    },
-    {
-      "id": "83d0b1d4c60b3fac",
-      "rule": "R-HOLE-01",
-      "kind": "out_of_date",
-      "decides": "you",
-      "says": [
-        [
-          "The image ",
-          {
-            "name": "shop:1"
-          },
-          " has known holes with a fix: 2 critical, 31 high."
-        ],
-        [
-          "These 2 containers use it: ",
-          {
-            "name": "shop"
-          },
-          ", ",
-          {
-            "name": "shop-worker"
-          },
-          "."
-        ],
-        "The scanner only compares version numbers: it cannot tell whether one can be used here."
-      ],
-      "why_here": null,
-      "severity": "high",
-      "reach": null,
-      "what_to_do": "If you want the fixes, look whether a newer version is out. Fixed versions of the packages exist, but we cannot see whether an image has them. If none does, build the image anew or use another one.",
-      "not_checked": null,
-      "each": [
-        {
-          "id": "83d0b1d4c60b3fac",
-          "name": "shop",
-          "rows": [
-            "container:shop"
-          ],
-          "covers": [
-            "the container ",
-            {
-              "name": "shop"
-            },
-            ", and the known holes with a fix in its image as counted on 5 March 2030 (2 critical, 31 high). It is not for one hole alone, and not for other containers with the same image"
-          ],
-          "until": "We do not ask again, unless it gets more severe, or the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 50 or 200.",
-          "answer": null
-        },
-        {
-          "id": "b7c51f0a93de2468",
-          "name": "shop-worker",
-          "rows": [
-            "container:shop-worker"
-          ],
-          "covers": [
-            "the container ",
-            {
-              "name": "shop-worker"
-            },
-            ", and the known holes with a fix in its image as counted on 5 March 2030 (2 critical, 31 high). It is not for one hole alone, and not for other containers with the same image"
-          ],
-          "until": "We do not ask again, unless it gets more severe, or the critical holes with a fix reach 3, 10 or 30, or the high ones with a fix reach 50 or 200.",
-          "answer": null,
-          "later": {
-            "at": "2030-03-06T08:30:00Z",
-            "answer": {
-              "says": "not_true",
-              "at": "2030-03-06T08:30:00Z"
-            }
-          }
-        }
-      ]
     }
   ],
   "changed_without_question": [],
@@ -302,12 +295,12 @@
       "key": "open_questions",
       "count": 6,
       "leads_to": [
-        "8b17492e006d7944",
         "a2f0c6d19b7e4835",
+        "83d0b1d4c60b3fac",
+        "8b17492e006d7944",
         "da09e55e7c2dc149",
         "5f3b8e07c4d2a916",
-        "3c9d71e2f8a05b64",
-        "83d0b1d4c60b3fac"
+        "3c9d71e2f8a05b64"
       ],
       "not_checked": 0,
       "could_not_see": null
@@ -856,13 +849,13 @@
       "kind": "out_of_date",
       "decides": "crew",
       "says": [
-        "14 security updates are not installed.",
+        "14 security updates wait to be installed.",
         "They close holes that are publicly known."
       ],
       "why_here": null,
       "severity": "high",
       "reach": null,
-      "what_to_do": "If you want them now, install them in a quiet hour: some services restart on the way.",
+      "what_to_do": "If you have no reason to hold them back, install them. A service may restart on the way.",
       "not_checked": null
     },
     {

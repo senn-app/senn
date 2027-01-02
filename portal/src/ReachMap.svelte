@@ -24,9 +24,9 @@
   const hasDoors = $derived(view.groups.some(group => !inside(group.key) && group.rows.length > 0));
 </script>
 
-<section class="map-part" aria-labelledby="map">
-  <h2 id="map">{words.map}</h2>
-  {#if view.rows.length > 0}<p class="small map-head">{words.mapHead}</p>{/if}
+<section class="map-part" aria-labelledby="map" data-part="map">
+  <h2 id="map" tabindex="-1">{words.map}</h2>
+  {#if view.rows.length > 0}<p class="small map-head">{words.mapHead}{' '}<span class="map-tap">{words.mapTap}</span></p>{/if}
   {#if blind !== null}<p class="maybe-more map-doubt"><b>{words.maybeMore}</b> <span><Text text={blind} /></span></p>{/if}
   <div class={['groups', { 'no-doors': !hasDoors }]}>
     {#each view.groups as group (group.key)}
@@ -38,10 +38,10 @@
           <div class="group-label">
             <h3 id="group-{group.key}-{p}"><Text text={title} /></h3>
             {#if group.blind !== null && blind === null}<p class="maybe-more"><b>{words.maybeMore}</b> <span><Text text={group.blind} /></span></p>{/if}
-            {#if group.notRead.length > 0}
-              <p class="for-all">{words.forEach}{#each group.notRead as text, i (i)}{' '}<span><Text {text} /></span>{/each}</p>
-            {/if}
             {#if rows.length === 0 && (group.blind === null || blind !== null)}<p class="for-all">{blind === null ? words.emptyGroup : words.cannotSay}</p>{/if}
+            {#if group.notRead.length > 0}
+              <p class="for-all">{#if rows.length > 0}{words.forEach}{/if}{#each group.notRead as text, i (i)}{i > 0 || rows.length > 0 ? ' ' : ''}<span><Text {text} /></span>{/each}</p>
+            {/if}
           </div>
           {#if rows.length > 0}
             <ul class="rows" aria-labelledby="group-{group.key}-{p}">

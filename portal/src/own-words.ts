@@ -1,16 +1,20 @@
 // The words that only the page for somebody's own server says. What both pages say is in words.ts.
 export const ownWords = {
+  // Before the page starts, or where scripts do not run.
+  preview: 'This page does not work here. Open the file in a browser such as Chrome, with JavaScript turned on. On an iPhone or iPad, open it on a computer instead.',
   about: 'Private, and not for posting. It shows what Senn saw at the time below, and does not change by itself.',
 
   // After a tap on an answer.
-  typeIt: 'This page sends nothing. To answer, type this line on the server, with the account that Senn runs with:',
-  copy: 'Copy the line',
+  typeIt: 'This page sends nothing. To answer, run this command on the server, with the account that Senn runs with:',
+  copy: 'Copy the command',
   copied: 'Copied.',
-  notCopied: 'The browser did not allow it. The line is marked now, so that you can copy it yourself.',
+  notCopied: 'The browser did not allow it. The command is selected, so you can copy it yourself.',
+  holdCopy: 'Hold your finger on the command, then tap Copy.',
   reason: 'To give a reason, add --why and your words in quotes.',
-  tapped: 'You tapped an answer here. It counts only when you type its line on the server.',
-  noLine: 'This page has no line for an answer to this one.',
-  leaves: 'A tap here sends nothing. An answer counts when you type its line on the server.',
+  countsLater: 'It counts the next time Senn looks. To look now, run senn checkup there, and then get this page again.',
+  tapped: 'You tapped an answer here. It counts only when you run its command on the server.',
+  noLine: 'This page has no command for an answer to this one.',
+  leaves: 'A tap here sends nothing. An answer counts when you run its command on the server.',
 
   // The findings that stand behind no number.
   others: 'Also found',

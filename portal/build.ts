@@ -9,6 +9,7 @@ import { build, transform } from 'esbuild';
 import type { Plugin } from 'esbuild';
 import { compile, parse } from 'svelte/compiler';
 import { place, putData } from './block.ts';
+import { ownWords } from './src/own-words.ts';
 import { words } from './src/words.ts';
 
 const portal = import.meta.dirname;
@@ -166,7 +167,12 @@ const emptyPage = async (html: string, start: string): Promise<string> => {
   put('style-src {style}', `style-src ${hash(style)}`);
   put('href="favicon.svg"', `href="${picture('favicon.svg')}"`);
   put('src="logo.svg"', `src="${picture('logo.svg')}"`);
-  put('{noscript}', asHtml(words.noScript));
+  if (page.includes('{noscript}')) {
+    put('{noscript}', asHtml(words.noScript));
+  }
+  if (page.includes('{preview}')) {
+    put('{preview}', asHtml(ownWords.preview));
+  }
   put('<link rel="stylesheet" href="style.css">', `<style>${style}</style>`);
   put('<!-- licences -->', comment(licences.map(name => `${name}\n\n${readFileSync(join(portal, name), 'utf8').trim()}`).join('\n\n\n')));
   put('<script src="too-old.ts"></script>', `<script>${small}</script>`);

@@ -8,7 +8,7 @@ import type { SennFile, Sentence } from '../src/format.ts';
 import { limits, read, Unreadable } from '../src/read.ts';
 import type { Finding, Tile, View } from '../src/read.ts';
 import { ownWords, visible } from '../src/signs.ts';
-import { asking, holesAnswers, isBare, linesOf, openQuestions, ownAnswer, sharedBy, statusAnswers, uncheckedOf } from '../src/state.ts';
+import { asking, hiddenCount, holesAnswers, isBare, linesOf, openQuestions, ownAnswer, sharedBy, shownCount, statusAnswers, uncheckedOf } from '../src/state.ts';
 import { asText, isSameText } from '../src/sentence.ts';
 import { at, changed, file, first, full, large, names, portal, said, senn, sennNames, strings, text, view } from './files.ts';
 
@@ -261,9 +261,9 @@ test('what was answered after the visit holds, and the numbers of the file stay 
   const [open, answered] = [tile(v, 'open_questions'), tile(v, 'answered')];
   assert.ok(open.key === 'open_questions' && answered.key === 'answered');
   assert.deepEqual([open.count, answered.count], [6, 1]);
-  // One question has its answer, one has it for one of two containers, and an answer was taken back.
+  // One question has its answer and an answer was taken back.
   assert.equal(openQuestions(new Map(), v).length, 5);
-  assert.deepEqual([open, answered].map(one => linesOf(one, new Map(), v).length), [5, 2]);
+  assert.deepEqual([open, answered].map(one => linesOf(one, new Map(), v).length), [5, 1]);
   const back = [...v.findings.values()].find(found => found.parts.some(one => one.later?.answer === null));
   assert.ok(back && answered.lines.includes(back) && !linesOf(answered, new Map(), v).includes(back));
   refused(changed('questions.0.later', { at: '2030-03-06' }), 'questions[0].later.answer');
@@ -303,6 +303,40 @@ test('the made-up files hold every new field, with and without something in it',
   assert.ok(rows.some(row => row.known_holes?.critical === 0 && row.known_holes.high > 0));
   assert.ok(rows.some(row => (row.known_holes?.critical ?? 0) > 0));
   assert.equal(file('many-ports').reach.groups.flatMap(group => group.rows).length, 37);
+});
+
+test('the made-up files say what Senn would say', () => {
+  const own = view('own-server');
+  const rank: Record<string, number> = { critical: 5, high: 4, medium: 3, low: 2, informational: 1 };
+  const severities = own.questions.map(question => rank[question.severity ?? ''] ?? 0);
+  assert.deepEqual(severities, [...severities].sort((a, b) => b - a));
+  assert.equal(own.questions[0]?.id, 'a2f0c6d19b7e4835');
+  const openIds = openQuestions(new Map(), own).map(found => found.id);
+  const answeredTile = tile(own, 'answered');
+  assert.ok(answeredTile.key === 'answered');
+  const answeredIds = linesOf(answeredTile, new Map(), own).map(found => found.id);
+  assert.deepEqual(openIds.filter(id => answeredIds.includes(id)), []);
+
+  const many = view('many-questions');
+  const data = file('many-questions');
+  const anywhere = many.groups.find(group => group.key === 'anywhere');
+  const containers = many.groups.find(group => group.key === 'containers');
+  assert.ok(anywhere && containers);
+  const publicContainers = new Set(anywhere.rows.flatMap(row => row.leadsTo.filter(to => to.id.startsWith('container:')).map(to => to.id)));
+  assert.deepEqual(containers.rows.map(row => row.id).filter(id => publicContainers.has(id)), []);
+  for (const [id, port] of [['0000000000000109', 8080], ['000000000000010a', 9443]] as const) {
+    const found = many.findings.get(id);
+    assert.ok(found);
+    assert.equal(found.reach?.group, 'anywhere');
+    assert.ok(found.places.some(place => place.port?.number === port));
+    assert.ok(found.whyHere !== null && asText(found.whyHere).includes('anywhere'));
+  }
+  assert.equal(many.findings.get('0000000000000118'), undefined);
+  const group = data.reach.groups.find(one => one.key === 'containers');
+  assert.ok(group);
+  assert.ok(Array.isArray(group.titles[0]));
+  assert.ok(JSON.stringify(group.titles[0]).includes('"name":"front"'));
+  assert.ok(!JSON.stringify(data).includes('proxy'));
 });
 
 test('the page keeps the order of the file', () => {
@@ -529,17 +563,39 @@ test('an id of a thing has a kind and a name', () => {
 test('format, rule 12: a finding that no tile names is kept apart, and a question always has a tile', () => {
   const data = file('one-question');
   assert.deepEqual(read(data).unnamed, []);
-  data.everything.push({ ...first(data.everything), id: 'nobody names me', each: null });
+  data.everything.push({ ...first(data.everything), id: 'nobody names me', each: null, what_to_do: null });
   assert.deepEqual(read(data).unnamed.map(found => found.id), ['nobody names me']);
   // Six, and one whose answer was taken back after the visit, so that it stands behind no tile any more.
   const { unnamed } = view('own-server');
-  assert.deepEqual([unnamed.length, unnamed.filter(found => found.parts.some(part => part.later !== null)).map(found => found.id)], [7, ['e31d7dd25c71c405']]);
+  assert.deepEqual([unnamed.length, unnamed.filter(found => found.parts.some(part => part.later !== null)).map(found => found.id)], [1, ['e31d7dd25c71c405']]);
   // The example has no place for them.
-  assert.ok(names.every(name => ['own-server', 'large-server'].includes(name) || view(name).unnamed.length === 0));
+  assert.ok(names.every(name => ['own-server', 'large-server', 'many-questions'].includes(name) || view(name).unnamed.length === 0));
   // A question with its answer in the file is not open, so another tile has to name it.
   const answered = changed('questions.0.answer', { says: 'intended', at: '2030-03-05' });
   Object.assign(first(answered.tiles), { count: 0, leads_to: [] });
   refused(answered, 'tiles[3].leads_to');
+});
+
+test('Worth doing takes unnamed findings with something to do, worst rating first, items together, and no rating last', () => {
+  const own = view('own-server');
+  assert.deepEqual(own.worth.map(found => found.key), ['everything[0]', 'everything[1]', 'everything[2]', 'everything[3]', 'everything[5]', 'everything[6]']);
+  assert.deepEqual(own.unnamed.map(found => found.key), ['everything[4]']);
+  // Item of two counts with its worst, stays together, ties keep file order, no rating last.
+  const data = structuredClone(file('own-server'));
+  const items = data.everything;
+  at(items, 0).severity = 'low';
+  at(items, 0).item = 'pair';
+  at(items, 1).severity = 'critical';
+  at(items, 2).severity = 'high';
+  at(items, 2).item = 'pair';
+  at(items, 3).severity = 'medium';
+  at(items, 5).severity = 'low';
+  at(items, 6).severity = null;
+  assert.deepEqual(read(data).worth.map(found => found.key), ['everything[1]', 'everything[0]', 'everything[2]', 'everything[3]', 'everything[5]', 'everything[6]']);
+  // The one left in Also found moves there when it has something to do, and Also found is empty.
+  at(items, 4).what_to_do = 'Do it.';
+  assert.deepEqual(read(data).unnamed, []);
+  assert.ok(read(data).worth.some(found => found.key === 'everything[4]'));
 });
 
 test('format, rule 13: a finding says at least one sentence, in a list', () => {
@@ -1036,5 +1092,15 @@ test('what Senn itself writes is read, with all of its findings and rows', () =>
     const v = read(data);
     assert.equal(v.findings.size, data.questions.length + data.everything.length, name);
     assert.equal(v.rows.length, data.reach.groups.flatMap(group => group.rows).length, name);
+  }
+});
+
+test('three cards stand first, and one hidden card is shown instead of a line', () => {
+  for (const [count, open, shown, hidden] of [
+    [3, false, 3, 0], [4, false, 4, 0], [5, false, 3, 2], [9, false, 3, 6],
+    [3, true, 3, 0], [4, true, 4, 0], [5, true, 5, 0], [9, true, 9, 0],
+  ] as const) {
+    assert.equal(shownCount(count, open), shown, `${count} ${open}`);
+    assert.equal(hiddenCount(count, open), hidden, `${count} ${open}`);
   }
 });

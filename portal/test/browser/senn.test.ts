@@ -8,7 +8,7 @@ import { isSameText } from '../../src/sentence.ts';
 import { visibleName } from '../../src/signs.ts';
 import { words } from '../../src/words.ts';
 import { first, said, senn, sennNames } from '../files.ts';
-import { openOwn, tap, textsIn } from './open.ts';
+import { openOwn, tap, textsIn, toPart } from './open.ts';
 
 test('a number that Senn did not count is "not known", and every other one is a number', async () => {
   let unknown = 0;
@@ -46,6 +46,7 @@ test('a long name is cut on the map, and its row has all that the file has. A na
   const { rows } = read(data);
   const opened = await openOwn(data);
   const { page } = opened;
+  await toPart(page, 'map');
   // How long they are is a matter of Senn. The map has room for 80 signs.
   const namesOf = (row: typeof rows[number]): string[] => [row.id, ...row.leadsTo.map(to => to.id)].map(id => visibleName(nameInId(id))).filter(name => [...name].length > 80);
   const long = rows.filter(row => namesOf(row).length > 0);

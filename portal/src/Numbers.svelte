@@ -71,26 +71,28 @@
   {/if}
 {/snippet}
 
-<section aria-labelledby="numbers">
-  <h2 id="numbers">{words.numbers}</h2>
-  <div class="tiles">
-    {#each tiles as tile (tile.key)}
-      {const doubt = $derived(isWide(tile) ? null : blindOf(tile))}
-      <button type="button" class={['tile', { wide: isWide(tile) }]} id="tile-{tile.key}" aria-expanded={tile === openTile} aria-describedby={doubt === null ? undefined : `doubt-${tile.key}`} onclick={() => ontile(tile)}>
-        <span class="label">{titleOf(tile)}</span>
-        <span class={['number', { words: number(tile) === words.notKnown }]}>{number(tile)}</span>
-        {#if tile.key === 'known_holes'}<span class="label tile-note">{words.whichHoles}</span>{/if}
-        {#if tile.key === 'since_last_visit' && number(tile) !== words.notKnown}<span class="label tile-note">{words.whichSince}</span>{/if}
-        {#if uncheckedOf(tile, given.answers, view) > 0}<span class="label strong">{say(words.notChecked, { count: uncheckedOf(tile, given.answers, view) })}</span>{/if}
-        {#if tile.key === 'since_last_visit' && view.changed.length > 0}<span class="label strong">{view.changed.length === 1 ? words.withoutQuestion.one : say(words.withoutQuestion.many, { count: view.changed.length })}</span>{/if}
-        {#if tile.key === 'since_last_visit' && view.compared === null}<span class="label tile-blind">{words.nothingToCompare}</span>{/if}
-        {#if isWide(tile) && blindOf(tile) !== null}<span class="label tile-blind"><Text text={blindOf(tile) ?? ''} /></span>{/if}
-        {#if isWithoutImages(tile)}<span class="label tile-blind">{words.holesOnlyImages}</span>{/if}
-      </button>
-      <!-- Without an open question, the box on top says the doubt about that, and the tile points to it there. -->
-      <!-- In a small tile a sentence would be many lines high. So it stands below the three, and says which one it is about. -->
-      {#if doubt !== null && !(tile.key === 'open_questions' && isAllAnswered)}<p class="tile-doubt" id="doubt-{tile.key}"><b>{say(words.tileSays, { tile: titleOf(tile) })}</b> <Text text={doubt} /></p>{/if}
-    {/each}
+<section aria-labelledby="numbers" data-part="numbers">
+  <div class="numbers-head">
+    <h2 id="numbers" tabindex="-1">{words.numbers}</h2>
+    <div class="tiles">
+      {#each tiles as tile (tile.key)}
+        {const doubt = $derived(isWide(tile) ? null : blindOf(tile))}
+        <button type="button" class={['tile', { wide: isWide(tile) }]} id="tile-{tile.key}" aria-expanded={tile === openTile} aria-describedby={doubt === null ? undefined : `doubt-${tile.key}`} onclick={() => ontile(tile)}>
+          <span class="label">{titleOf(tile)}</span>
+          <span class={['number', { words: number(tile) === words.notKnown }]}>{number(tile)}</span>
+          {#if tile.key === 'known_holes'}<span class="label tile-note">{words.whichHoles}</span>{/if}
+          {#if tile.key === 'since_last_visit' && number(tile) !== words.notKnown}<span class="label tile-note">{words.whichSince}</span>{/if}
+          {#if uncheckedOf(tile, given.answers, view) > 0}<span class="label strong">{say(words.notChecked, { count: uncheckedOf(tile, given.answers, view) })}</span>{/if}
+          {#if tile.key === 'since_last_visit' && view.changed.length > 0}<span class="label strong">{view.changed.length === 1 ? words.withoutQuestion.one : say(words.withoutQuestion.many, { count: view.changed.length })}</span>{/if}
+          {#if tile.key === 'since_last_visit' && view.compared === null}<span class="label tile-blind">{words.nothingToCompare}</span>{/if}
+          {#if isWide(tile) && blindOf(tile) !== null}<span class="label tile-blind"><Text text={blindOf(tile) ?? ''} /></span>{/if}
+          {#if isWithoutImages(tile)}<span class="label tile-blind">{words.holesOnlyImages}</span>{/if}
+        </button>
+        <!-- Without an open question, the box on top says the doubt about that, and the tile points to it there. -->
+        <!-- In a small tile a sentence would be many lines high. So it stands below the three, and says which one it is about. -->
+        {#if doubt !== null && !(tile.key === 'open_questions' && isAllAnswered)}<p class="tile-doubt" id="doubt-{tile.key}"><b>{say(words.tileSays, { tile: titleOf(tile) })}</b> <Text text={doubt} /></p>{/if}
+      {/each}
+    </div>
   </div>
   {#if view.leftOut > 0}
     <p class="small left-out">{view.leftOut === 1 ? words.leftOut.one : say(words.leftOut.many, { count: view.leftOut })}</p>

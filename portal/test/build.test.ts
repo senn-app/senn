@@ -55,6 +55,15 @@ test('nothing in the page names another place, but for the one link to Senn', ()
   }
 });
 
+test('the bar knows its layout from the styles, and the viewport covers the bottom strip of a phone', () => {
+  assert.match(text('index.html'), /viewport-fit=cover/);
+  assert.match(text('own.html'), /viewport-fit=cover/);
+  assert.match(text('style.css'), /env\(safe-area-inset-bottom\)/);
+  for (const name of ['src/Page.svelte', 'src/Nav.svelte', 'src/nav.ts']) {
+    assert.doesNotMatch(text(name), /matchMedia|clientWidth|offsetWidth|innerWidth\s*[<>=]/, name);
+  }
+});
+
 test('the page never says "wrong" about an answer', () => {
   assert.ok(strings([words, ownWords]).every(word => !/wrong|meant so/i.test(word)));
 });
@@ -227,7 +236,13 @@ test('the script for a browser that is too old stands before the big one, and ha
 });
 
 test('without JavaScript the page says so', async () => {
-  assert.ok((await buildPage(['one-question'])).includes(`<main id="page"><noscript><p>${asHtml(words.noScript)}</p></noscript></main>`));
+  const preview = `<main id="page"><p class="preview">${asHtml(ownWords.preview)}</p></main>`;
+  const publicPage = await buildPage(['one-question']);
+  assert.ok(publicPage.includes(`<main id="page"><noscript><p>${asHtml(words.noScript)}</p></noscript></main>`));
+  assert.ok(!publicPage.includes('class="preview"'));
+  const own = await buildOwn();
+  assert.ok(own.includes(preview));
+  assert.ok(!own.includes('<noscript>'));
 });
 
 test('two builds give the same page', async () => {

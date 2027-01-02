@@ -56,7 +56,7 @@
   {#if found.todo !== null && (shared?.todo ?? null) === null}<p class="todo"><b>{words.todo}:</b> <Text text={found.todo} /></p>{/if}
   <Why {found} {answers} isAsked={view.questions.includes(found)} todo={false} />
   <p class="foot">
-    <code>{found.shownId}</code>
+    <span><span class="small">{words.itsNumber}</span> <code>{found.shownId}</code></span>
     {#if found.since !== null && view.compared}<span class="small">{words.compared[view.compared.kind][found.since]}</span>{/if}
     {#if onrow && found.places[0]}
       {const { index } = $derived(found.places[0])}

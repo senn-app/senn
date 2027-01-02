@@ -18,7 +18,7 @@
   };
 </script>
 
-<div class="tiles others-tile">
+<div class="tiles others-tile" data-part="numbers">
   <button type="button" class="tile wide" id="tile-others" aria-expanded={isOpen} onclick={toggle}>
     <span class="label">{ownWords.others}</span>
     <span class="number">{view.unnamed.length}</span>
@@ -26,7 +26,7 @@
   </button>
 </div>
 {#if isOpen}
-  <div class="behind box" role="region" aria-labelledby="others-title" id="others" transition:slide={quick()}>
+  <div class="behind box" role="region" aria-labelledby="others-title" id="others" data-part="numbers" transition:slide={quick()}>
     <div class="behind-head">
       <h3 id="others-title">{ownWords.others}</h3>
       <button type="button" class="link" onclick={toggle}>{words.close}</button>

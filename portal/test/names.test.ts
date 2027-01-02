@@ -69,8 +69,8 @@ test('something that listens and is no row of the map is written as in the sente
 
 test('marks that pile up on a letter are shown as codes, and no word of a real script changes', () => {
   // The most that each of these has in a row: 2, 2, 3, 2, 2, 6, 3, 3, 3 and 3.
-  for (const word of ['Nguy\u1ec5n Vi\u1ec7t'.normalize('NFD'), 'i\u0307\u0301 \u0259\u0303\u0300', '\u1fa7 \u0390'.normalize('NFD'), 'ที่ ผู้ เปลี่ยน กิ๊ก', 'ខ្ញុំ ស្ត្រី ព្រឹត្តិការណ៍',
-    'မျှော့် ကျွန်ုပ် မြွှေ', 'བསྒྲུབས ཧཱུྃ', 'שָּׁלוֹם בְּרֵאשִׁ֖ית', 'مُحَمَّدٌ هَٰٓؤُلَآءِ', 'हिन्दी लड़कियाँ ज़िंदगी']) {
+  for (const word of ['Nguy\u1ec5n Vi\u1ec7t'.normalize('NFD'), 'i\u0307\u0301 \u0259\u0303\u0300', '\u1fa7 \u0390'.normalize('NFD'), 'ที่ ผู้ เปลี่ยน กิ๊ก สิทธิ์ น้ำ น\u0e49\u0e4d\u0e32', 'ខ្ញុំ ស្ត្រី ព្រឹត្តិការណ៍',
+    'မျှော့် ကျွန်ုပ် မြွှေ', 'བསྒྲུབས ཧཱུྃ', 'שָּׁלוֹם בְּרֵאשִׁ֖ית', 'مُحَمَّدٌ هَٰٓؤُلَآءِ', 'हिन्दी लड़कियाँ ज़िंदगी', 'ຫຼື້']) {
     assert.equal(visible(word), word);
   }
   const codes = (name: string): string => name.replaceAll('\u0301', 'U+0301');
@@ -78,7 +78,9 @@ test('marks that pile up on a letter are shown as codes, and no word of a real s
   assert.equal(visible('e\u0301\u0300\u0302\u0303\u0304x'), 'e\u0301\u0300\u0302U+0303U+0304x');
   // The same mark twice, one on the other, is in no script.
   assert.equal(visible(`a${'\u0301'.repeat(300)}`), `a\u0301${codes('\u0301'.repeat(299))}`);
-  assert.equal(visible('ก็็่'), 'ก็U+0E47่');
+  assert.equal(visible('ก็็่'), 'ก็U+0E47U+0E48');
+  // In Thai a third mark in a row shows its code.
+  assert.equal(visible('กั่์'), 'กั่U+0E4C');
   // Marks of a script do not make room for more of those that have none.
   assert.equal(visible('ก็่\u0301\u0300\u0302'), 'ก็่\u0301\u0300U+0302');
   assert.equal(cutName(`a${'\u0301'.repeat(300)}`), `a\u0301${'U+0301'.repeat(13)}…`);

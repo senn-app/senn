@@ -11,5 +11,5 @@ export interface Own {
   // Where the findings stand that no tile names.
   Others: Component<{ view: View; onrow: (index: number) => void }>;
   // What both pages say at the same place, in other words.
-  says: { typeIt: string; tapped: string; noLine: string; leaves: string };
+  says: { typeIt: string; tapped: string; noLine: string; leaves: string; countsLater: string };
 }

@@ -70,12 +70,34 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--s
 /* Where the page itself puts the focus, the line is only for people who use the keyboard. */
 [tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 
-.top, main, footer { width: min(var(--width-page), 100% - 2rem); margin-inline: auto; }
+.top, main, footer, .room-bound { width: min(var(--width-page), 100% - 2rem); margin-inline: auto; }
+.room-bound { container: room / inline-size; }
+.bar-room { height: 0; }
+.top-bound { width: min(var(--width-page), 100% - 2rem); margin-inline: auto; container: top / inline-size; }
+.top-bound .top { width: auto; margin: 0; }
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-7); padding-top: var(--space-6); }
 .top a { padding-block: var(--space-3); color: var(--ink); text-underline-offset: 0.18em; }
 .top img { display: block; width: 5.125rem; height: auto; }
 /* Its width in text sizes decides between the phone and the desk, so larger text gets the column. */
 main { container: page / inline-size; padding-bottom: var(--space-8); }
+/* The sentence for a preview without scripts is gone before a browser paints. */
+html.has-script .preview { display: none; }
+.preview { margin-top: var(--space-7); }
+#nav { display: contents; }
+/* The line on top, the links at the desk and the bar at the bottom of the phone. */
+/* It stays on top as long as the bar has its signs: 19rem is the 17rem of that rule and the two margins. On a narrower screen, or
+   with letters so large that it comes to the same, `top` is far below zero. Then the line scrolls away and leaves the room to the page. */
+.line-top { position: sticky; top: min(0px, calc((100vw - 19rem) * 99)); z-index: 30; border-bottom: var(--edge) solid var(--line); background: var(--paper); }
+.line-top-in { width: min(var(--width-page), 100% - 2rem); margin-inline: auto; container: line / inline-size; }
+.line-top-row { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-1) var(--space-7); min-height: 3.1rem; padding-block: var(--space-2); }
+.line-top h1 { flex: 0 1 auto; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.125rem; font-weight: 700; line-height: 1.25; letter-spacing: var(--tight); }
+.line-top .when { flex: none; min-width: 0; max-width: 100%; color: var(--grey); font-size: var(--size-small); line-height: 1.3; white-space: nowrap; }
+.links { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; margin-left: auto; }
+.links a { display: inline-flex; align-items: center; gap: .25rem; min-height: 2.75rem; padding: .75rem 0 .6rem; color: var(--ink); font-size: 1rem; text-decoration: none; }
+.links a:hover { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.n { display: inline-block; min-width: 1.35rem; margin-left: .3rem; padding: 0 .3rem; border-radius: var(--corner-inside); background: var(--ground-hover); color: var(--ink); font-size: var(--size-tiny); font-weight: 600; line-height: 1.35rem; text-align: center; }
+.n.asks { background: var(--asks); }
+.bar-bound { display: none; }
 
 h1, h2, h3, h4, h5, p, ul, ol, dl, dd { margin: 0; padding: 0; }
 h2 { margin: var(--space-8) 0 var(--space-4); font-size: var(--size-heading); line-height: 1.25; }
@@ -132,6 +154,10 @@ button { cursor: pointer; }
 .inset { padding: var(--space-5) 0.8125rem; border-radius: var(--corner-inside); background: var(--paper); font-size: var(--size-small); line-height: 1.35; }
 .inset .note { color: var(--grey); }
 .inset > :is(.note, .doubt) { margin-top: var(--space-3); }
+.drawing { position: relative; }
+.drawing-map { position: absolute; inset: 0; z-index: 2; padding: 0; border: 0; border-radius: var(--corner-inside); background: transparent; cursor: pointer; }
+.drawing-map:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.inset:has(.drawing-map:hover) { outline: var(--edge) solid var(--ink); outline-offset: -1px; border-color: var(--ink); }
 .part-name, .ask { font-weight: 700; }
 .part + .part { padding-top: var(--space-5); border-top: var(--edge) solid var(--ink); }
 .two { display: flex; flex-wrap: wrap; gap: var(--space-3); }
@@ -142,14 +168,21 @@ button { cursor: pointer; }
 .part > .reasons { margin-top: var(--space-3); }
 .chip { text-align: left; }
 .chip:hover, .save:hover, .answer:hover:not([aria-pressed="true"]) { background: var(--ground-hover); }
-.own > div { display: flex; gap: var(--space-3); }
+.own > div { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .own label { display: block; margin-bottom: var(--space-3); }
 .own label.hidden { margin: 0; }
 .own input { flex: 1; min-width: 0; padding-inline: var(--space-5); }
-.save { font-weight: 600; }
+.save { font-weight: 600; overflow-wrap: normal; }
 .todo { font-size: var(--size-small); }
+.not-wanted-box { margin-top: var(--space-2); padding: var(--space-5) 0.8125rem; border-radius: var(--corner-inside); background: var(--paper); font-size: var(--size-small); line-height: 1.35; }
+.not-wanted-box > * + * { margin-top: var(--space-3); }
+.not-wanted-box > .small { font-size: var(--size-tiny); }
 
-.question .fold { margin-top: var(--space-2); margin-bottom: calc(-1 * var(--space-3)); }
+.rated-line { font-weight: 700; font-size: var(--size-small); }
+.cards-more, .worth-more { display: block; }
+
+.question .fold, .question > .foot { margin-top: var(--space-2); }
+.question .fold { margin-bottom: calc(-1 * var(--space-3)); }
 .fold-button { display: flex; align-items: center; justify-content: space-between; gap: var(--space-7); width: 100%; min-height: 2.75rem; padding: 0; border: 0; background: none; text-align: left; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 .fold-button:hover { text-decoration-thickness: 2px; }
 .fold-button::after { content: ""; flex: none; width: 0.6rem; height: 0.6rem; margin-right: var(--space-1); border: solid var(--ink); border-width: 0 2px 2px 0; transform: translateY(-0.15rem) rotate(45deg); }
@@ -163,9 +196,10 @@ button { cursor: pointer; }
 /* The line to type on the server. One tap marks all of it. */
 .command { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: stretch; }
 .command code { flex: 1 1 auto; display: flex; align-items: center; min-height: 2.75rem; padding: var(--space-3) var(--space-5); border-radius: var(--corner-inside); background: var(--paper); color: var(--ink); font-size: var(--size-tiny); -webkit-user-select: all; user-select: all; }
-/* In the other font the two dashes of --why look like one. */
-.command + .small .whole { font-family: var(--font-code); }
+/* In the other font the two dashes of --why look like one, and a command stands as one. */
+.reason .whole, .next-look .whole { font-family: var(--font-code); }
 .part > .copied:empty { margin-top: 0; }
+.more-line, .more-rest { display: none; }
 
 /* The drawing in the card. Where there is no room beside each other, its pieces stand below each other. */
 .name { max-width: 100%; padding: var(--space-1) var(--space-4); border: var(--edge-drawn) solid var(--ink); border-radius: var(--corner-card); background: var(--paper); font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -227,6 +261,8 @@ button { cursor: pointer; }
 .line + .line { margin-top: var(--space-6); padding-top: var(--space-6); border-top: var(--edge) solid var(--line); }
 .line > * + * { margin-top: var(--space-1); }
 .line .says p, .line > p, .line > div { font-size: var(--size-small); }
+/* The button inside keeps the size it had when it stood directly in the line. */
+.line > .more-block { font-size: inherit; }
 .line .fold, .about .fold, .noted .fold { margin-top: 0; }
 /* Several that are one item in the note stand in one line. */
 .line-inside > * + * { margin-top: var(--space-1); }
@@ -251,6 +287,7 @@ button { cursor: pointer; }
 .tile .label { color: var(--grey); font-size: var(--size-small); line-height: 1.3; }
 .tile .strong { color: inherit; font-weight: 600; }
 .tile .strong, .tile .tile-note, .tile .tile-blind { font-size: var(--size-tiny); }
+.tile .tile-blind { margin-top: var(--space-1); }
 .tile .number { order: -1; }
 .tile[aria-expanded="true"] .label { color: inherit; }
 .number { font-size: var(--size-number); font-weight: 700; line-height: 1.25; letter-spacing: var(--tight); }
@@ -264,6 +301,13 @@ button { cursor: pointer; }
 .left-out { margin-top: var(--space-3); }
 .behind { max-width: var(--width-text); margin-top: var(--space-3); }
 .behind-head { display: flex; align-items: center; justify-content: space-between; margin-top: calc(-1 * var(--space-3)); }
+
+/* What the crew may do, in a part of its own. */
+.worth { max-width: var(--width-text); }
+.worth > .small { margin-bottom: var(--space-4); }
+.worth .line-inside > * + * { margin-top: var(--space-3); }
+.rest p + p { margin-top: var(--space-3); }
+.rest + .facts { margin-top: var(--space-3); }
 
 /* The findings that no tile names */
 .others-tile { margin-top: var(--space-3); }
@@ -334,7 +378,7 @@ button { cursor: pointer; }
 .doors .door:has(.name:only-child) { flex-basis: auto; }
 /* Inside, away from the wall: small names beside each other. One that is open takes a line of its own. */
 .inside .rows { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); padding: var(--space-5) var(--space-3); border-radius: var(--corner-wall); background: var(--wall); }
-.inside .row { max-width: 100%; border: var(--edge) solid var(--line-name); border-radius: var(--corner-card); background: var(--paper); font-size: var(--size-small); }
+.inside .row { display: flex; flex-direction: column; justify-content: center; max-width: 100%; border: var(--edge) solid var(--line-name); border-radius: var(--corner-card); background: var(--paper); font-size: var(--size-small); }
 .inside .row.hot { border: var(--edge-asks) solid var(--ink); background: var(--asks); }
 .inside .row.open { flex-basis: 100%; }
 .inside .hot :is(.holes, .status, .targets, .program, .facts, .small, code) { color: var(--ink); }
@@ -378,6 +422,9 @@ button { cursor: pointer; }
 
 @container page (min-width: 62rem) {
   .server { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-7); margin-top: 1.25rem; }
+  #question, #worth, #map, #numbers { position: relative; }
+  body[data-landed="question"] #question::before, body[data-landed="worth"] #worth::before, body[data-landed="map"] #map::before, body[data-landed="numbers"] #numbers::before { content: ""; position: absolute; bottom: calc(100% + 0.35rem); left: 0; width: 2.6rem; height: 3px; background: var(--ink); }
+  .preview { margin-top: 1.25rem; }
   .columns { display: grid; grid-template-columns: var(--width-left) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 3rem; align-items: start; }
   .left { grid-area: 1 / 1; min-width: 0; }
   .map-part { grid-area: 1 / 2 / 3 / 3; min-width: 0; }
@@ -431,6 +478,114 @@ button { cursor: pointer; }
   .inside .rows { margin-top: var(--space-3); padding: 0; border-radius: 0; background: none; }
 }
 
+/* The phone has one part at a time, the line on top and the bar at the bottom, by the same container rule that makes the columns. */
+@media screen {
+  /* Safari makes the room beside the camera larger with the letters, and large letters need the width. */
+  body { --side-l: min(env(safe-area-inset-left), 7.5vw); --side-r: min(env(safe-area-inset-right), 7.5vw); padding-left: var(--side-l); padding-right: var(--side-r); }
+  .line-top { margin-left: calc(-1 * var(--side-l)); margin-right: calc(-1 * var(--side-r)); padding-left: var(--side-l); padding-right: var(--side-r); }
+  /* Without size container queries the links on top wrap and do not stick out. */
+  .line-top-row { flex-wrap: wrap; gap: var(--space-1) var(--space-4); min-height: 2.7rem; }
+  .line-top h1 { flex: 1 1 6rem; }
+  .line-top .when { flex: 0 1 auto; white-space: normal; }
+  .links { flex: 0 1 auto; min-width: 0; }
+  @supports (container-type: inline-size) {
+    .line-top-row { flex-wrap: nowrap; gap: var(--space-1) var(--space-7); min-height: 3.1rem; }
+    .line-top h1 { flex: 0 1 auto; }
+    .line-top .when { flex: none; white-space: nowrap; }
+    .links { flex: none; min-width: auto; }
+  }
+  @container line (max-width: 61.999rem) {
+    .line-top-row { flex-wrap: wrap; gap: var(--space-1) var(--space-4); min-height: 2.7rem; }
+    /* With this beginning the date goes to the next line before a short name is cut. */
+    .line-top h1 { flex: 1 1 6rem; }
+    .line-top .when { flex: 0 1 auto; white-space: normal; }
+    .links { display: none; }
+  }
+  @container top (max-width: 61.999rem) {
+    body[data-part]:not([data-part="question"]) .top img,
+    body[data-part]:not([data-part="question"]) #about { display: none; }
+    body[data-part]:not([data-part="question"]) .top:not(:has(#made-up)) { display: none; }
+  }
+  @container page (max-width: 61.999rem) {
+    body[data-part="question"] .view [data-part]:not([data-part="question"]),
+    body[data-part="worth"] .view [data-part]:not([data-part="worth"]),
+    body[data-part="map"] .view [data-part]:not([data-part="map"]),
+    body[data-part="numbers"] .view [data-part]:not([data-part="numbers"]) { display: none; }
+    body:has(.line-top) main :is(a, button, input, [tabindex]) { scroll-margin-bottom: 6rem; }
+  }
+  @supports (container-type: inline-size) {
+    @container room (max-width: 61.999rem) {
+      body:has(.bottom-bar) .bar-room { height: calc(6rem + env(safe-area-inset-bottom)); }
+    }
+    .bar-bound { display: block; position: fixed; bottom: 0; left: 50%; z-index: 40; width: min(var(--width-page), 100% - 2rem - var(--side-l) - var(--side-r)); transform: translateX(-50%); container: bar / inline-size; }
+    .bottom-bar { display: flex; width: 100vw; margin-left: calc(50% - 50vw); padding: 0 max(.25rem, var(--side-r)) max(.55rem, env(safe-area-inset-bottom)) max(.25rem, var(--side-l)); border-top: var(--edge) solid var(--line); background: var(--paper); }
+    .bottom-bar a { flex: 1; min-width: 0; min-height: calc(48px + .3rem); display: flex; flex-direction: column-reverse; align-items: center; gap: .1rem; position: relative; padding-top: .65rem; color: var(--grey); font-size: .8125rem; line-height: 1.2; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
+    .bottom-bar a[aria-current] { color: var(--ink); font-weight: 600; }
+    .bottom-bar a[aria-current]::before { content: ""; position: absolute; top: 0; width: min(2.6rem, 55%); height: 3px; background: var(--ink); }
+    .bottom-bar .bar-sign { position: relative; display: flex; justify-content: center; width: 100%; }
+    .bottom-bar svg { display: block; flex: none; width: 24px; height: 24px; }
+    .bottom-bar .n { position: absolute; top: -.15rem; left: calc(50% + .45rem); margin: 0; min-width: 1.1rem; padding: 0 .2rem; font-size: .75rem; line-height: 1.1rem; }
+    .bottom-bar .bar-word { display: block; }
+    @container bar (max-width: 17rem) {
+      .bottom-bar { display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; column-gap: 1em; padding-top: .25rem; font-size: min(.8125rem, 7.3vw); }
+      .bottom-bar a { min-height: clamp(32px, 15vw, 48px); flex-direction: row; align-items: center; justify-content: center; gap: .3rem; padding-top: .25rem; padding-bottom: .25rem; font-size: min(.8125rem, 7.3vw); overflow-wrap: normal; white-space: nowrap; }
+      .bottom-bar .bar-sign { width: auto; }
+      .bottom-bar .bar-sign svg { display: none; }
+      .bottom-bar .n { position: static; min-width: 0; padding: 0; font-size: .8125em; line-height: 1.2; }
+      .bottom-bar .bar-word { white-space: nowrap; }
+    }
+    @container bar (min-width: 62rem) {
+      .bottom-bar { display: none; }
+    }
+  }
+}
+/* In a low window, as on a phone on its side with large letters, a fixed bar leaves nothing of the page. So it scrolls away. */
+@media screen and (max-height: 13rem) {
+  @supports (container-type: inline-size) {
+    /* It keeps its width, which decides between its rows and hides it at the desk. */
+    .bar-bound { position: static; width: min(var(--width-page), 100% - 2rem); margin-inline: auto; transform: none; }
+    /* Not 100vw: that counts a scrollbar, and a bar that is not fixed would stick out by it. */
+    .bottom-bar { width: auto; margin-inline: calc(-1rem - var(--side-l)) calc(-1rem - var(--side-r)); }
+    body:has(.bottom-bar) .bar-room { height: 0; }
+  }
+  body:has(.line-top) main :is(a, button, input, [tabindex]) { scroll-margin-bottom: 0; }
+}
+/* At the desk the line stays on top. 64rem is the 62rem of the page and its two margins. */
+@media screen and (max-height: 13rem) and (max-width: 63.999rem) {
+  .line-top { position: static; }
+}
+body:has(.line-top) main :target { scroll-margin-top: 4rem; }
+body:has(.line-top) main :is(a, button, input, [tabindex]) { scroll-margin-top: 4.5rem; }
+body:has(.line-top) main :is(#question, #worth, #map, #numbers) { scroll-margin-top: 4rem; scroll-margin-bottom: 0; }
+
+/* Printed, a heading takes the room of what comes after it, and pieces stay whole where they fit. */
+@media print {
+  main { padding-bottom: 0; }
+  .line-top { position: static; }
+  .line-top-row { min-height: 0; padding-block: .2rem; }
+  .line-top h1 { overflow: visible; text-overflow: clip; white-space: normal; }
+  .line-top .when { white-space: normal; }
+  .links, .bar-bound, .bottom-bar { display: none; }
+  .map-part > h2, .worth > h2, .blind-part > h2 { break-inside: avoid; page-break-inside: avoid; }
+  .map-part > h2::after, .worth > h2::after, .blind-part > h2::after { content: ''; display: block; height: 14rem; margin-bottom: -14rem; }
+  .group-label { break-inside: avoid; page-break-inside: avoid; padding-top: var(--space-1); }
+  .group-label::after { content: ''; display: block; height: 5rem; margin-bottom: -5rem; }
+  .line-inside, .group.inside, .group-label, .question, .numbers-head { break-inside: avoid; page-break-inside: avoid; }
+  .others-tile { break-inside: avoid; page-break-inside: avoid; break-before: avoid; page-break-before: avoid; }
+  .not-wanted-box[hidden] { display: block; }
+  .more-piece { break-inside: avoid; page-break-inside: avoid; }
+  .more-line, .more-rest { display: block; }
+  .more-line { padding-top: var(--space-1); margin-top: calc(-1 * var(--space-1)); break-inside: avoid; page-break-inside: avoid; }
+  .more-rest .more-line { margin-top: calc(0.5rem - var(--space-1)); }
+  .line-inside, .below { padding-top: var(--space-1); }
+  .line > .line-inside { margin-top: 0; }
+  .line > .line-inside:first-child { margin-top: calc(-1 * var(--space-1)); }
+  .line > .line-inside + .line-inside, .line > .foot + .line-inside { margin-top: calc(var(--space-7) - var(--space-1)); }
+  .line > .says:first-child { padding-top: var(--space-1); margin-top: calc(-1 * var(--space-1)); }
+  .below { margin-top: calc(1.25rem - var(--space-1)); }
+  .map-tap, .drawing-map { display: none; }
+}
+
 /* Only the arrow of the part that opens. Everything else that moves is in src/motion.ts. */
 @media (prefers-reduced-motion: no-preference) {
   .fold-button::after { transition: transform var(--quick) ease; }
@@ -439,9 +594,18 @@ button { cursor: pointer; }
 /* The system picks the colours here, for example in the high contrast of Windows, and takes the grounds away.
    So what only a ground tells apart gets a line, or the colours for something that is picked. */
 @media (forced-colors: active) {
+  .line-top { border-bottom-color: CanvasText; }
+  .bottom-bar { border-top-color: CanvasText; }
+  .bottom-bar a { color: GrayText; }
+  .bottom-bar a[aria-current] { color: CanvasText; }
+  .bottom-bar a[aria-current]::before { background: CanvasText; }
+  body[data-landed="question"] #question::before, body[data-landed="worth"] #worth::before, body[data-landed="map"] #map::before, body[data-landed="numbers"] #numbers::before { background: CanvasText; }
+  .n { border: var(--edge) solid CanvasText; }
   .question { border: var(--edge-asks) solid CanvasText; }
   .answer, .chip, .save, .own input, .tile { border: var(--edge) solid ButtonText; }
   .inset { border: var(--edge) solid CanvasText; }
+  .inset:has(.drawing-map:hover) { outline-color: CanvasText; }
+  .not-wanted-box { border: var(--edge) solid CanvasText; }
   .answer[aria-pressed="true"], .tile[aria-expanded="true"] { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; outline-color: CanvasText; }
   .inside .row { border-color: CanvasText; }
   .door .name, .programs, .piece .name { color: CanvasText; }

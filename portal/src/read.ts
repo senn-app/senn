@@ -20,7 +20,10 @@ export interface View {
   compared: { kind: format.ComparedKind; at: Day } | null;
   questions: Finding[];
   findings: Map<string, Finding>;
-  // Those that stand behind no tile, in the order of the file: no tile names them, or only the one for answers did, and the
+  // What stands under "Worth doing": Senn's crew may do it, and a finding that no tile names and that has something to do;
+  // neither is gone or answered. Worst rating first, items of several findings together by their worst, file order for ties.
+  worth: Finding[];
+  // The rest that stand behind no tile, in the order of the file: no tile names them, or only the one for answers did, and the
   // answer was taken back after the visit.
   unnamed: Finding[];
   // Ports and sites that raise no question, and are new or have another program behind them.
@@ -710,6 +713,7 @@ export const read = (value: unknown): View => {
   const all = [...questions, ...everything];
   once(all.map(found => found.id), i => i < questions.length ? `questions[${i}].id` : `everything[${i - questions.length}].id`);
   const findings = new Map(all.map(found => [found.id, found]));
+  const isAnswered = (found: Finding): boolean => found.parts.some(part => (part.later ? part.later.answer : part.answer) !== null);
 
   // A question asks about the row it names, not about everything that leads there.
   const asks = new Map<string, Row['asks']>(rowsOfFile.map(row => [row.id, []]));
@@ -769,8 +773,30 @@ export const read = (value: unknown): View => {
     refuse(`${withHoles.field}.known_holes`);
   }
   // Behind the tile for answers stands only what still has one.
-  const isAnswered = (found: Finding): boolean => found.parts.some(part => (part.later ? part.later.answer : part.answer) !== null);
   const behindTile = new Set(tiles.flatMap((tile): Finding[] => tile.key === 'could_not_see' ? [] : tile.key === 'answered' ? tile.lines.filter(isAnswered) : tile.lines));
+  const crewWorth = (found: Finding): boolean => found.decides === 'crew' && found.since !== 'gone' && !isAnswered(found);
+  const todayWorth = all.filter(crewWorth);
+  // A finding with something to do that no tile names belongs to Worth doing too, unless it is already there or a question.
+  const unnamedWorth = all.filter(found => !todayWorth.includes(found) && !behindTile.has(found) && !questions.includes(found)
+    && found.todo !== null && found.since !== 'gone' && !isAnswered(found));
+  const ratingOf = (found: Finding): number => found.severity === null ? -1 : format.severities.indexOf(found.severity);
+  const fileOrder = new Map(all.map((found, index) => [found.key, index]));
+  const worse = (item: readonly Finding[]): number => Math.max(...item.map(ratingOf));
+  const firstInFile = (item: readonly Finding[]): number => Math.min(...item.map(found => fileOrder.get(found.key) ?? 0));
+  // An item of several findings stays together and stands where its worst finding puts it. Equal ratings stay in file order.
+  const items = new Map<string, Finding[]>();
+  for (const found of [...todayWorth, ...unnamedWorth]) {
+    const key = found.item ?? found.key;
+    const item = items.get(key);
+    if (item) {
+      item.push(found);
+    } else {
+      items.set(key, [found]);
+    }
+  }
+  const worth = [...items.values()]
+    .sort((a, b) => worse(b) - worse(a) || firstInFile(a) - firstInFile(b))
+    .flatMap(item => item.sort((a, b) => (fileOrder.get(a.key) ?? 0) - (fileOrder.get(b.key) ?? 0)));
   // A site can lead to a port that is a row of its own, and that one to a container. A port without one counts too,
   // because the file can speak of an image behind it that nobody looked into.
   const targetsById = new Map(rowsOfFile.map(({ id, leadsTo }) => [id, leadsTo]));
@@ -817,8 +843,9 @@ export const read = (value: unknown): View => {
     compared,
     questions,
     findings,
+    worth,
     changed,
-    unnamed: all.filter(found => !behindTile.has(found) && !questions.includes(found)),
+    unnamed: all.filter(found => !worth.includes(found) && !behindTile.has(found) && !questions.includes(found)),
     answers,
     leftOut: number(file.left_out, 'left_out'),
     tiles,

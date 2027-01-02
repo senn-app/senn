@@ -4,12 +4,18 @@
 declare var tooOld: string;
 declare var cutOff: string;
 
+document.documentElement.className = 'has-script';
+
 function sayWhenEmpty(text: string) {
   // When the file ends in the style, there is no <main>, and the browser makes an empty body.
-  var page = document.getElementById('page') || document.body;
+  var page = document.getElementById('page');
+  var withoutPage = !page;
+  if (!page) {
+    page = document.body;
+  }
   var first = page && page.firstElementChild;
   // Whatever goes wrong once something is drawn is not for these sentences.
-  if (page && (!first || first.nodeName === 'NOSCRIPT')) {
+  if (page && (withoutPage || !first || first.nodeName === 'NOSCRIPT' || first.className === 'preview')) {
     var sentence = document.createElement('p');
     sentence.textContent = text;
     page.textContent = '';
